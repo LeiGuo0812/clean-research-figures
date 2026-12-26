@@ -1,0 +1,62 @@
+{
+  "P1": {
+    "title": "海蓝与珊瑚红", "name": "blue-coral",
+    "colors": ["#28648C", "#C64E43", "#626B80", "#278476", "#9160A1", "#AE741F"],
+    "words": ["海蓝", "珊瑚红", "蓝灰"],
+    "div": ["#204D70", "#A8CADE", "#FAFAFA", "#F4BCAC", "#AA372C"], "seq": "Blues",
+    "source": "Pinotsis et al. · Frontiers in Psychiatry · Fig. 5",
+    "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.938694/full#F5",
+    "basis": "论文用蓝、红区分两组的 EEG/ERP 等特征分布。这里将蓝色加深，红色向珊瑚红偏移，另配蓝灰。",
+    "use": "延续 D 的蓝红对比，适合两组数据、雨云图和事件相关电位。"
+  },
+  "P2": {
+    "title": "松石绿与莓红", "name": "teal-berry",
+    "colors": ["#107A78", "#AE386F", "#60659B", "#AC6B28", "#4472A0", "#676D75"],
+    "words": ["松石绿", "莓红", "靛蓝"],
+    "div": ["#075E60", "#9BCFC9", "#FAFAFA", "#EFB4CE", "#902552"], "seq": "PuBuGn",
+    "source": "Bailes et al. · eLife · Fig. 2",
+    "url": "https://elifesciences.org/articles/86453#fig2",
+    "basis": "论文用青绿和洋红区分视觉皮层中响应快慢不同的体素。这里压低两色的亮度，并用靛蓝补充第三组。",
+    "use": "保留 H 的玫红与青绿，适合条件对照、回归和纵向随访。"
+  },
+  "P3": {
+    "title": "鸢尾紫与赭橙", "name": "iris-orange",
+    "colors": ["#694D99", "#BA5A18", "#5B6974", "#278378", "#A03766", "#3977AA"],
+    "words": ["鸢尾紫", "赭橙", "石板灰"],
+    "div": ["#573681", "#C6B6DD", "#FAFAFA", "#F3C297", "#A64413"], "seq": "Purples",
+    "source": "Nicholas et al. · eLife · Fig. 1B",
+    "url": "https://elifesciences.org/articles/81679#fig1",
+    "basis": "论文用紫、橙表现两副牌的估计值，用灰线表示真实值。这里保留三色关系，调整明度以便白底排版。",
+    "use": "紫橙区分两条轨迹，灰色可用于参照组。适合行为任务和模型比较。"
+  },
+  "P4": {
+    "title": "深青与琥珀金", "name": "lagoon-amber",
+    "colors": ["#145D65", "#A37109", "#C64F60", "#4574AE", "#8361A0", "#617160"],
+    "words": ["深青", "琥珀金", "鲑红"],
+    "div": ["#0D515B", "#9DCACD", "#FAFAFA", "#F4D397", "#936204"], "seq": "GnBu",
+    "source": "Liu et al. · eLife · Fig. 4",
+    "url": "https://elifesciences.org/articles/99997#fig4",
+    "basis": "论文用青绿、金黄和鲑红表示三种脑状态，另用蓝色表示头动。这里加深金黄和青绿，并将鲑红略向玫红偏移。",
+    "use": "三类状态各有主色，适合脑网络模块、分组散点和状态转移。"
+  },
+  "P5": {
+    "title": "藏蓝与湖蓝", "name": "navy-lake",
+    "colors": ["#293F71", "#1983A1", "#A67212", "#BA4953", "#277865", "#805490"],
+    "words": ["藏蓝", "湖蓝", "暗金"],
+    "div": ["#263865", "#A5BBDB", "#FAFAFA", "#F4D699", "#92600B"], "seq": "YlGnBu",
+    "source": "Delamare et al. · eLife · Fig. 3",
+    "url": "https://elifesciences.org/articles/88053#fig3",
+    "basis": "论文用深蓝、浅蓝和黄色画三种打乱条件的轨迹，用红色画实际输出。这里加深浅蓝和黄色，前两组用同色系的深浅区分。",
+    "use": "双蓝让两条相关轨迹形成一组，暗金强调第三组。适合时间序列和预测曲线。"
+  },
+  "P6": {
+    "title": "翡翠绿与橘橙", "name": "dark2",
+    "colors": ["#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E", "#E6AB02"],
+    "words": ["翡翠绿", "橘橙", "蓝紫"],
+    "div": ["#12634E", "#A4DCC8", "#FAFAFA", "#F2C69D", "#A84A05"], "seq": "BuGn",
+    "source": "Harrower & Brewer · ColorBrewer · Dark2",
+    "url": "https://colorbrewer2.org/?n=6&scheme=Dark2&type=qualitative",
+    "basis": "六个类别色直接采用 ColorBrewer Dark2 的六色表。发散色另配，顺序色使用 BuGn。亮绿和黄色更适合成片填充。",
+    "use": "靠近 A 的橙绿搭配，适合模块、分类和组成图。浅亮色配深色文字或轮廓。"
+  }
+}

@@ -1,0 +1,67 @@
+# Clean Research Figures
+
+[中文说明](../README.md) · [Skill](../skills/clean-research-figures/SKILL.md) · [Python helper](../skills/clean-research-figures/scripts/cleanfig.py)
+
+Create multi-panel research figures with stable group colors, informative in-plot annotations and a separate figure caption. Use the skill with Codex or run the Python examples directly. All the figures on this page use deterministic synthetic data.
+
+![Weekly changes, individual distributions, an evoked potential and a forest plot of mean differences](study_D.png)
+
+[Source](../examples/study.py) · [PDF](study_D.pdf) · [Caption](study_D.md)
+
+## Install in Codex
+
+Ask Codex to install the skill with this prompt.
+
+```text
+Use $skill-installer to install https://github.com/LeiGuo0812/clean-research-figures/tree/main/skills/clean-research-figures.
+```
+
+For manual installation, copy the entire `skills/clean-research-figures` directory into `.agents/skills/` in a project or `~/.agents/skills/` for your account. See [Codex skill discovery](https://developers.openai.com/codex/skills/). The skill instructions are in Chinese. You can request figures and captions in English.
+
+```text
+Use $clean-research-figures to draw changes from baseline in my visits table.
+A is the control and B is the intervention. Use palette H and show group sizes.
+Preserve the original time windows and units. Write a separate English caption,
+export PNG and PDF, and include the plotting code.
+```
+
+## Reproduce the examples
+
+Use Python 3.10 or later in an activated environment. The scripts need only Matplotlib and NumPy. They run headlessly and generate their own inputs.
+
+```bash
+git clone https://github.com/LeiGuo0812/clean-research-figures.git
+cd clean-research-figures
+python -m pip install -r requirements.txt
+python examples/study.py --palette D
+python examples/palettes.py
+python examples/connectivity.py
+python -m unittest discover -s tests -v
+```
+
+Each script writes a 450 dpi PNG, a vector PDF and a Markdown caption to `outputs/`. Use `--out` to set the destination. The study illustrates pointwise normal-approximation intervals. For real data, use the estimands and interval methods specified for your design.
+
+## Keep the same group mapping across panels
+
+![Six palettes applied to identical observations](palettes.png)
+
+The defaults are **D → H → B2 → B5 → B7 → B11**. Pick a palette once per project. The focus group uses a brighter color and a solid line. The reference uses a deeper color and a dashed line. Define roles from the study design, independently of the estimated effects. With anonymous group IDs, supply both roles explicitly.
+
+```python
+theme = cf.style("D")
+styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
+```
+
+[Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
+
+## Separate categories from numeric scales
+
+![Six simulated traces and their Pearson correlations](connectivity.png)
+
+Signal colors encode categories. Matrix colors encode correlations on a common scale from −1 to 1. The simulated traces illustrate the display and carry no anatomical inference.
+
+[Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
+
+The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
+
+See the [source acknowledgments](../README.md#来源与致谢) for design references and third-party palette information.
