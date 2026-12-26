@@ -62,11 +62,11 @@ Signal colors encode categories. Matrix colors encode correlations on a common s
 
 [Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
 
-Use `cf.neuro_cmap("G02")` for an individual image layer. The eight [brain palettes](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, N10, G01, G02, G03, G04, G07 and G08. Pass `discrete=True` for the original swatches. Group colors and default signed maps stay unchanged. For a signed G08 contrast, use `cf.signed_norm` with yellow for negative values, white at zero and purple for positive values.
+The seven [brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
 
-![Eight gradients on the same simulated left cortical surface](brain_maps.png)
+![Seven gradients on the same simulated left cortical surface](brain_maps.png)
 
-The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all eight panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md).
+The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors.
 
 The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
 

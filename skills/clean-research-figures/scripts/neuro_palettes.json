@@ -10,17 +10,6 @@
     "article": "https://www.nature.com/articles/s41593-023-01282-y",
     "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L246-L352"
   },
-  "N10": {
-    "name": "兰花与冰青",
-    "colors": ["#C777B0", "#6FCBDC"],
-    "source_kind": "双组",
-    "author": "Fujimoto",
-    "year": 2026,
-    "figure": "3e",
-    "method": "版面矢量",
-    "article": "https://www.nature.com/articles/s41593-026-02301-4",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13337501.1/PMC13337501.1.pdf#page=4"
-  },
   "G01": {
     "name": "奶白至深紫红",
     "colors": ["#FCF6F1", "#EEC5C0", "#DA6C9F", "#99077E", "#47006A"],
@@ -52,7 +41,20 @@
     "figure": "1",
     "method": "图中取样",
     "article": "https://www.nature.com/articles/s41467-021-22265-2",
-    "source": "https://www.nature.com/articles/s41467-021-22265-2/figures/1"
+    "source": "https://www.nature.com/articles/s41467-021-22265-2/figures/1",
+    "variants": {
+      "N10": {
+        "name": "兰花与冰青",
+        "colors": ["#C777B0", "#6FCBDC"],
+        "source_kind": "双组",
+        "author": "Fujimoto",
+        "year": 2026,
+        "figure": "3e",
+        "method": "版面矢量",
+        "article": "https://www.nature.com/articles/s41593-026-02301-4",
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13337501.1/PMC13337501.1.pdf#page=4"
+      }
+    }
   },
   "G04": {
     "name": "淡金至桑葚",

@@ -114,13 +114,15 @@ plt.close(fig)
 
 [示例源码](examples/connectivity.py) · [矢量 PDF](docs/connectivity.pdf) · [图注](docs/connectivity.md) · [神经科学制图规范](skills/clean-research-figures/references/neuro.md)
 
-**八套脑图渐变**可按编号 N03、N10、G01、G02、G03、G04、G07、G08 调用。例如用 `ax.imshow(probability, cmap=cf.neuro_cmap("G02"), vmin=0, vmax=1)` 绘制概率图。需要原始离散色时传入 `discrete=True`。这些色阶独立于分组配色。差值图默认仍为负蓝正红，选用 G08 时负黄正紫、零点为白。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
+**七个脑图配色系列**为 N03、G01、G02、G03、G04、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
 
-![同一左半球外侧面的模拟数值场分别使用八套脑图渐变](docs/brain_maps.png)
+N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧图可继续使用 `cf.neuro_cmap("N10")`，查原始色值用 `cf.neuro_palettes(include_variants=True)["N10"]`。差值图默认负蓝正红。G08 为负黄正紫，G08_r 为负紫正黄，两者的零点均为白色。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
 
-八幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、N10、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条保留原色。
+![同一左半球外侧面的模拟数值场分别使用七个脑图配色系列](docs/brain_maps.png)
 
-仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。
+七幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条保留原色。
+
+仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。需要反向预览时在命令末尾加 `--reverse`，文件名会加上 `_r`。
 
 ```bash
 python -m pip install nilearn

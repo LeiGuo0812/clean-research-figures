@@ -100,7 +100,7 @@ with mpl.rc_context():
 
 ### 按编号调用脑图色阶
 
-参见[八套脑图色阶与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供颜色。下例使用已经核对过的概率图和两幅同单位差值图。
+参见[脑图色阶、方向与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供颜色。需要反向时传 `reverse=True`，例如 `cf.neuro_cmap("G07", discrete=True, reverse=True)`。下例使用已经核对过的概率图和两幅同单位差值图。
 
 ```python
 theme = cf.style("D", neural_maps=True)

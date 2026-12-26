@@ -26,29 +26,38 @@ def bio_palettes():
     """The B1–B12 categorical families and their corresponding continuous scales."""
     return json.loads(Path(__file__).with_name("bio_palettes.json").read_text(encoding="utf-8"))
 
-def neuro_palettes():
-    """Selected brain-map anchors in gallery order, with figure-level provenance."""
-    return json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
+def neuro_palettes(*, include_variants=False):
+    """One entry per recommended family. Include original variants for replication."""
+    catalog = json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
+    if include_variants:
+        for record in list(catalog.values()):
+            catalog.update(record.get("variants", {}))
+    return catalog
 
-def neuro_cmap(code, *, discrete=False):
-    """Reproduce a selected gradient, or return just the original discrete colors.
+def neuro_cmap(code, *, discrete=False, reverse=False):
+    """Return a gradient or its discrete anchors, optionally in reverse order.
 
-    Use signed_norm for signed contrasts with G08. No category roles, limits
-    or global Matplotlib settings are changed here.
+    Either reverse=True or a trailing _r selects the reverse direction.
+    N10 retains its historical two colors. G03_r reverses the five-stop G03.
+    Use signed_norm for signed contrasts with G08. Limits and roles stay fixed.
     """
-    catalog = neuro_palettes()
+    catalog = neuro_palettes(include_variants=True)
     key = str(code).strip().upper()
+    if key.endswith("_R"):
+        key, reverse = key[:-2], True
     if key not in catalog:
         raise ValueError("Choose a brain palette from " + ", ".join(catalog))
     colors = catalog[key]["colors"]
     if discrete:
-        return ListedColormap(colors, name=key + "_discrete")
-    # Match the gallery's 4096-entry lookup table, including 8-bit rounding.
-    rgb = mpl.colors.to_rgba_array(colors)[:, :3] * 255
-    stops = np.arange(len(colors))
-    x = np.linspace(0, len(colors) - 1, 4096)
-    lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
-    return ListedColormap(np.rint(lut) / 255, name=key)
+        cmap = ListedColormap(colors, name=key + "_discrete")
+    else:
+        # Round once before reversing so all 4096 entries mirror exactly.
+        rgb = mpl.colors.to_rgba_array(colors)[:, :3] * 255
+        stops = np.arange(len(colors))
+        x = np.linspace(0, len(colors) - 1, 4096)
+        lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
+        cmap = ListedColormap(np.rint(lut) / 255, name=key)
+    return cmap.reversed() if reverse else cmap
 
 def label_ink(color, minimum=4.5):
     """Use a darker shade for small category text on white, retaining the mark's hue."""
