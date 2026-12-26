@@ -1,0 +1,90 @@
+{
+  "N03": {
+    "name": "琥珀、玫红与深梅",
+    "colors": ["#F8B57B", "#D54D55", "#381043"],
+    "source_kind": "多组",
+    "author": "Sydnor",
+    "year": 2023,
+    "figure": "1b",
+    "method": "作者代码",
+    "article": "https://www.nature.com/articles/s41593-023-01282-y",
+    "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L246-L352"
+  },
+  "N10": {
+    "name": "兰花与冰青",
+    "colors": ["#C777B0", "#6FCBDC"],
+    "source_kind": "双组",
+    "author": "Fujimoto",
+    "year": 2026,
+    "figure": "3e",
+    "method": "版面矢量",
+    "article": "https://www.nature.com/articles/s41593-026-02301-4",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13337501.1/PMC13337501.1.pdf#page=4"
+  },
+  "G01": {
+    "name": "奶白至深紫红",
+    "colors": ["#FCF6F1", "#EEC5C0", "#DA6C9F", "#99077E", "#47006A"],
+    "source_kind": "连续",
+    "author": "Li",
+    "year": 2026,
+    "figure": "3A",
+    "method": "图中取样",
+    "article": "https://proceedings.mlr.press/v306/li26gp.html",
+    "source": "https://proceedings.mlr.press/v306/li26gp.html"
+  },
+  "G02": {
+    "name": "粉雾至深海",
+    "colors": ["#FCF6FB", "#D0D0E4", "#86A9CE", "#4170AD", "#243F5E"],
+    "source_kind": "连续",
+    "author": "Li",
+    "year": 2026,
+    "figure": "3D",
+    "method": "图中取样",
+    "article": "https://proceedings.mlr.press/v306/li26gp.html",
+    "source": "https://proceedings.mlr.press/v306/li26gp.html"
+  },
+  "G03": {
+    "name": "冰川蓝至藕紫",
+    "colors": ["#A0D9E7", "#9AC9E5", "#A4A1CE", "#B484B8", "#CE7DB3"],
+    "source_kind": "连续",
+    "author": "Eshaghi",
+    "year": 2021,
+    "figure": "1",
+    "method": "图中取样",
+    "article": "https://www.nature.com/articles/s41467-021-22265-2",
+    "source": "https://www.nature.com/articles/s41467-021-22265-2/figures/1"
+  },
+  "G04": {
+    "name": "淡金至桑葚",
+    "colors": ["#FCF5BB", "#F7E5A5", "#EFC382", "#E17562", "#B64D63", "#884059"],
+    "source_kind": "有序",
+    "author": "Li",
+    "year": 2026,
+    "figure": "2B",
+    "method": "图中取样",
+    "article": "https://proceedings.mlr.press/v306/li26gp.html",
+    "source": "https://proceedings.mlr.press/v306/li26gp.html"
+  },
+  "G07": {
+    "name": "浅金与紫罗兰十阶",
+    "colors": ["#FFC228", "#FFCA4E", "#FFD16A", "#FFDA89", "#FFE6B0", "#D7BCDA", "#BE93C4", "#9859A4", "#863E95", "#6F1382"],
+    "source_kind": "有序",
+    "author": "Sydnor",
+    "year": 2023,
+    "figure": "3c",
+    "method": "作者代码",
+    "article": "https://www.nature.com/articles/s41593-023-01282-y",
+    "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L543-L553"
+  },
+  "G08": {
+    "name": "金黄、白与深紫",
+    "colors": ["#FFC125", "#FFFFFF", "#6F1282"],
+    "source_kind": "连续",
+    "author": "Sydnor",
+    "year": 2023,
+    "figure": "3a",
+    "method": "作者代码",
+    "article": "https://www.nature.com/articles/s41593-023-01282-y",
+    "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L514-L522"
+  }
+}

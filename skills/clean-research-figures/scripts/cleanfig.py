@@ -12,7 +12,7 @@ from matplotlib import font_manager
 from matplotlib.legend import Legend
 from matplotlib.text import Text
 from matplotlib import patheffects
-from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeNorm
 from cycler import cycler
 
 PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
@@ -25,6 +25,30 @@ def palettes():
 def bio_palettes():
     """The B1–B12 categorical families and their corresponding continuous scales."""
     return json.loads(Path(__file__).with_name("bio_palettes.json").read_text(encoding="utf-8"))
+
+def neuro_palettes():
+    """Selected brain-map anchors in gallery order, with figure-level provenance."""
+    return json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
+
+def neuro_cmap(code, *, discrete=False):
+    """Reproduce a selected gradient, or return just the original discrete colors.
+
+    Use signed_norm for signed contrasts with G08. No category roles, limits
+    or global Matplotlib settings are changed here.
+    """
+    catalog = neuro_palettes()
+    key = str(code).strip().upper()
+    if key not in catalog:
+        raise ValueError("Choose a brain palette from " + ", ".join(catalog))
+    colors = catalog[key]["colors"]
+    if discrete:
+        return ListedColormap(colors, name=key + "_discrete")
+    # Match the gallery's 4096-entry lookup table, including 8-bit rounding.
+    rgb = mpl.colors.to_rgba_array(colors)[:, :3] * 255
+    stops = np.arange(len(colors))
+    x = np.linspace(0, len(colors) - 1, 4096)
+    lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
+    return ListedColormap(np.rint(lut) / 255, name=key)
 
 def label_ink(color, minimum=4.5):
     """Use a darker shade for small category text on white, retaining the mark's hue."""
@@ -78,7 +102,8 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False):
                 colors[code] = tuple(item["colors"])
                 break
         else:
-            raise ValueError("Choose D (contrast), H (soft), neuro, P1–P6 or B1–B12")
+            raise ValueError("Choose D (contrast), H (soft), neuro, P1–P6 or B1–B12. "
+                             "For N/G brain gradients use neuro_cmap(code).")
     div = mpl.colormaps["RdBu_r"]
     if not neural_maps and name != "neuro":
         stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"

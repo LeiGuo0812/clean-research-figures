@@ -1,4 +1,4 @@
 interface:
   display_name: "Clean Research Figures"
-  short_description: "按对照和重点组映射深浅，保留统计与读图标注，独立生成论文图注"
-  default_prompt: "请用 $clean-research-figures 制作论文图，配色依次优先 D、H、B2、B5、B7、B11，重点组用亮色、参照组用深色，保留图内标注，另附连续图注与可复现代码。"
+  short_description: "按组别分配深浅色，支持八套脑图渐变，保留读图标注并独立生成图注"
+  default_prompt: "请用 $clean-research-figures 制作论文图，分类色优先 D、H、B2、B5、B7、B11，重点组用亮色、参照组用深色，脑图按数值含义选色，保留图内标注并另附连续图注与可复现代码。"

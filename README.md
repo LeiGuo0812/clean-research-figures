@@ -114,6 +114,21 @@ plt.close(fig)
 
 [示例源码](examples/connectivity.py) · [矢量 PDF](docs/connectivity.pdf) · [图注](docs/connectivity.md) · [神经科学制图规范](skills/clean-research-figures/references/neuro.md)
 
+**八套脑图渐变**可按编号 N03、N10、G01、G02、G03、G04、G07、G08 调用。例如用 `ax.imshow(probability, cmap=cf.neuro_cmap("G02"), vmin=0, vmax=1)` 绘制概率图。需要原始离散色时传入 `discrete=True`。这些色阶独立于分组配色。差值图默认仍为负蓝正红，选用 G08 时负黄正紫、零点为白。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
+
+![同一左半球外侧面的模拟数值场分别使用八套脑图渐变](docs/brain_maps.png)
+
+八幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、N10、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条保留原色。
+
+仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。
+
+```bash
+python -m pip install nilearn
+python examples/brain_maps.py
+```
+
+[脑图示例源码](examples/brain_maps.py) · [PDF](docs/brain_maps.pdf) · [图注](docs/brain_maps.md)
+
 ## 版式与验证
 
 - 默认使用 Arial 和微软雅黑。字体需要在本机安装，仓库不分发字体。缺少首选字体时可使用 Liberation Sans 和 Noto Sans CJK SC 等替代，导出后检查缺字和换行。

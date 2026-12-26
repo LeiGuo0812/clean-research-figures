@@ -27,7 +27,7 @@ export PNG and PDF, and include the plotting code.
 
 ## Reproduce the examples
 
-Use Python 3.10 or later in an activated environment. The scripts need only Matplotlib and NumPy. They run headlessly and generate their own inputs.
+Use Python 3.10 or later in an activated environment. The three scripts below need only Matplotlib and NumPy. They run headlessly and generate their own inputs.
 
 ```bash
 git clone https://github.com/LeiGuo0812/clean-research-figures.git
@@ -61,6 +61,12 @@ styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
 Signal colors encode categories. Matrix colors encode correlations on a common scale from −1 to 1. The simulated traces illustrate the display and carry no anatomical inference.
 
 [Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
+
+Use `cf.neuro_cmap("G02")` for an individual image layer. The eight [brain palettes](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, N10, G01, G02, G03, G04, G07 and G08. Pass `discrete=True` for the original swatches. Group colors and default signed maps stay unchanged. For a signed G08 contrast, use `cf.signed_norm` with yellow for negative values, white at zero and purple for positive values.
+
+![Eight gradients on the same simulated left cortical surface](brain_maps.png)
+
+The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all eight panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md).
 
 The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
 
