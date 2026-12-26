@@ -11,7 +11,7 @@ from study import cf, plt, simulate, traces, GROUPS, WEEKS
 def render(out):
     changes, _ = simulate()
     cf.style()
-    fig = plt.figure(figsize=(8.7, 4.8))
+    fig = plt.figure(figsize=(8.8, 4.8))
     for i, palette in enumerate(cf.PREFERRED_PALETTES):
         row, col = divmod(i, 3)
         left, bottom = .075 + col * .315, .589 - row * .485
