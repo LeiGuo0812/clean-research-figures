@@ -144,13 +144,17 @@ bar.set_label("Risk ratio")
 
 **七个脑图配色系列**为 N03、G01、G02、G03、G04、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
 
+神经影像连续色阶默认提亮暗端，脑沟阴影和色限保持一致。N03 的深梅色从 `#381043` 调到 `#63396E`，G01 的深紫色从 `#47006A` 调到 `#712F93`。G03、N10、G08 的白色中点以及离散色块保持原样。可查阅[六组调整前后对照](docs/brain_tones.png)。
+
+复现旧图时，编号色阶用 `cf.neuro_cmap("N03", original=True)`，默认神经主题用 `cf.style(neural_maps=True, theme_scales=True)`。
+
 N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧图可继续使用 `cf.neuro_cmap("N10")`，查原始色值用 `cf.neuro_palettes(include_variants=True)["N10"]`。差值图默认负蓝正红。G08 为负黄正紫，G08_r 为负紫正黄，两者的零点均为白色。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
 
 ![同一左半球外侧面的模拟数值场分别使用七个脑图配色系列](docs/brain_maps.png)
 
-七幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条保留原色。
+七幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条显示未叠加表面阴影的连续色阶。
 
-仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。需要反向预览时在命令末尾加 `--reverse`，文件名会加上 `_r`。
+仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。需要反向预览时在命令末尾加 `--reverse`，文件名会加上 `_r`。加 `--original` 可输出提亮前的版本，也可以和 `--reverse` 同时使用。
 
 ```bash
 python -m pip install nilearn

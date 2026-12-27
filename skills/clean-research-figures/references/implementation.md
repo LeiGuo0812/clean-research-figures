@@ -25,7 +25,7 @@ D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 �
 
 ## 兼容旧图的配色
 
-普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场继续使用 `neural_maps=True`。
+普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场使用 `neural_maps=True` 时，顺序色及蓝红发散色默认提亮深色端。复现下表中的原始神经主题时，同时传入 `theme_scales=True`。
 
 | 方案 | 类别 1 | 类别 2 | 类别 3 | 有符号连续场 | 非负强度 |
 |---|---|---|---|---|---|
@@ -102,7 +102,7 @@ with mpl.rc_context():
 
 ### 按编号调用脑图色阶
 
-参见[脑图色阶、方向与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供颜色。需要反向时传 `reverse=True`，例如 `cf.neuro_cmap("G07", discrete=True, reverse=True)`。下例使用已经核对过的概率图和两幅同单位差值图。
+参见[脑图色阶、方向与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供连续暗部提亮后的颜色。复现旧连续色时用 `cf.neuro_cmap("G02", original=True)`。需要反向时传 `reverse=True`，例如 `cf.neuro_cmap("G07", discrete=True, reverse=True)`。下例使用已经核对过的概率图和两幅同单位差值图。
 
 ```python
 theme = cf.style("D", neural_maps=True)

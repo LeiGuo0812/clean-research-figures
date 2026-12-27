@@ -33,18 +33,48 @@ def bio_palettes():
     return json.loads(Path(__file__).with_name("bio_palettes.json").read_text(encoding="utf-8"))
 
 def neuro_palettes(*, include_variants=False):
-    """One entry per recommended family. Include original variants for replication."""
+    """Original source anchors. Use neuro_cmap for the displayed continuous scale."""
     catalog = json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
     if include_variants:
         for record in list(catalog.values()):
             catalog.update(record.get("variants", {}))
     return catalog
 
-def neuro_cmap(code, *, discrete=False, reverse=False):
+def _lift_neuro_shadows(rgb):
+    """Raise only L* below 52 in D65 CIELAB, preserving a* and b* in gamut."""
+    rgb = np.asarray(rgb, dtype=float)
+    linear = np.where(rgb <= .04045, rgb / 12.92, ((rgb+.055)/1.055)**2.4)
+    xyz = np.array([[.4124564, .3575761, .1804375],
+                    [.2126729, .7151522, .0721750],
+                    [.0193339, .1191920, .9503041]])
+    xyz /= xyz.sum(axis=1, keepdims=True)
+    d = 6/29
+    tristim = linear @ xyz.T
+    lab_f = np.where(tristim > d**3, np.cbrt(tristim), tristim/(3*d*d)+4/29)
+    gap = np.maximum(52 - (116*lab_f[:, 1] - 16), 0)
+    # The knee has zero slope at 52 and the mapping stays strictly increasing.
+    lift = .52 * gap**2 / (gap + 5)
+    # A common offset leaves f(X)-f(Y) and f(Y)-f(Z) unchanged.
+    q = lab_f + (lift / 116)[:, None]
+    adjusted = np.where(q > d, q**3, 3*d*d*(q-4/29)) @ np.linalg.inv(xyz).T
+    adjusted = np.clip(adjusted, 0, 1)
+    srgb = np.where(adjusted <= .0031308, 12.92*adjusted, 1.055*adjusted**(1/2.4)-.055)
+    return np.where((gap > 0)[:, None], srgb, rgb)
+
+
+def _neural_display_map(cmap):
+    """Retain native samples and alpha while lifting the dark ends of a neural theme."""
+    values = cmap(np.arange(cmap.N))
+    values[:, :3] = _lift_neuro_shadows(values[:, :3])
+    return ListedColormap(values, name=cmap.name + "_light").with_extremes(bad=cmap.get_bad())
+
+
+def neuro_cmap(code, *, discrete=False, reverse=False, original=False):
     """Return a gradient or its discrete anchors, optionally in reverse order.
 
     Either reverse=True or a trailing _r selects the reverse direction.
-    N10 retains its historical two colors. G03_r reverses the five-stop G03.
+    Continuous maps lift the darkest tones. Use original=True for the prior LUT.
+    Discrete keys keep their source colors. G03_r reverses the five-stop G03.
     Use signed_norm for signed contrasts with G08. Limits and roles stay fixed.
     """
     catalog = neuro_palettes(include_variants=True)
@@ -62,6 +92,8 @@ def neuro_cmap(code, *, discrete=False, reverse=False):
         stops = np.arange(len(colors))
         x = np.linspace(0, len(colors) - 1, 4096)
         lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
+        if not original:
+            lut = _lift_neuro_shadows(lut / 255) * 255
         cmap = ListedColormap(np.rint(lut) / 255, name=key)
     return cmap.reversed() if reverse else cmap
 
@@ -283,7 +315,10 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
         seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
                if custom_seq else mpl.colormaps[ramp])
         div = mpl.colormaps["RdBu_r"]
-        if not neural:
+        if neural and not theme_scales:
+            seq, div = _neural_display_map(seq), _neural_display_map(div)
+            custom_seq = True
+        elif not neural:
             stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
                      else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
             div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
