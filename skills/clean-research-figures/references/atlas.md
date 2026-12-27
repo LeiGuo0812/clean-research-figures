@@ -1,5 +1,34 @@
 # 神经影像分类色
 
+## 五套入选分类色
+
+用于可自行配色的脑网络、模块与区域类别。先保留已有项目的颜色与透明度。新图按类别数和相邻区域的可辨性选择，表格按编号排列。所有色位沿用[原始 HEX、透明度记录和出处](../scripts/neuro_category_palettes.json)。这些论文提供了配色，七网络对应关系由试色图定义。引用脑图时另行注明实际图谱和版本。
+
+| 编号 | 配色 | 原色数 | 七网络对应原色位（从 1 计） | 取色来源 |
+|---|---|---:|---|---|
+| K01 | 雾靛、湖绿与珊瑚 | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | [Chen X 等（2025）](https://www.nature.com/articles/s41392-025-02446-x) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC12536040.1/PMC12536040.1.pdf#page=6) Fig. 3 · PDF p. 6 |
+| K17 | 钴蓝、青绿与柠黄 | 8 | 1 · 2 · 3 · 5 · 6 · 7 · 8 | [Yang H 等（2026）](https://www.nature.com/articles/s41586-026-10271-7) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC13600939.1/PMC13600939.1.pdf#page=4) Fig. 2 · PDF p. 4 |
+| K19 | 翠绿、草莓与明黄 | 8 | 1 · 2 · 3 · 4 · 5 · 6 · 8 | [Wang ZA 等（2026）](https://www.nature.com/articles/s41593-025-02114-x) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC12779545.1/PMC12779545.1.pdf#page=3) Fig. 1 · PDF p. 3 |
+| K20 | 海松青、琥珀与覆盆子 | 6 | 1 · 2 · 3 · 4 · 缺 · 5 · 6 | [Cox 等（2024）](https://pubmed.ncbi.nlm.nih.gov/39146701/) · [图源](https://arxiv.org/pdf/2406.10395v3#page=5) Fig. 2 · PDF p.5 |
+| K44 | 群青、赤陶与葡萄紫 | 12 | 1 · 2 · 3 · 4 · 6 · 7 · 10 | [Zu S 等（2023）](https://www.nature.com/articles/s41586-023-06824-9) · [图源](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06824-9/MediaObjects/41586_2023_6824_Fig1_HTML.png) Fig. 1f |
+
+七个位置固定为视觉、躯体运动、背侧注意、显著性／腹侧注意、边缘、控制、默认网络。K17、K19 和 K44 的七网络示例只使用部分原色。K20 只有六色，试色图以遮罩标记未分配的边缘网络。完整七网络从另外四套选择。不要删除真实类别来迁就色板。K01、K17、K19、K20 源自矢量图，原始 alpha 为 1。K44 记录图中可见 RGB，原图层透明度未知，保留 `null`，不推断、不叠加透明效果。
+
+```python
+import cleanfig as cf
+
+library = cf.neuro_category_palettes()
+all_swatches = library["K44"]["colors"]  # 全部 12 色
+yeo = cf.neuro_categories("Yeo7", palette="K17")
+subset = cf.neuro_categories("Yeo7", ["Default", "Visual"], palette="K17")
+assert subset["Default"] == yeo["Default"]
+modules = cf.neuro_group_colors("K20", ["M1", "M2", "M3", "M4", "M5", "M6"])
+```
+
+自定义分类按研究预先定义的完整 ID 顺序依次分配原色，一次建表后跨图复用。子图直接从同一映射取子集。七网络复现必须使用上表固定色位。禁止插值、循环、按明暗重排或自动修改色值。类别超出容量时改选容量足够的色板、采用合适的图谱原色或分面。试色时为预览全部原色而循环展示的分区图不能作为正式的解剖标签映射。
+
+## 九套图谱原色
+
 先核对图谱名称、版本、分辨率、半球和标签字典。下表共 349 个标签，部分左右脑区共享同一颜色。色表只提供标签与原色的对应关系。它不执行脑区分割、配准或标签推断。
 
 | 调用名 | 标签数 | 匹配要点 | 依据 |

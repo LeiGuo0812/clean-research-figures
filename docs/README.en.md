@@ -78,7 +78,25 @@ Signal colors encode categories. Matrix colors encode correlations on a common s
 
 [Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
 
+## Categorical brain maps
+
+For new maps with a free choice of colors, select K01, K17, K19, K20 or K44 according to the number of categories and how well neighboring regions can be distinguished. Preserve existing study mappings. The five palettes are listed by ID. The numbered strips show the reviewed Yeo 7 assignments. The lower strips show all 41 source swatches.
+
+![Five palettes on the same left hemisphere, with original swatches](neuro_categories.png)
+
+Use `cf.neuro_categories("Yeo7", palette="K44")` for the seven fixed assignments, or `cf.neuro_group_colors("K20", ["M1", "M2", "M3"])` to bind custom categories in a stable study-wide order. K20 has six colors. The gray mask at Limbic (5*) indicates an unassigned network. For a complete seven-network map, choose one of the other four palettes. K44 retains 12 sampled RGB values with unknown original layer opacity.
+
+[Source values and provenance](../skills/clean-research-figures/scripts/neuro_category_palettes.json) · [Example](../examples/neuro_categories.py) · [PDF](neuro_categories.pdf) · [SVG](neuro_categories.svg) · [Caption](neuro_categories.md)
+
+To reproduce the comparison, install `nilearn` and `numba`, then supply the left hemisphere annotation from the [Yeo 2011 FreeSurfer release](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011). Run from the repository root with the path to your local file.
+
+```bash
+python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot --out outputs
+```
+
 Use `cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])` for an exact atlas label lookup. The [nine reference tables](../skills/clean-research-figures/references/atlas.md) include 349 labels. [Color key](atlas_colors.svg) · [Source table](atlas_colors.csv) · [Example](../examples/atlas_colors.py)
+
+## Continuous brain maps
 
 The default preview uses G03. For one-direction neural intensity choose G04 via `cf.style(neural_maps=True).seq`. Explicit A or neuro themes preserve Blues_light. Keep zero-centered scales for signed effects.
 

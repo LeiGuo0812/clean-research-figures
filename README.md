@@ -148,6 +148,32 @@ bar.set_label("Risk ratio")
 
 ## 神经影像分类色
 
+### 五套入选色板
+
+新建且可以自行配色的脑网络、分区和模块图，按类别数和相邻区域的可辨性选择。已有项目沿用已确认的映射。**K01、K17、K19、K20、K44** 分别保留 7、8、8、6、12 个原色，按编号展示。上条显示七网络实际用色，下方列出每套全部原色和 HEX。脑表面的阴影只用于显示解剖结构。
+
+![五套配色在同一左半球的外侧面、内侧面与原始色值对照](docs/neuro_categories.png)
+
+K20 的边缘网络（5*）未分配，灰色代表遮罩。完整七网络可以用其余四套。K44 保留图中采样的 12 个 RGB，原图层透明度未知。[固定色位和取色出处](skills/clean-research-figures/references/atlas.md) · [完整色值](skills/clean-research-figures/scripts/neuro_category_palettes.json) · [PDF](docs/neuro_categories.pdf) · [SVG](docs/neuro_categories.svg) · [图注](docs/neuro_categories.md)
+
+```python
+# 按入选图的固定色位复现七网络
+network = cf.neuro_categories("Yeo7", palette="K44")
+# 自定义模块按全研究预先定义的 ID 顺序分配，子图始终复用此表
+modules = cf.neuro_group_colors("K20", ["M1", "M2", "M3", "M4", "M5", "M6"])
+```
+
+[复现示例](examples/neuro_categories.py)需要额外安装 `nilearn` 与 `numba`，并从 [FreeSurfer 的 Yeo 2011 发布包](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011) 提供 fsaverage5 左半球分区。文件路径按本地位置替换。导出 216 dpi PNG、PDF、SVG 和图注。
+
+```bash
+python -m pip install nilearn numba
+python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot --out outputs
+```
+
+### 九套图谱原色
+
+省略 `palette` 时，`cf.neuro_categories` 保留图谱的标签和原色。
+
 固定解剖与功能图谱用原始标签查色。九套色表共 349 个标签，覆盖 Yeo 7/17、DU15、Schaefer 100 两个版本、Desikan–Killiany、SUIT、MDTB 和 Nettekoven Sym32。部分左右分区同色，保留侧别标注。DU15 的 16 号低置信度区域需单列。
 
 ![九套神经影像分类色](docs/atlas_colors.png)

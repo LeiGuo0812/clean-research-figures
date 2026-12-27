@@ -17,6 +17,8 @@ from cycler import cycler
 
 PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
 PREFERRED_NEURO = ("G03", "G04")
+# Review order only. Category count and project mappings determine applicability.
+SELECTED_NEURO_CATEGORIES = ("K01", "K17", "K19", "K20", "K44")
 PREFERRED_CONTINUOUS = {
     "seq": ("S01", "S03", "S06", "S08", "S13"),
     "div": ("V01", "V08", "V12"),
@@ -105,20 +107,62 @@ def neuro_atlases():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def neuro_categories(atlas, labels=None):
-    """Resolve exact atlas labels without cycling, interpolating or reordering colors."""
+def neuro_category_palettes():
+    """Selected K swatches in original order. Unknown source opacity stays None."""
+    path = Path(__file__).with_name("neuro_category_palettes.json")
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    return {code: entries[code] for code in SELECTED_NEURO_CATEGORIES}
+
+
+def _neuro_category_palette(code):
+    palettes = neuro_category_palettes()
+    key = str(code).strip().upper()
+    if key not in palettes:
+        raise ValueError("Choose a categorical brain palette from " + ", ".join(palettes))
+    return palettes[key]
+
+
+def neuro_group_colors(palette, labels):
+    """Bind a declared, complete group order to unaltered K colors once per project."""
+    colors = _neuro_category_palette(palette)["colors"]
+    if isinstance(labels, (str, bytes, set, frozenset)):
+        raise ValueError("Supply an ordered sequence of group IDs")
+    names = list(labels)
+    if (not names or any(label is None or not str(label).strip() for label in names)
+            or len(set(names)) != len(names)):
+        raise ValueError("Supply nonempty, unique group IDs")
+    if len(names) > len(colors):
+        raise ValueError(f"{palette} has {len(colors)} colors for {len(names)} groups. "
+                         "Choose a larger palette or use separate panels.")
+    return dict(zip(names, colors))
+
+
+def neuro_categories(atlas, labels=None, *, palette=None):
+    """Return official label colors, or explicitly reproduce a selected Yeo7 preview.
+
+    Never shift later labels to fill an omitted network. K20 has no Limbic
+    assignment. Only request a subset excluding Limbic when it is actually absent.
+    """
     tables = neuro_atlases()
     if atlas not in tables:
         raise ValueError("Choose the matching atlas version from " + ", ".join(tables))
     colors = tables[atlas]["colors"]
+    if palette is not None:
+        if atlas != "Yeo7":
+            raise ValueError("The selected network mapping is defined only for Yeo7")
+        rec = _neuro_category_palette(palette)
+        colors = {label: None if index is None else rec["colors"][index-1]
+                  for label, index in zip(colors, rec["yeo7_indices"], strict=True)}
     if labels is None:
-        return colors
+        labels = list(colors)
     if isinstance(labels, str):
         labels = [labels]
     result = {}
     for label in labels:
         if label not in colors:
             raise ValueError(f"{label!r} is absent from {atlas}. Verify label names and version.")
+        if colors[label] is None:
+            raise ValueError(f"{palette} has no color for {label}. Choose a complete palette.")
         result[label] = colors[label]
     return result
 

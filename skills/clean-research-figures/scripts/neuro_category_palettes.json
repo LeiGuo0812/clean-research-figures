@@ -1,0 +1,163 @@
+{
+  "K01": {
+    "title": "雾靛、湖绿与珊瑚",
+    "author": "Chen X",
+    "year": 2025,
+    "venue": "Signal Transduct Target Ther",
+    "paper": "Single-cell atlas of the esophageal squamous cell carcinoma immune ecosystem to predict immunotherapy response",
+    "article": "https://www.nature.com/articles/s41392-025-02446-x",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12536040.1/PMC12536040.1.pdf#page=6",
+    "figure": "Fig. 3 · PDF p. 6",
+    "method": "矢量取色",
+    "colors": [
+      "#64769F",
+      "#A97DB0",
+      "#A7D8CB",
+      "#9DA6C1",
+      "#32B19D",
+      "#73C9DB",
+      "#EC6D5C"
+    ],
+    "alpha": 1,
+    "note": "髓系细胞分群图例，按 cMo、ncMo、iMo、巨噬细胞、DC、pDC、其他排列。",
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "K17": {
+    "title": "钴蓝、青绿与柠黄",
+    "author": "Yang H",
+    "year": 2026,
+    "venue": "Nature",
+    "paper": "Lifespan single-cell transcriptomic atlas of the human prefrontal cortex",
+    "article": "https://www.nature.com/articles/s41586-026-10271-7",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600939.1/PMC13600939.1.pdf#page=4",
+    "figure": "Fig. 2 · PDF p. 4",
+    "method": "矢量取色",
+    "colors": [
+      "#197EC0",
+      "#179993",
+      "#D2AF81",
+      "#D5E3A1",
+      "#FED43A",
+      "#C71F26",
+      "#F37448",
+      "#F38CB9"
+    ],
+    "alpha": 1,
+    "note": "人类前额叶皮层图中神经元、胶质及血管等八类图例色，按横向原顺序。",
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "K19": {
+    "title": "翠绿、草莓与明黄",
+    "author": "Wang ZA",
+    "year": 2026,
+    "venue": "Nat Neurosci",
+    "paper": "Brain-wide analysis reveals movement encoding structured across and within brain areas",
+    "article": "https://www.nature.com/articles/s41593-025-02114-x",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779545.1/PMC12779545.1.pdf#page=3",
+    "figure": "Fig. 1 · PDF p. 3",
+    "method": "矢量取色",
+    "colors": [
+      "#5EBE81",
+      "#B4DBAE",
+      "#5FCCF2",
+      "#F06696",
+      "#BB5AA2",
+      "#FEBD19",
+      "#FEE124",
+      "#F9C3CF"
+    ],
+    "alpha": 1,
+    "note": "神经活动示意网络的脑区节点填色，重复脑区色去重，未取连接边。",
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ]
+  },
+  "K20": {
+    "title": "海松青、琥珀与覆盆子",
+    "author": "Cox",
+    "year": 2024,
+    "venue": "Medical Image Analysis",
+    "paper": "BrainSegFounder: Towards 3D foundation models for neuroimage segmentation",
+    "article": "https://pubmed.ncbi.nlm.nih.gov/39146701/",
+    "source": "https://arxiv.org/pdf/2406.10395v3#page=5",
+    "figure": "Fig. 2 · PDF p.5",
+    "method": "矢量取色",
+    "colors": [
+      "#073B4C",
+      "#118AB2",
+      "#06D6A0",
+      "#FFD166",
+      "#F78C6B",
+      "#EF476F"
+    ],
+    "alpha": 1.0,
+    "note": "作者稿 UK Biobank 招募年龄分类柱。按六个离散年龄组的填充色取值，未含灰色未知组。",
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      null,
+      5,
+      6
+    ]
+  },
+  "K44": {
+    "title": "群青、赤陶与葡萄紫",
+    "author": "Zu S",
+    "year": 2023,
+    "venue": "Nature",
+    "paper": "Single-cell analysis of chromatin accessibility in the adult mouse brain",
+    "article": "https://www.nature.com/articles/s41586-023-06824-9",
+    "source": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06824-9/MediaObjects/41586_2023_6824_Fig1_HTML.png",
+    "figure": "Fig. 1f",
+    "method": "图中取样",
+    "colors": [
+      "#568BC9",
+      "#DEB34B",
+      "#D52928",
+      "#D5868F",
+      "#3C6BB3",
+      "#84C347",
+      "#66458C",
+      "#F47E20",
+      "#A63994",
+      "#78CAE5",
+      "#7053A1",
+      "#9F4123"
+    ],
+    "alpha": null,
+    "note": "成年鼠脑染色质分区，取 Major region 十二种脑区图例。取自出版图例色块内部的可见 RGB，原绘图 alpha 未知。",
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      10
+    ]
+  }
+}
