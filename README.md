@@ -1,19 +1,19 @@
 # Clean Research Figures
 
-[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [示例图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
+[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [22 个模板](docs/templates.md) · [高清图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
-用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留逐项标注与组色，大写面板编号独立显示，说明性图注单独存文件。
+用 Codex 或 Python 绘制统计、心理、脑电和神经影像论文图。安装包内含 **22 个可运行示例及预览**，按任务选用。保留项目配色、逐项读数和大写编号，图注单独保存。
 
 <img src="docs/study_B5.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
-[模拟数据与源码](examples/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
+[模拟数据与源码](skills/clean-research-figures/templates/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
 
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
 
 ![模拟 P3 头皮地形图，圈出 Pz，三图共用色标](docs/eeg_topomap.png)
 
-[复现步骤](docs/examples.md#脑电地形图-eeg-scalp-maps) · [源码](examples/eeg_topomap.py) · [PDF](docs/eeg_topomap.pdf) · [SVG](docs/eeg_topomap.svg) · [图注](docs/eeg_topomap.md)
+[复现步骤](docs/examples.md#脑电地形图-eeg-scalp-maps) · [源码](skills/clean-research-figures/templates/eeg_topomap.py) · [PDF](docs/eeg_topomap.pdf) · [SVG](docs/eeg_topomap.svg) · [图注](docs/eeg_topomap.md)
 
 </details>
 
@@ -40,6 +40,16 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色
 核对缺失基线和缺访，标明各时点人数。保留图内图例，英文图注单独存文件，附可复现代码。
 ```
 
+## 选择模板
+
+| [四面板随访](skills/clean-research-figures/templates/study.py) | [八面板混合图](skills/clean-research-figures/templates/mixed.py) | [生存曲线与在险表](skills/clean-research-figures/templates/clinical.py) |
+|---|---|---|
+| [![随访](skills/clean-research-figures/assets/study.png)](docs/study_B5.pdf) | <a href="skills/clean-research-figures/assets/mixed.png"><img src="skills/clean-research-figures/assets/mixed.png" height="155" alt="八面板组图"></a> | [![生存](skills/clean-research-figures/assets/survival.png)](skills/clean-research-figures/assets/survival.png) |
+
+[浏览全部模板与输入要求](docs/templates.md) · [构图与适配](skills/clean-research-figures/references/composition.md) · [模板清单](skills/clean-research-figures/manifest.json)
+
+已有图优先沿用原布局。新图先选相近模板，核对数据结构、测量单位和分析方法后复用。示例中的模拟数据、区间算法和结论不自动套用到实际研究。
+
 ## 图内标注与图注
 
 | 保留在图内 | 写入独立图注 |
@@ -63,6 +73,14 @@ python examples/study.py
 
 在 `outputs/` 查看 `study_B5` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 B7 配色可运行 `python examples/study.py --palette B7`。
 
+在仓库根目录列出模板、查看输入和运行示例。仅安装了技能时，可在技能目录直接用 `python scripts/render_template.py`。
+
+```bash
+python skills/clean-research-figures/scripts/render_template.py
+python skills/clean-research-figures/scripts/render_template.py mixed --info
+python skills/clean-research-figures/scripts/render_template.py mixed --out outputs
+```
+
 ## 按成稿宽度排版
 
 把首页的 [183 mm 双栏图](docs/study_B5.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_B5_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
@@ -76,7 +94,9 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 - **先检查**　`cf.layout_report(fig, width_mm=85)` 估算等比缩放后的最小字号，按当前画布检查遮挡和越界。
 - **再导出**　`cf.export` 默认在原画布内尝试避让。遇到无法解决的文字重叠或越界会在写文件前抛出 `cf.LayoutError`。文字与曲线、散点相交的提示需看图确认。
 
-在自己的脚本中使用时，请保留同一版本的完整 [`scripts/`](skills/clean-research-figures/scripts/) 目录。详见[自动排版、标注移动与报错处理](skills/clean-research-figures/references/layout.md)。
+- **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_B5.pdf`。查看页面尺寸、字体嵌入、文字碰撞与越界提示。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
+
+自用和跨电脑迁移时保留同一版本的[完整技能目录](skills/clean-research-figures/)。[排版和成品核对说明](skills/clean-research-figures/references/layout.md)
 
 ## 配色速查
 

@@ -116,7 +116,7 @@ assert tuple(keys[k].color for k in ids) == cf.coloristr_colors("CR01", 5)
 
 ## Python
 
-依赖 Matplotlib 3.7+ 和 NumPy。将本技能的 [`scripts/`](../scripts/) 加到 Python 导入路径。分发复现代码时附上同一版本的完整目录，包含 `cleanfig.py`、`cleanfig_layout.py`、`cleanfig_marks.py` 和全部 JSON 色表。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
+依赖 Matplotlib 3.7+ 和 NumPy。将本技能的 [`scripts/`](../scripts/) 加到 Python 导入路径。使用[本地示例](templates.md)时也将技能根目录加入导入路径。分发复现代码时附上同一版本的完整目录，包含 `cleanfig.py`、`cleanfig_layout.py`、`cleanfig_marks.py` 和全部 JSON 色表。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
 
 ```python
 import matplotlib as mpl
