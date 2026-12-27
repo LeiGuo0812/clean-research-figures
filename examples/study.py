@@ -147,7 +147,7 @@ CAPTION = (
 )
 
 
-def render(palette, out):
+def render(palette, out, *, width_mm=None, min_pt=None, grow=False):
     theme = cf.style(palette, neural_maps=True)
     styles = cf.group_styles(theme, GROUPS, reference="Control", focus="Intervention")
     changes, waves = simulate()
@@ -159,8 +159,11 @@ def render(palette, out):
     distributions(fig.add_axes([.600, .600, .374, .350]), changes, styles)
     potentials(fig.add_axes([.093, .105, .370, .350]), waves, styles)
     contrasts(fig.add_axes([.605, .105, .205, .310]), changes)
-    cf.export(fig, out / f"study_{palette}", CAPTION)
-    plt.close(fig)
+    try:
+        cf.export(fig, out / f"study_{palette}", CAPTION,
+                  width_mm=width_mm, min_pt=min_pt, grow=grow)
+    finally:
+        plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -168,5 +171,8 @@ if __name__ == "__main__":
     parser.add_argument("--palette", type=str.upper, choices=cf.PREFERRED_PALETTES,
                         default=cf.PREFERRED_PALETTES[0])
     parser.add_argument("--out", type=Path, default=Path("outputs"))
+    parser.add_argument("--width-mm", type=float, help="Final figure width in mm (default 183)")
+    parser.add_argument("--min-pt", type=float, help="Optional minimum text size in points")
+    parser.add_argument("--grow", action="store_true", help="Allow extra height when panels wrap")
     args = parser.parse_args()
-    render(args.palette, args.out)
+    render(args.palette, args.out, width_mm=args.width_mm, min_pt=args.min_pt, grow=args.grow)

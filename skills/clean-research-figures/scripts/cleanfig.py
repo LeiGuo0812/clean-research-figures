@@ -15,6 +15,8 @@ from matplotlib.text import Text
 from matplotlib import patheffects
 from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeNorm
 from cycler import cycler
+import cleanfig_layout as _layout
+from cleanfig_layout import LayoutError, movable
 
 PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
 PREFERRED_NEURO = ("G03", "G04")
@@ -672,7 +674,7 @@ def key_label(text):
     """Mark a manually placed key label. Apply the 10% increase only once."""
     if not hasattr(text, "_cleanfig_base_pt"):
         text._cleanfig_base_pt = text.get_fontsize()
-    text.set_fontsize(text._cleanfig_base_pt * 1.1)
+    text.set_fontsize(max(text._cleanfig_base_pt * 1.1, getattr(text, "_cleanfig_floor", 0)))
     text.set_fontweight("bold")
     return text
 
@@ -693,7 +695,7 @@ def typography(fig):
             key_label(text)
     return fig
 
-def check(fig):
+def _review(fig):
     """Check tagged panel IDs and structural titles. Return a partial review list.
 
     Axis names, ticks, colorbar labels and panel letters require a separate check.
@@ -738,14 +740,44 @@ def check(fig):
     # Return them explicitly for content review instead of deleting by regex.
     return review
 
-def export(fig, base, caption, *, dpi=450, svg=True):
+def layout_report(fig, *, width_mm=None, min_pt=None):
+    """Check drawn artists and estimate type size at a final print width."""
+    _review(fig)
+    return _layout._measure(fig, width_mm=width_mm, min_pt=min_pt)[0]
+
+
+def auto_layout(fig, *, width_mm=None, min_pt=None, grow=False, strict=True):
+    """Fit a final static figure, with an optional type floor and height growth."""
+    _review(fig)
+    return _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow, strict=strict)
+
+
+def check(fig, *, strict=False, width_mm=None, min_pt=None):
+    """Retain the legacy label list and also check the rendered geometry."""
+    review = _review(fig)
+    report = _layout._measure(fig, width_mm=width_mm, min_pt=min_pt)[0]
+    _layout.notify(report, strict)
+    return review
+
+
+def export(fig, base, caption, *, dpi=450, svg=True, layout="auto",
+           width_mm=None, min_pt=None, grow=False):
     """Write PNG, PDF, editable-text SVG and a UTF-8 caption. Supply source code separately."""
     base=Path(base)
     if not isinstance(caption,str) or not caption.strip():
         raise ValueError("Supply a separate caption")
     if base.suffix.lower() in {".png",".pdf",".svg",".md"}:
         base=base.with_suffix("")
-    review=check(fig)
+    if layout == "auto":
+        report=auto_layout(fig, width_mm=width_mm, min_pt=min_pt, grow=grow)
+        _layout.notify(report, True)
+        review=_review(fig)
+    elif layout == "check":
+        if width_mm is not None or grow:
+            raise ValueError("Use automatic layout to change the requested dimensions.")
+        review=check(fig, strict=True, min_pt=min_pt)
+    else:
+        raise ValueError("Choose layout='auto' or 'check'.")
     base.parent.mkdir(parents=True,exist_ok=True)
     with mpl.rc_context({"svg.fonttype":"none", "svg.image_inline":True}):
         for ext in ("png","pdf")+(("svg",) if svg else ()):

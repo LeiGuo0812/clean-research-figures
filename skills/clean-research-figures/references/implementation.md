@@ -125,7 +125,7 @@ P6 的六个分类色取自 [ColorBrewer Dark2](https://colorbrewer2.org/?n=6&sc
 
 ## Python
 
-依赖 Matplotlib 3.7+ 和 NumPy。把本 skill 的 scripts 加到绘图项目导入路径，或随复现代码附上同一目录内的 cleanfig.py、palettes.json、bio_palettes.json、neuro_palettes.json、neuro_atlases.json、neuro_category_palettes.json 和 continuous_palettes.json。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
+依赖 Matplotlib 3.7+ 和 NumPy。将本技能的 [`scripts/`](../scripts/) 加到 Python 导入路径。分发复现代码时附上同一版本的完整目录，包含 `cleanfig.py`、`cleanfig_layout.py`、`cleanfig_marks.py` 和全部 JSON 色表。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
 
 ```python
 import matplotlib as mpl
@@ -177,6 +177,8 @@ for ax, field in zip((ax_a, ax_b), fields):
 G07 若按十分位分组，用同一参考总体的有限、未遮罩数值计算 11 个分位点 `edges`，并在所有可比面板共用。若有重复边界，先根据分析方案减少分箱数或使用预设阈值。边界严格递增时可用 `mpl.colors.BoundaryNorm(edges, 10, clip=True)` 搭配 `cf.neuro_cmap("G07", discrete=True)`。最大值归入末箱，超出参考范围的值归入首尾箱，须核实是否符合分析设定。
 
 ## 字体与字号
+
+成稿宽度、字号下限、遮挡检查和自动重排请参阅[自动排版与复核](layout.md)。
 
 英文与数字默认 Arial，中文默认微软雅黑（Microsoft YaHei）。`cf.style` 仅对整体缺少 Arial 发出专门警告。核查中英文常规体、粗体、缺字和实际回退，使用替代字体时告知用户。PDF 检查字体嵌入，SVG 保留文字节点并说明目标机所需字体、可编辑部分与内嵌位图。新图在白底上需要黑色的常规文字和轴线使用不透明的 #000000。已有图元的颜色、背景和透明度按原值保留。
 

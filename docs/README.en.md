@@ -1,12 +1,12 @@
 # Clean Research Figures
 
-[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Example gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
+[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Layout](#fit-a-figure-to-print-width) · [Example gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
 
-Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Python. Keep group colors consistent across panels, retain in-plot labels and write a separate figure caption.
+Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Python. Fit panels to print width, check type size and catch overlaps and clipping. Keep group colors and annotations intact and supply a separate caption.
 
 <img src="study_D.png" width="650" alt="Four panels showing follow-up curves, individual changes, Pz event-related potentials and a forest plot of group differences">
 
-Simulated follow-up study with 48 participants per group. [Code](../examples/study.py) · [PDF](study_D.pdf) · [SVG](study_D.svg) · [Caption](study_D.md)
+Simulated follow-up study with 48 participants per group. [Code](../examples/study.py) · [PDF](study_D.pdf) · [Two-column SVG](study_D.svg) · [Single-column SVG](study_D_85mm.svg) · [Caption](study_D.md)
 
 <details>
 <summary>EEG scalp maps · Simulated P3 (300–500 ms)</summary>
@@ -35,6 +35,7 @@ Use $clean-research-figures with visits.csv (id, arm, week, score).
 A is the control and B is the intervention. Use palette D.
 Use each person's week 0 score as their baseline.
 Plot mean change by week on the left and individual week 12 changes on the right.
+Fit the figure to 180 mm. Check type size, legend placement and clipping.
 Check for missing baselines and visits. Show sample sizes by week.
 Include an English caption and reproducible code.
 ```
@@ -51,6 +52,21 @@ python examples/study.py
 ```
 
 The script writes four `study_D` files to `outputs/` (450 dpi PNG, PDF with embedded fonts, SVG with editable text and a Markdown caption). Run `python examples/study.py --palette H` to try palette H.
+
+## Fit a figure to print width
+
+Scaling the [183 mm figure](study_D.svg) to 85 mm would shrink its smallest text from 7 pt to about 3.25 pt. This command [stacks the four panels in one column](study_D_85mm.svg) and retains the follow-up values, the P3 window and the confidence intervals beside the forest plot.
+
+```bash
+python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
+```
+
+The 7 pt minimum applies to this example. The `--grow` flag allows extra height. Check the available page height before submission, as this figure is about 258 mm tall.
+
+- **Inspect** with `cf.layout_report(fig, width_mm=85)` to estimate the smallest text after scaling and check the current canvas for overlaps and clipping.
+- **Export** with `cf.export`. By default it tries to resolve collisions within the original canvas. Unresolved text overlaps or overflow raise `cf.LayoutError` before any files are written. Inspect warnings about text touching lines or points visually.
+
+For your own scripts, keep the full [`scripts/`](../skills/clean-research-figures/scripts/) directory from one revision. See [layout, label placement and error handling](../skills/clean-research-figures/references/layout.md) (in Chinese).
 
 ## Choose a palette
 

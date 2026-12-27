@@ -1,12 +1,12 @@
 # Clean Research Figures
 
-[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [示例图册](docs/examples.md) · [完整绘图规则](skills/clean-research-figures/SKILL.md)
+[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [示例图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
-用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。跨面板统一组色，保留图内标注，另附独立图注。
+用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留图内标注与组色，另附独立图注。
 
 <img src="docs/study_D.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
-模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_D.pdf) · [SVG](docs/study_D.svg) · [图注](docs/study_D.md)
+模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_D.pdf) · [双栏 SVG](docs/study_D.svg) · [单栏 SVG](docs/study_D_85mm.svg) · [图注](docs/study_D.md)
 
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
@@ -36,6 +36,7 @@ https://github.com/LeiGuo0812/clean-research-figures/tree/main/skills/clean-rese
 A 组为对照，B 组为干预。以第 0 周为个人基线，使用 D 配色。
 左图画各周平均变化曲线。
 右图画第 12 周相对基线的个体变化分布。
+按 180 mm 宽排版，检查字号、图例遮挡和文字越界。
 核对缺失基线和缺访，标明各时点人数，附英文图注和可复现代码。
 ```
 
@@ -51,6 +52,21 @@ python examples/study.py
 ```
 
 在 `outputs/` 查看 `study_D` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 H 配色可运行 `python examples/study.py --palette H`。
+
+## 按成稿宽度排版
+
+把首页的 [183 mm 双栏图](docs/study_D.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_D_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
+
+```bash
+python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
+```
+
+这里的 7 pt 是示例下限。`--grow` 允许增加高度，示例成图约高 258 mm，投稿前请核对版心高度。
+
+- **先检查**　`cf.layout_report(fig, width_mm=85)` 估算等比缩放后的最小字号，按当前画布检查遮挡和越界。
+- **再导出**　`cf.export` 默认在原画布内尝试避让。遇到无法解决的文字重叠或越界会在写文件前抛出 `cf.LayoutError`。文字与曲线、散点相交的提示需看图确认。
+
+在自己的脚本中使用时，请保留同一版本的完整 [`scripts/`](skills/clean-research-figures/scripts/) 目录。详见[自动排版、标注移动与报错处理](skills/clean-research-figures/references/layout.md)。
 
 ## 配色速查
 
