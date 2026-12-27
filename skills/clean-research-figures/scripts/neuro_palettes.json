@@ -88,5 +88,51 @@
     "method": "作者代码",
     "article": "https://www.nature.com/articles/s41593-023-01282-y",
     "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L514-L522"
+  },
+  "SBP": {
+    "name": "SimpleBrainPlot 红、浅黄与绿",
+    "source_kind": "连续",
+    "method": "pySimpleBrainPlot 默认色阶",
+    "source": "https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py",
+    "source_cmap": "RdYlGn",
+    "cmap_range": [
+      0.15,
+      0.85
+    ],
+    "samples": 256,
+    "colors": [
+      "#E54E35", "#E65036", "#E65036", "#E75337", "#E95538", "#E95538", "#EA5739", "#EB5A3A",
+      "#EC5C3B", "#EC5C3B", "#ED5F3C", "#EE613E", "#EE613E", "#EF633F", "#F16640", "#F16640",
+      "#F26841", "#F36B42", "#F46D43", "#F46D43", "#F47044", "#F57245", "#F57245", "#F57547",
+      "#F57748", "#F57748", "#F67A49", "#F67C4A", "#F67F4B", "#F67F4B", "#F7814C", "#F7844E",
+      "#F7844E", "#F8864F", "#F88950", "#F88950", "#F88C51", "#F98E52", "#F99153", "#F99153",
+      "#F99355", "#FA9656", "#FA9656", "#FA9857", "#FA9B58", "#FB9D59", "#FB9D59", "#FBA05B",
+      "#FBA35C", "#FBA35C", "#FCA55D", "#FCA85E", "#FCA85E", "#FCAA5F", "#FDAD60", "#FDAF62",
+      "#FDAF62", "#FDB163", "#FDB365", "#FDB365", "#FDB567", "#FDB768", "#FDB768", "#FDB96A",
+      "#FDBB6C", "#FDBD6D", "#FDBD6D", "#FDBF6F", "#FDC171", "#FDC171", "#FDC372", "#FDC574",
+      "#FDC574", "#FDC776", "#FEC877", "#FECA79", "#FECA79", "#FECC7B", "#FECE7C", "#FECE7C",
+      "#FED07E", "#FED27F", "#FED481", "#FED481", "#FED683", "#FED884", "#FED884", "#FEDA86",
+      "#FEDC88", "#FEDC88", "#FEDE89", "#FEE08B", "#FEE18D", "#FEE18D", "#FEE28F", "#FEE491",
+      "#FEE491", "#FEE593", "#FEE695", "#FEE695", "#FEE797", "#FEE999", "#FEEA9B", "#FEEA9B",
+      "#FEEB9D", "#FEEC9F", "#FEEC9F", "#FEEDA1", "#FEEFA3", "#FEEFA3", "#FFF0A6", "#FFF1A8",
+      "#FFF2AA", "#FFF2AA", "#FFF3AC", "#FFF5AE", "#FFF5AE", "#FFF6B0", "#FFF7B2", "#FFF8B4",
+      "#FFF8B4", "#FFFAB6", "#FFFBB8", "#FFFBB8", "#FFFCBA", "#FFFDBC", "#FFFDBC", "#FFFEBE",
+      "#FEFFBE", "#FDFEBC", "#FDFEBC", "#FBFDBA", "#FAFDB8", "#FAFDB8", "#F8FCB6", "#F7FCB4",
+      "#F7FCB4", "#F5FBB2", "#F4FAB0", "#F2FAAE", "#F2FAAE", "#F1F9AC", "#EFF8AA", "#EFF8AA",
+      "#EEF8A8", "#ECF7A6", "#EBF7A3", "#EBF7A3", "#E9F6A1", "#E8F59F", "#E8F59F", "#E6F59D",
+      "#E5F49B", "#E5F49B", "#E3F399", "#E2F397", "#E0F295", "#E0F295", "#DFF293", "#DDF191",
+      "#DDF191", "#DCF08F", "#DAF08D", "#DAF08D", "#D9EF8B", "#D7EE8A", "#D5ED88", "#D5ED88",
+      "#D3EC87", "#D1EC86", "#D1EC86", "#CFEB85", "#CDEA83", "#CDEA83", "#CBE982", "#C9E881",
+      "#C7E77F", "#C7E77F", "#C5E67E", "#C3E67D", "#C3E67D", "#C1E57B", "#BFE47A", "#BDE379",
+      "#BDE379", "#BBE278", "#B9E176", "#B9E176", "#B7E075", "#B5DF74", "#B5DF74", "#B3DF72",
+      "#B1DE71", "#AFDD70", "#AFDD70", "#ADDC6F", "#ABDB6D", "#ABDB6D", "#A9DA6C", "#A7D96B",
+      "#A7D96B", "#A5D86A", "#A2D76A", "#A0D669", "#A0D669", "#9DD569", "#9BD469", "#9BD469",
+      "#98D368", "#96D268", "#96D268", "#93D168", "#91D068", "#8ECF67", "#8ECF67", "#8CCD67",
+      "#89CC67", "#89CC67", "#87CB67", "#84CA66", "#82C966", "#82C966", "#7FC866", "#7DC765",
+      "#7DC765", "#7AC665", "#78C565", "#78C565", "#75C465", "#73C264", "#70C164", "#70C164",
+      "#6EC064", "#6BBF64", "#6BBF64", "#69BE63", "#66BD63", "#66BD63", "#63BC62", "#60BA62",
+      "#5DB961", "#5DB961", "#5AB760", "#57B65F", "#57B65F", "#54B45F", "#51B35E", "#51B35E",
+      "#4EB15D", "#4BB05C", "#48AE5C", "#48AE5C", "#45AD5B", "#42AC5A", "#42AC5A", "#3FAA59"
+    ]
   }
 }

@@ -213,9 +213,27 @@ colors = cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])
 
 **脑图预览优先 G03，单向强度优先 G04。** `cf.neuro_cmap()` 默认 G03，`cf.style(neural_maps=True).seq` 默认 G04。点名 A 或 neuro 时沿用 A 的 Blues_light。原有图版保留编号和次序。其他色系有 N03、G01、G02、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
 
-神经影像连续色阶统一使用暗部提亮版。图层和色条使用同一映射，保留脑沟阴影和色限。G03 和 N10 的色阶较浅，保持原样。G08 的白色中点和离散色块保持不变。
+N/G 系列沿用原有暗端提亮规则。图层和色条使用同一映射，保留脑沟阴影和色限。G03 和 N10 的色阶较浅，保持原样。G08 的白色中点和离散色块保持不变。
 
 N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧图可继续使用 `cf.neuro_cmap("N10")`，查原始色值用 `cf.neuro_palettes(include_variants=True)["N10"]`。差值图默认负蓝正红。G08 为负黄正紫，G08_r 为负紫正黄，两者的零点均为白色。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
+
+### SimpleBrainPlot 脑区连续色
+
+`cf.neuro_cmap("SBP")` 复现 [pySimpleBrainPlot](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349) 默认连续色阶。按[原方法](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194)取 `RdYlGn` 的 15% 至 85% 区间，共 256 个色位，保留原始 RGBA。由低到高为红 `#E54E35`、浅黄 `#FEFFBE`、绿 `#3FAA59`。点名使用时可传 `"SimpleBrainPlot"`，反向用 `"SBP_r"`。不改变 G03 和 G04 的优先级。
+
+![SBP 在左半球 34 个脑区的外侧面与内侧面示例](docs/simplebrainplot.png)
+
+图中为模拟连续值，两个视角共用 −1 至 1 的色限。脑区按数值着色。直接向 pySimpleBrainPlot 传入已截取的色阶时，设置 `cmap_range=(0.0, 1.0)`，以免截取两次。
+
+[脚本](examples/simplebrainplot.py) · [PDF](docs/simplebrainplot.pdf) · [SVG](docs/simplebrainplot.svg) · [模拟值与填色](docs/simplebrainplot.csv) · [图注](docs/simplebrainplot.md) · [使用说明](skills/clean-research-figures/references/neuro.md#simplebrainplot-脑区连续色)
+
+复现时使用上文的 fsaverage5 左半球 DK 标注，另需 `nilearn` 和 `numba`。使用色阶本身只需 Matplotlib 和 NumPy。
+
+```bash
+python examples/simplebrainplot.py --annot fsaverage5/label/lh.aparc.annot --out outputs
+```
+
+### N/G 系列脑表面对照
 
 ![同一左半球外侧面的模拟数值场分别使用七个脑图配色系列](docs/brain_maps.png)
 

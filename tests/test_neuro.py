@@ -32,22 +32,46 @@ class BrainPalettes(unittest.TestCase):
         self.assertEqual(cf.style(neural_maps=True).seq.name, "G04")
 
     def test_discrete_anchors_and_continuous_resolution(self):
-        self.assertEqual(list(cf.neuro_palettes()), "G03 G04 N03 G01 G02 G07 G08".split())
+        self.assertEqual(list(cf.neuro_palettes()), "G03 G04 N03 G01 G02 G07 G08 SBP".split())
         records = cf.neuro_palettes(include_variants=True)
-        self.assertEqual(set(records), set("N03 N10 G01 G02 G03 G04 G07 G08".split()))
+        self.assertEqual(set(records), set("N03 N10 G01 G02 G03 G04 G07 G08 SBP".split()))
         for code, row in records.items():
             with self.subTest(code=code):
                 colors = row["colors"]
                 expected = mpl.colors.to_rgba_array(colors)[:, :3] * 255
-                self.assertEqual(cf.neuro_cmap(code.lower()).N, 4096)
+                self.assertEqual(cf.neuro_cmap(code.lower()).N, 256 if code == "SBP" else 4096)
                 discrete = cf.neuro_cmap(code, discrete=True)
                 self.assertEqual(discrete.N, len(colors))
                 np.testing.assert_allclose(discrete(np.arange(discrete.N))[:, :3], expected / 255)
 
+    def test_simplebrainplot_matches_native_rgba_and_svg_colors(self):
+        samples = mpl.colormaps["RdYlGn"](np.linspace(.15, .85, 256))
+        reference = mpl.colors.LinearSegmentedColormap.from_list("reference", samples)
+        positions = np.arange(256)
+        expected = reference(positions)
+        for name in ("SBP", "SimpleBrainPlot", "pysimplebrainplot"):
+            cmap = cf.neuro_cmap(name)
+            np.testing.assert_array_equal(cmap(positions), expected)
+            np.testing.assert_array_equal(cf.neuro_cmap(name + "_r")(positions), expected[::-1])
+            self.assertEqual(cmap(np.ma.masked)[-1], 0)
+        keys = [mpl.colors.to_hex(row).upper() for row in expected]
+        self.assertEqual(cf.neuro_palettes()["SBP"]["colors"], keys)
+        self.assertEqual([keys[i] for i in (0, 127, 128, 255)],
+                         ["#E54E35", "#FFFEBE", "#FEFFBE", "#3FAA59"])
+
+    def test_simplebrainplot_numeric_limits(self):
+        cm = cf.neuro_cmap("SBP")
+        norm = cf.signed_norm([-2, 1], [0, 2])
+        np.testing.assert_array_equal(cm(norm([-2, 0, 2])), cm([0., .5, 1.]))
+        self.assertEqual(cm(-.1), cm(0.))
+        self.assertEqual(cm(1.1), cm(1.))
+        self.assertEqual(cf.neuro_cmap().name, "G03")
+        self.assertEqual(cf.style(neural_maps=True).seq.name, "G04")
+
     def test_continuous_dark_ends_and_reference_colors(self):
         endpoints = {"N03":"#63396e", "G01":"#712f93", "G02":"#40597a",
                      "G04":"#984e67", "G07":"#8b339d", "G08":"#8b329d"}
-        for code in cf.neuro_palettes(include_variants=True):
+        for code in "N03 N10 G01 G02 G03 G04 G07 G08".split():
             with self.subTest(code=code):
                 anchors = cf.neuro_palettes(include_variants=True)[code]["colors"]
                 rgb = mpl.colors.to_rgba_array(anchors)

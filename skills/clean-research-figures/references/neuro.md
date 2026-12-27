@@ -19,8 +19,9 @@
 | G02 | 粉雾 → 雾蓝 → 深海 | 单向强度、概率和热图，冷色 |
 | G07 | 金黄 → 浅金 → 淡紫 → 紫罗兰 | 原十阶适合分位组。明度先升后降，中部没有白色零点 |
 | G08 | 金黄 → 白 → 深紫 | 有明确定义的中点。用于差值时负黄、零白、正紫，标明对比方向 |
+| SBP | 红 → 浅黄 → 绿 | 按脑区展示连续数值，复现 pySimpleBrainPlot 默认配色。反向用 `SBP_r` |
 
-**连续色统一提亮暗端。** 对 N03、G01、G02、G04、G07、G08 使用柔和的暗部提亮。G03 和旧编号 N10 全程较浅，保持原样。G08 保留金黄色和白色中点。用同一色阶对象绘制数值图层与色条，保持色限、数据符号、阈值与透明度。保留脑沟和脑回的明暗层次，避免再对整张图片加亮。
+**N/G 系列的暗端处理。** 对 N03、G01、G02、G04、G07、G08 使用柔和的暗部提亮。G03 和旧编号 N10 全程较浅，保持原样。G08 保留金黄色和白色中点。用同一色阶对象绘制数值图层与色条，保持色限、数据符号、阈值与透明度。保留脑沟和脑回的明暗层次，避免再对整张图片加亮。
 
 | 连续色阶 | 深色端 |
 |---|---|
@@ -37,10 +38,28 @@
 
 **编号说明。** N10 归入 G03 系列。其原始双色为兰花色 #C777B0 和冰青色 #6FCBDC，与 G03 五色反向的色值略有不同。只有明确指定 N10 或复现旧图时用 `cf.neuro_cmap("N10")`。可从 `cf.neuro_palettes(include_variants=True)["N10"]["colors"]` 读取原色。
 
-N/G 连续色阶先按原始 sRGB 锚点等距线性插值至 4096 个样点，再按 D65 白点计算 CIELAB 明度 L*。令 `d = max(52 − L*, 0)`，对明度增加 `0.52 × d² / (d + 5)`，保持 a*、b*，转回 sRGB 后量化至 8 位，按需倒序。JSON 中的锚点用于离散分级、插值和文献溯源。连续绘图时始终使用完成明度变换的色阶。跨语言可直接导出 `cf.neuro_cmap("N03")(np.arange(4096), bytes=True)[:, :3]`。
+N/G 连续色阶先按原始 sRGB 锚点等距线性插值至 4096 个样点，再按 D65 白点计算 CIELAB 明度 L*。令 `d = max(52 − L*, 0)`，对明度增加 `0.52 × d² / (d + 5)`，保持 a*、b*，转回 sRGB 后量化至 8 位，按需倒序。JSON 中的锚点用于离散分级、插值和文献溯源。连续绘图时始终使用完成明度变换的色阶。N/G 系列跨语言可直接导出 `cf.neuro_cmap("N03")(np.arange(4096), bytes=True)[:, :3]`。
 
 - 有符号差值默认负蓝正红。指定 G08 时用 `cmap=cf.neuro_cmap("G08")` 和 `norm=cf.signed_norm(field1, field2)`，共用对称色限。G08 反向后负紫、零白、正黄，图注同步说明。用于有实际中点的其他指标时，显式设置该中点。白色有数值含义，缺失值用掩膜或另设颜色。
 - 需要原始分级时用 `cf.neuro_cmap("G07", discrete=True)`，配合实际分箱边界和 `BoundaryNorm`。按编号要求渐变时保持默认连续形式。无序标签用离散类别键，组别的亮暗规则不改变数值场方向。
+
+### SimpleBrainPlot 脑区连续色
+
+`SBP`、`SimpleBrainPlot` 和 `pySimpleBrainPlot` 指向同一色阶。按 [pySimpleBrainPlot 默认设置](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349)和[采样代码](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194)，在 Matplotlib `RdYlGn` 的 0.15 至 0.85 之间等距取样，含端点，保留 256 个色位。低端 `#E54E35`，归一化 0.5 处 `#FEFFBE`，高端 `#3FAA59`。完整 HEX 表见 [SBP 记录](../scripts/neuro_palettes.json)。保持原始 RGBA，不应用 N/G 的暗端提亮，也不要把截取比例当成数据的分位数阈值。
+
+```python
+import cleanfig as cf
+from matplotlib.colors import Normalize, to_hex
+
+cmap = cf.neuro_cmap("SBP")
+norm = Normalize(vmin=-1, vmax=1, clip=True)
+values = [-1.0, -0.5, 0.0, 0.5, 1.0]
+fills = [to_hex(cmap(norm(v))) for v in values]
+```
+
+- 按图谱标签匹配每个脑区的数值。用同一个 `norm` 和 `cmap` 绘制脑区与色条。每区一个数值，按值映射，禁止按区域顺序循环。独立排除内侧壁、背景与缺失区。
+- 使用[上游色限规则](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L385-L400)时，缺省范围取有效数据的最小和最大值。未设色限且全为同一值时映射至 0.5。需要零点对应浅黄色时使用对称范围。多个可比子图共用色限。红绿不代表临床好坏或实验角色。
+- 直接调用 pySimpleBrainPlot 时，使用其默认 `cm` 和 `cmap_range` 即可。若传入已截取的 `cm=cf.neuro_cmap("SBP")`，须同时传 `cmap_range=(0.0, 1.0)`，避免重复截取。色值对照以 `matplotlib.colors.to_hex` 转换的 SVG 填色为准。
 
 ## EEG、ERP 与时频
 

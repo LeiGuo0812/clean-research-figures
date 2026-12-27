@@ -36,7 +36,7 @@ def bio_palettes():
     return json.loads(Path(__file__).with_name("bio_palettes.json").read_text(encoding="utf-8"))
 
 def neuro_palettes(*, include_variants=False):
-    """Original source anchors. Use neuro_cmap for the displayed continuous scale."""
+    """Source anchors for N/G and the full 256-color display table for SBP."""
     catalog = json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
     catalog = {**{k: catalog[k] for k in PREFERRED_NEURO}, **catalog}
     if include_variants:
@@ -77,7 +77,7 @@ def neuro_cmap(code=PREFERRED_NEURO[0], *, discrete=False, reverse=False):
     """Return a gradient or its discrete anchors, optionally in reverse order.
 
     Either reverse=True or a trailing _r selects the reverse direction.
-    Continuous maps always lift the darkest tones before surface shading.
+    N/G gradients lift the darkest tones. SBP preserves pySimpleBrainPlot exactly.
     Discrete keys keep their source colors. G03_r reverses the five-stop G03.
     Use signed_norm for signed contrasts with G08. Limits and roles stay fixed.
     """
@@ -85,11 +85,21 @@ def neuro_cmap(code=PREFERRED_NEURO[0], *, discrete=False, reverse=False):
     key = str(code).strip().upper()
     if key.endswith("_R"):
         key, reverse = key[:-2], True
+    if key in ("SIMPLEBRAINPLOT", "PYSIMPLEBRAINPLOT"):
+        key = "SBP"
     if key not in catalog:
         raise ValueError("Choose a brain palette from " + ", ".join(catalog))
     colors = catalog[key]["colors"]
     if discrete:
         cmap = ListedColormap(colors, name=key + "_discrete")
+    elif key == "SBP":
+        # Keep the source float RGBA samples. The HEX table records the SVG fills.
+        spec = catalog[key]
+        base = mpl.colormaps[spec["source_cmap"]]
+        count = spec["samples"]
+        rgba = base(np.linspace(*spec["cmap_range"], count))
+        source = LinearSegmentedColormap.from_list(key, rgba, N=count)
+        cmap = ListedColormap(source(np.arange(count)), name=key)
     else:
         # Round once before reversing so all 4096 entries mirror exactly.
         rgb = mpl.colors.to_rgba_array(colors)[:, :3] * 255

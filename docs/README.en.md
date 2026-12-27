@@ -112,9 +112,17 @@ Use `cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])` for an exact
 
 The default preview uses G03. For one-direction neural intensity choose G04 via `cf.style(neural_maps=True).seq`. Explicit A or neuro themes preserve Blues_light. Keep zero-centered scales for signed effects.
 
-The seven [brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
+Use `cf.neuro_cmap("SBP")` for the [pySimpleBrainPlot default](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349). The [source algorithm](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194) samples 256 colors from 0.15 to 0.85 of `RdYlGn`, from red to pale yellow to green. SBP preserves those samples without further lightening. Use `SBP_r` to reverse the palette. If you pass the resulting map back to pySimpleBrainPlot, set `cmap_range=(0.0, 1.0)` to avoid a second crop.
 
-All continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors.
+![Simulated left DK parcel measurements with the SBP scale](simplebrainplot.png)
+
+[Example](../examples/simplebrainplot.py) · [PDF](simplebrainplot.pdf) · [SVG](simplebrainplot.svg) · [Values and fills](simplebrainplot.csv) · [Caption](simplebrainplot.md)
+
+For the cortical surface example, install `nilearn` and `numba` and run `python examples/simplebrainplot.py --annot fsaverage5/label/lh.aparc.annot --out outputs`. The colormap itself only requires NumPy and Matplotlib.
+
+The seven [N/G brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
+
+N/G continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors.
 
 ![Seven gradients on the same simulated left cortical surface](brain_maps.png)
 
