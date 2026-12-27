@@ -3,6 +3,7 @@
 Run python -B tests/test_roles.py. Set CLEANFIG_MODULE to the installed
 skill's scripts directory to exercise that copy instead of the working tree.
 """
+from dataclasses import replace
 from itertools import permutations
 import json
 import os
@@ -22,6 +23,15 @@ import cleanfig as cf
 
 PREFERRED = ("D", "H", "B2", "B5", "B7", "B11")
 ALIASES = {"D": "contrast", "H": "soft"}
+# Reviewed reference and focus values. These must hold even for a darker focus.
+REVIEWED = {
+    "D": ("#4575B4", "#D73027"),
+    "H": ("#606798", "#B83C72"),
+    "B2": ("#00A087", "#E64B35"),
+    "B5": ("#0073C2", "#EFC000"),
+    "B7": ("#00B0F0", "#B10DA1"),
+    "B11": ("#191970", "#FF69B4"),
+}
 PAIRS = (("Control", "Intervention"), ("Healthy controls", "Patients"),
          ("Sham", "Active"), ("Standard", "Target"),
          ("对照组", "干预组"), ("健康对照", "患者组"))
@@ -48,10 +58,13 @@ class GroupRoles(unittest.TestCase):
         context.__enter__()
         self.addCleanup(context.__exit__, None, None, None)
 
-    def assert_pair(self, ref, active):
+    def assert_pair(self, ref, active, palette=None):
         self.assertEqual(ref.role, "reference")
         self.assertEqual(active.role, "focus")
-        self.assertGreater(luminance(active.color), luminance(ref.color))
+        if palette is not None:
+            self.assertEqual((ref.color.upper(), active.color.upper()), REVIEWED[palette])
+            self.assertEqual((ref.marker, ref.linestyle), ("o", "--"))
+            self.assertEqual((active.marker, active.linestyle), ("s", "-"))
         self.assertNotEqual((ref.marker, ref.linestyle), (active.marker, active.linestyle))
         for entry in (ref, active):
             self.assertGreaterEqual(1.05 / (.05 + luminance(entry.label_color)), 4.5)
@@ -147,9 +160,30 @@ class GroupRoles(unittest.TestCase):
                         self.assertIn(s.edge, (s.color, "#000000"))
                         self.assertIn(s.label_color, (s.color, "#000000"))
 
+    def test_warmth_survives_reversed_swatches_and_neural_context(self):
+        for code in PREFERRED:
+            for neural in (False, True):
+                t = cf.style(code, neural_maps=neural)
+                reversed_pair = replace(t, c=t.c[:2][::-1] + t.c[2:])
+                for theme in (t, reversed_pair):
+                    labels = ["Intervention", "Control"]
+                    pair = cf.group_styles(theme, labels, reference="Control", focus="Intervention")
+                    self.assert_pair(pair["Control"], pair["Intervention"], code)
+                    for kwargs in ({"focus": "Intervention"}, {"reference": "Control"}):
+                        one = cf.group_styles(theme, labels, **kwargs)
+                        self.assertEqual([one[g].color for g in labels], [pair[g].color for g in labels])
+                    self.assertEqual(t.c[:2], reversed_pair.c[:2][::-1])
+
+    def test_all_bundled_pairs_preserve_the_warm_and_cool_assignments(self):
+        for code in ("D", "H", "A", *cf.palettes(), *cf.bio_palettes()):
+            t = cf.style(code)
+            pair = cf.group_styles(t, ["干预组", "对照组"])
+            self.assertEqual((pair["对照组"].color, pair["干预组"].color), t.c[:2], code)
+            self.assertEqual(cf.group_styles(t, ["干预组", "对照组"], focus=[])["干预组"].role, "other")
+
     def test_project_binding_takes_precedence(self):
         t = cf.style("D")
-        fixed = {"Control": "#4575B4", "Intervention": "#D73027"}
+        fixed = {"Control": "#D73027", "Intervention": "#4575B4"}
         for order in permutations(fixed):
             styles = cf.group_styles(t, list(order), color_map=fixed)
             self.assertEqual({n: v.color.upper() for n, v in styles.items()}, fixed)
@@ -176,7 +210,7 @@ class GroupRoles(unittest.TestCase):
                     a = cf.group_styles(t, [ref, active])
                     b = cf.group_styles(t, [active, ref])
                     self.assertEqual(set(a), {ref, active})
-                    self.assert_pair(a[ref], a[active])
+                    self.assert_pair(a[ref], a[active], k)
                     self.assertEqual(signature(a), signature(b))
 
     def test_bilingual_labels_and_sample_sizes(self):
@@ -187,7 +221,7 @@ class GroupRoles(unittest.TestCase):
                           ("Patients / 患者组\n(n=39)", "健康对照 (HC) [N=41]"),
                           ("靶刺激 (Target)", "标准刺激（Standard）")]:
                 pair=cf.group_styles(t,names)
-                self.assert_pair(pair[names[1]],pair[names[0]])
+                self.assert_pair(pair[names[1]],pair[names[0]], k)
             for names in [("患者组 Controls", "健康对照"),
                           ("not patients","Healthy controls"),("Active control","Control")]:
                 self.assertEqual({s.role for s in cf.group_styles(t,names).values()},{"other"})
@@ -199,7 +233,7 @@ class GroupRoles(unittest.TestCase):
                 t = cf.style(k)
                 styles = cf.group_styles(t, ["Patients", "Healthy controls"],
                                          reference="Patients", focus="Healthy controls")
-                self.assert_pair(styles["Patients"], styles["Healthy controls"])
+                self.assert_pair(styles["Patients"], styles["Healthy controls"], k)
 
     def test_anonymous_codes_need_study_metadata(self):
         for k in PREFERRED:
@@ -210,7 +244,7 @@ class GroupRoles(unittest.TestCase):
                     self.assertEqual(set(mapped), set(labels))
                     self.assertEqual({v.role for v in mapped.values()}, {"other"})
                 mapped = cf.group_styles(t, ["A", "B", "C"], focus="A", reference="C")
-                self.assert_pair(mapped["C"], mapped["A"])
+                self.assert_pair(mapped["C"], mapped["A"], k)
                 self.assertEqual(mapped["B"].role, "other")
 
     def test_two_focus_groups_in_all_row_orders(self):
@@ -223,8 +257,8 @@ class GroupRoles(unittest.TestCase):
                     s = cf.group_styles(t, list(order), reference=labels[0], focus=labels[1:3])
                     self.assertEqual(set(s), set(labels))
                     self.assertEqual(s["Registry"].role, "other")
-                    for group in labels[1:3]:
-                        self.assert_pair(s[labels[0]], s[group])
+                    self.assert_pair(s[labels[0]], s[labels[1]], k)
+                    self.assert_pair(s[labels[0]], s[labels[2]])
                     self.assertEqual(len({to_rgba(style.color) for style in s.values()}), 4)
                     if expected is None:
                         expected = signature(s)
@@ -241,6 +275,34 @@ class GroupRoles(unittest.TestCase):
             with self.subTest(labels=labels, reference=ref, focus=active):
                 with self.assertRaises(ValueError):
                     cf.group_styles(t, labels, reference=ref, focus=active)
+
+    def test_followup_lines_bands_labels_and_legends(self):
+        import runpy
+
+        original_path = sys.path.copy()
+        try:
+            study = runpy.run_path(str(ROOT / "examples" / "study.py"))
+        finally:
+            sys.path[:] = original_path
+        data, _ = study["simulate"]()
+        for code, (cool, warm) in REVIEWED.items():
+            theme = cf.style(code)
+            styles = cf.group_styles(theme, ["Control", "Intervention"],
+                                     reference="Control", focus="Intervention")
+            fig, ax = plt.subplots()
+            try:
+                study["traces"](ax, study["WEEKS"], data, styles, markers=True)
+                legend = ax.legend()
+                for i, (name, color) in enumerate([("Intervention", warm), ("Control", cool)]):
+                    self.assertEqual(ax.lines[i].get_label(), name)
+                    self.assertEqual(to_rgba(ax.lines[i].get_color()), to_rgba(color))
+                    self.assertEqual(tuple(ax.collections[i].get_facecolor()[0]), to_rgba(color, .18))
+                    self.assertEqual(legend.get_texts()[i].get_text(), name)
+                    self.assertEqual(to_rgba(legend.get_lines()[i].get_color()), to_rgba(color))
+                    self.assertEqual(ax.texts[i].get_text(), ("8.4", "2.3")[i])
+                    self.assertEqual(to_rgba(ax.texts[i].get_color()), to_rgba(cf.label_ink(color)))
+            finally:
+                plt.close(fig)
 
     def test_rendered_panels_with_opposite_drawing_order(self):
         for k in PREFERRED:
@@ -264,7 +326,9 @@ class GroupRoles(unittest.TestCase):
                                 for line in ax.lines}
                     left, right = map(artist_key, axes)
                     self.assertEqual(left, right)
-                    self.assertGreater(luminance(left["Active"][0]), luminance(left["Sham"][0]))
+                    reference, focus = REVIEWED[k]
+                    self.assertEqual(left["Active"][0], to_rgba(focus))
+                    self.assertEqual(left["Sham"][0], to_rgba(reference))
                     for ax in axes:
                         key = ax.get_legend()
                         self.assertEqual({txt.get_text(): to_rgba(line.get_color()) for txt, line

@@ -46,16 +46,16 @@ Each script writes a 450 dpi PNG, a PDF, an editable-text SVG and a Markdown cap
 
 ![Six palettes applied to identical observations](palettes.png)
 
-The defaults are **D → H → B2 → B5 → B7 → B11**. Pick a palette once per project. The focus group uses a brighter color and a solid line. The reference uses a deeper color and a dashed line. Define roles from the study design, independently of the estimated effects. With anonymous group IDs, supply both roles explicitly.
+The defaults are **D → H → B2 → B5 → B7 → B11**. Pick a palette once per project. The intervention or focus uses the warmer of the two original swatches with squares and a solid line. The control or reference uses the cooler swatch with circles and a dashed line. Define roles from the study design, independently of the estimated effects. With anonymous group IDs, supply both roles explicitly.
 
 ```python
 theme = cf.style("D")
 styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
 ```
 
-[Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
+[Role assignments across 21 palettes](role_assignments.csv) · [Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
 
-Roles only assign existing colors. Preserve hue, lightness, saturation and existing opacity unless the user explicitly authorizes a change. For every authorized change, report the before and after HEX and alpha values and identify the affected groups, panels, layers and files outside the figure. D, B2 and B7 swap the first two swatches for new two-arm comparisons. H, B5 and B11 retain their order. Keep the original project mapping with `color_map={"Control": "#4575B4", "Intervention": "#D73027"}` for D. The initial EEG comparison has a separate `cf.blind_eeg_colors("H")` preset. Preserve all annotations, including statistical labels, brain labels, keys and units. SVG keeps editable text. Dense images and surface layers can be embedded rasters.
+Roles only assign existing colors. Preserve hue, lightness, saturation and existing opacity unless the user explicitly authorizes a change. For every authorized change, report the before and after HEX and alpha values and identify the affected groups, panels, layers and files outside the figure. All six preferred palettes use the first swatch for the control and the second for the intervention. D, B2 and B7 have a darker intervention color. Lightness never overrides this assignment. Keep the original project mapping with `color_map={"Control": "#4575B4", "Intervention": "#D73027"}` for D. The initial EEG comparison has a separate `cf.blind_eeg_colors("H")` preset. Preserve all annotations, including statistical labels, brain labels, keys and units. SVG keeps editable text. Dense images and surface layers can be embedded rasters.
 
 ## Separate categories from numeric scales
 

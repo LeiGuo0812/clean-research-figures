@@ -2,6 +2,7 @@
 Use inside mpl.rc_context() to isolate typography and color changes.
 """
 from pathlib import Path
+import colorsys
 import json
 from dataclasses import dataclass
 import re
@@ -537,10 +538,23 @@ def _infer_roles(labels):
                 return a, {b}
     return None, set()
 
+def _relative_warmth(color):
+    """Project convention for comparing two existing swatches, independent of L*.
+
+    Use angular distance from orange (30 degrees) on the HSV hue circle.
+    Blue (210 degrees) is opposite. Treat achromatic swatches as neutral.
+    """
+    hue, saturation, _ = colorsys.rgb_to_hsv(*mpl.colors.to_rgb(color))
+    if saturation == 0:
+        return 0.0
+    distance = abs((hue * 360 - 30 + 180) % 360 - 180)
+    return 90 - distance
+
+
 def _role_colors(theme):
-    # Assign roles by permutation only. Never generate a new category color.
+    # Only assign the existing pair. Stable ties keep the original order.
     c = theme.c
-    ref, main = sorted(c[:2], key=lightness)
+    ref, main = sorted(c[:2], key=_relative_warmth)
     other = c[3] if theme.name in ("B7", "B11") else c[2]
     return ref, main, [other]+[v for v in c[2:] if v!=other]
 
@@ -550,7 +564,8 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     Pass one explicit reference and/or a focus label or sequence. Omitted
     roles stay unassigned when either keyword is supplied. Use focus=[] to
     suppress inference for peer categories. No outcomes or row order are used.
-    A complete color_map binds project swatches to IDs ahead of lightness rules.
+    For new comparisons, use the cooler swatch for the reference and the
+    warmer one for the focus. A complete project color_map has priority.
     Supply a mapping from group labels to exact, unique theme colors.
     """
     if isinstance(groups,str):
@@ -597,23 +612,23 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     if len(active)==len(names):
         raise ValueError("Select a subset to emphasize, or use focus=[] for peers")
     base,main,pool=_role_colors(theme)
-    bright=[main]
+    focus_colors=[main]
     for _ in active[1:]:
-        extra=max(pool,key=lightness)
-        bright.append(extra)
+        extra=max(pool,key=_relative_warmth)
+        focus_colors.append(extra)
         pool.remove(extra)
     if reference is not None:
-        if active:
-            dimmest = min(range(len(bright)), key=lambda i: lightness(bright[i]))
-            if lightness(bright[dimmest]) < lightness(base):
-                base, bright[dimmest] = bright[dimmest], base
         add(reference,"reference",base,"o","--",theme.lw)
     for i,s in enumerate(active):
-        add(s,"focus",bright[i],("s","^","D","v","P","o")[i],"-",theme.lw*1.22)
+        add(s,"focus",focus_colors[i],("s","^","D","v","P","o")[i],"-",theme.lw*1.22)
     if not active:
         pool.insert(0,main)
     if reference is None:
-        pool.append(base)
+        if len(names) == 2:
+            # An explicit focus alone should not force a third color into a pair.
+            pool.insert(0, base)
+        else:
+            pool.append(base)
     used={v.marker for v in result.values()}
     marks=[v for v in theme.markers if v not in used]
     for i,s in enumerate(rest):
