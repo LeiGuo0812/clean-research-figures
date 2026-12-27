@@ -14,22 +14,15 @@ import cleanfig as cf
 
 
 class BrainPalettes(unittest.TestCase):
-    def test_anchors_and_interpolation(self):
+    def test_discrete_anchors_and_continuous_resolution(self):
         self.assertEqual(list(cf.neuro_palettes()), "N03 G01 G02 G03 G04 G07 G08".split())
         records = cf.neuro_palettes(include_variants=True)
         self.assertEqual(set(records), set("N03 N10 G01 G02 G03 G04 G07 G08".split()))
         for code, row in records.items():
             with self.subTest(code=code):
                 colors = row["colors"]
-                ramp = cf.neuro_cmap(code.lower(), original=True)
-                stops = np.linspace(0, 1, len(colors))
-                self.assertEqual([mpl.colors.to_hex(c).upper() for c in ramp(stops)], colors)
                 expected = mpl.colors.to_rgba_array(colors)[:, :3] * 255
-                sample = np.arange(4096)
-                rgb = ramp(sample, bytes=True)[:, :3]
-                for k in range(3):
-                    target = np.interp(sample / 4095, stops, expected[:, k])
-                    np.testing.assert_allclose(rgb[:, k], target, atol=.500001, rtol=0)
+                self.assertEqual(cf.neuro_cmap(code.lower()).N, 4096)
                 discrete = cf.neuro_cmap(code, discrete=True)
                 self.assertEqual(discrete.N, len(colors))
                 np.testing.assert_allclose(discrete(np.arange(discrete.N))[:, :3], expected / 255)
@@ -39,16 +32,21 @@ class BrainPalettes(unittest.TestCase):
                      "G04":"#984e67", "G07":"#8b339d", "G08":"#8b329d"}
         for code in cf.neuro_palettes(include_variants=True):
             with self.subTest(code=code):
-                original = cf.neuro_cmap(code, original=True)
+                anchors = cf.neuro_palettes(include_variants=True)[code]["colors"]
+                rgb = mpl.colors.to_rgba_array(anchors)
+                stops = np.linspace(0., 1., len(rgb))
+                before = np.column_stack([
+                    np.interp(np.linspace(0., 1., 4096), stops, channel) for channel in rgb.T
+                ])
                 current = cf.neuro_cmap(code)
                 indices = np.arange(current.N)
-                before, after = original(indices), current(indices)
+                after = current(indices)
                 if code in endpoints:
                     self.assertEqual(mpl.colors.to_hex(current(1.)), endpoints[code])
-                    self.assertGreater(cf.lightness(current(1.)), cf.lightness(original(1.)))
+                    self.assertGreater(cf.lightness(current(1.)), cf.lightness(anchors[-1]))
                     self.assertGreater(cf.lightness(current(1.)), 30.)
                 else:
-                    np.testing.assert_array_equal(before, after)
+                    np.testing.assert_allclose(before, after, atol=.501/255, rtol=0)
                 # Test the entire curve. Allow sub-unit luminosity errors from sRGB rounding.
                 def L(colors):
                     c = colors[:, :3]
@@ -56,32 +54,29 @@ class BrainPalettes(unittest.TestCase):
                     return 116*np.cbrt(linear @ [.2126729, .7151522, .0721750])-16
                 prior = L(before)
                 gap = np.maximum(52-prior, 0)
-                np.testing.assert_allclose(L(after), prior+.52*gap**2/(gap+5), atol=.48, rtol=0)
-                np.testing.assert_array_equal(before[prior>52.3], after[prior>52.3])
+                np.testing.assert_allclose(L(after), prior+.52*gap**2/(gap+5), atol=.26, rtol=0)
+                np.testing.assert_allclose(before[prior>=52], after[prior>=52], atol=.501/255, rtol=0)
                 np.testing.assert_array_equal(after[:, 3], before[:, 3])
-                np.testing.assert_array_equal(cf.neuro_cmap(code+"_r", original=True)(indices), before[::-1])
-                np.testing.assert_array_equal(cf.neuro_cmap(code, discrete=True).colors,
-                                              cf.neuro_cmap(code, discrete=True, original=True).colors)
-        self.assertEqual(mpl.colors.to_hex(cf.neuro_cmap("G08", original=True)(1.)), "#6f1282")
 
-    def test_neural_theme_shadows_without_group_or_midpoint_changes(self):
+    def test_neural_scale_cannot_be_downgraded(self):
+        import inspect
+        self.assertEqual(list(inspect.signature(cf.neuro_cmap).parameters),
+                         ["code", "discrete", "reverse"])
         with mpl.rc_context():
             for code in ("neuro", *cf.PREFERRED_PALETTES):
-                options = dict(neural_maps=(code != "neuro"))
-                old = cf.style(code, **options, theme_scales=True)
-                new = cf.style(code, **options)
-                self.assertEqual(new.c, old.c)
-                for source, display in [(old.seq, new.seq), (old.div, new.div)]:
-                    self.assertEqual(source.N, display.N)
-                    np.testing.assert_allclose(display.get_bad(), source.get_bad())
-                    for t in (0., .5, 1.):
-                        if cf.lightness(source(t)) >= 52.1:
-                            np.testing.assert_array_equal(display(t), source(t))
-                        else:
-                            self.assertGreater(cf.lightness(display(t)), cf.lightness(source(t)))
-                self.assertEqual(old.div.name, "RdBu_r")
-                self.assertEqual(new.div.name, "RdBu_r_light")
-                self.assertEqual(new.div(.5), old.div(.5))
+                with self.subTest(code=code):
+                    options = dict(neural_maps=(code != "neuro"))
+                    neural = cf.style(code, **options)
+                    self.assertEqual(neural.div.name, "RdBu_r_light")
+                    self.assertEqual(neural.div(.5), mpl.colormaps["RdBu_r"](.5))
+                    # A flag for ordinary plots must never bypass the neural lightness rule.
+                    other = cf.style(code, **options, theme_scales=True)
+                    self.assertEqual(neural.c, other.c)
+                    for a, b in [(neural.seq, other.seq), (neural.div, other.div)]:
+                        self.assertEqual(a.N, b.N)
+                        ix = np.arange(a.N)
+                        np.testing.assert_array_equal(a(ix), b(ix))
+                        np.testing.assert_array_equal(a.get_bad(), b.get_bad())
             self.assertEqual(cf.style().seq.name, "S01")
             self.assertEqual(cf.style().div.name, "V01")
 

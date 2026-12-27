@@ -1,6 +1,6 @@
 """Seven color families on one simulated left-hemisphere surface.
 
-Run python examples/brain_maps.py --out outputs [--reverse] [--original]
+Run python examples/brain_maps.py --out outputs [--reverse]
 The optional surface example uses nilearn (including nibabel and scipy).
 No subject data, parcellation file, or GPU is needed.
 """
@@ -112,7 +112,7 @@ def colorize(cmap, field, light, background):
     return ((sums + 4*127) // (4*255)).astype(np.uint8)
 
 
-def render(out, *, reverse=False, original=False):
+def render(out, *, reverse=False):
     cf.style(neural_maps=True)
     projection = simulate()
     fig = plt.figure(figsize=(8.8, 4.32))
@@ -122,7 +122,7 @@ def render(out, *, reverse=False, original=False):
         offset = (4 - min(4, len(codes) - 4*row)) / 2
         x = .016 + (col + offset) * .247
         y = .989 - row * .50
-        cmap = cf.neuro_cmap(code, reverse=reverse, original=original)
+        cmap = cf.neuro_cmap(code, reverse=reverse)
         cf.panel(fig, chr(65 + i), x, y)
         cf.key_label(fig.text(x + .224, y - .003, cmap.name, va="top", ha="right", fontsize=9))
         ax = fig.add_axes([x, y - .389, .225, .336])
@@ -136,17 +136,16 @@ def render(out, *, reverse=False, original=False):
         for spine in bar.spines.values():
             spine.set_visible(False)
     labels = [code + ("_r" if reverse else "") for code in codes]
-    tone = ("The gradients use the original anchors without a lightness adjustment. " if original
-            else "Dark tones below CIELAB lightness 52 are lightened before surface shading. ")
     caption = (
         "The same simulated field is shown on the left lateral fsaverage5 surface "
         "distributed with Nilearn, anterior to the left. "
         f"(A–G) {', '.join(labels[:-1])} and {labels[-1]} use the same normalized values from 0 to 1. "
-        f"{tone}The unshaded bars show the color scales. Surface illumination indicates folds. "
+        "Dark tones below CIELAB lightness 52 are lightened before surface shading. "
+        "The unshaded bars show the color scales. Surface illumination indicates folds. "
         "N03, G04 and G07 interpolate discrete colors for this comparison. "
         "The white center of G08 corresponds to 0.5 here. No participant data are shown."
     )
-    suffix = ("_original" if original else "") + ("_r" if reverse else "")
+    suffix = "_r" if reverse else ""
     cf.export(fig, out / ("brain_maps" + suffix), caption, dpi=225)
     plt.close(fig)
 
@@ -155,7 +154,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("outputs"))
     parser.add_argument("--reverse", action="store_true", help="Reverse colors, preserving data and limits")
-    parser.add_argument("--original", action="store_true", help="Use the original continuous colors")
     args = parser.parse_args()
     with mpl.rc_context():
-        render(args.out, reverse=args.reverse, original=args.original)
+        render(args.out, reverse=args.reverse)

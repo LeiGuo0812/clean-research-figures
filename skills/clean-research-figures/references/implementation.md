@@ -25,13 +25,13 @@ D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 �
 
 ## 兼容旧图的配色
 
-普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场使用 `neural_maps=True` 时，顺序色及蓝红发散色默认提亮深色端。复现下表中的原始神经主题时，同时传入 `theme_scales=True`。
+普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场使用 `neural_maps=True` 时，顺序色及蓝红发散色统一提亮深色端。`theme_scales` 仅影响普通统计图。
 
 | 方案 | 类别 1 | 类别 2 | 类别 3 | 有符号连续场 | 非负强度 |
 |---|---|---|---|---|---|
 | contrast | #4575B4 | #D73027 | #555555 | #235896 → #FAFAFA → #BC2523 | Blues |
 | soft | #606798 | #B83C72 | #318980 | #484878 → #FAFAFA → #A13D69 | BuPu |
-| neuro | #0072B2 | #D55E00 | #009E73 | RdBu_r，负蓝正红 | Blues |
+| neuro | #0072B2 | #D55E00 | #009E73 | RdBu_r_light，负蓝正红 | Blues_light |
 
 常规文字、数字与坐标轴使用纯黑 #000000。辅助线和次要图元可以使用 #596570 或 #DCE2E6。超过三类先考虑分面、不同标记与分组顺序。神经场优先使用 neuro 的发散色，与同页类别色分开。
 
@@ -102,7 +102,7 @@ with mpl.rc_context():
 
 ### 按编号调用脑图色阶
 
-参见[脑图色阶、方向与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供连续暗部提亮后的颜色。复现旧连续色时用 `cf.neuro_cmap("G02", original=True)`。需要反向时传 `reverse=True`，例如 `cf.neuro_cmap("G07", discrete=True, reverse=True)`。下例使用已经核对过的概率图和两幅同单位差值图。
+参见[脑图色阶、方向与适用范围](neuro.md#脑图色阶)。`cf.style` 处理分组和排版，`cf.neuro_cmap` 为指定图层提供连续暗部提亮后的颜色。需要反向时传 `reverse=True`，例如 `cf.neuro_cmap("G07", discrete=True, reverse=True)`。下例使用已经核对过的概率图和两幅同单位差值图。
 
 ```python
 theme = cf.style("D", neural_maps=True)

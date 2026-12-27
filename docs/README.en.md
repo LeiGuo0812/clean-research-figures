@@ -75,11 +75,11 @@ Signal colors encode categories. Matrix colors encode correlations on a common s
 
 The seven [brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
 
-The [before and after comparison](brain_tones.png) uses the same signal, lighting and scale limits. Neural gradients lighten the darkest colors below CIELAB L* 52. The original discrete colors, G03, N10 and the white reference on G08 are preserved. Use `cf.neuro_cmap("N03", original=True)` or `cf.style(neural_maps=True, theme_scales=True)` to reproduce older figures.
+All continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors.
 
 ![Seven gradients on the same simulated left cortical surface](brain_maps.png)
 
-The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors. Use `--original` to render the original gradients with either direction.
+The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors.
 
 The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
 

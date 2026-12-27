@@ -92,10 +92,6 @@ class ContinuousScales(unittest.TestCase):
             self.assertEqual(neural.c, base.c)
             self.assertEqual(neural.div.name, "RdBu_r_light")
             self.assertEqual(neural.seq.name, old.seq.name + "_light")
-            legacy_neural = cf.style(name, neural_maps=True, theme_scales=True)
-            self.assertEqual(legacy_neural.seq.name, old.seq.name)
-            self.assertEqual(legacy_neural.div.name, "RdBu_r")
-            neural = cf.style(name, neural_maps=True)
             t = np.linspace(0, 1, 25)
             np.testing.assert_allclose(mpl.colormaps[mpl.rcParams["image.cmap"]](t), neural.seq(t))
 

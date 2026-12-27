@@ -69,11 +69,11 @@ def _neural_display_map(cmap):
     return ListedColormap(values, name=cmap.name + "_light").with_extremes(bad=cmap.get_bad())
 
 
-def neuro_cmap(code, *, discrete=False, reverse=False, original=False):
+def neuro_cmap(code, *, discrete=False, reverse=False):
     """Return a gradient or its discrete anchors, optionally in reverse order.
 
     Either reverse=True or a trailing _r selects the reverse direction.
-    Continuous maps lift the darkest tones. Use original=True for the prior LUT.
+    Continuous maps always lift the darkest tones before surface shading.
     Discrete keys keep their source colors. G03_r reverses the five-stop G03.
     Use signed_norm for signed contrasts with G08. Limits and roles stay fixed.
     """
@@ -92,8 +92,7 @@ def neuro_cmap(code, *, discrete=False, reverse=False, original=False):
         stops = np.arange(len(colors))
         x = np.linspace(0, len(colors) - 1, 4096)
         lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
-        if not original:
-            lut = _lift_neuro_shadows(lut / 255) * 255
+        lut = _lift_neuro_shadows(lut / 255) * 255
         cmap = ListedColormap(np.rint(lut) / 255, name=key)
     return cmap.reversed() if reverse else cmap
 
@@ -288,7 +287,7 @@ class Theme:
     lw: float = 1.38
 
 def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
-    """Select categories separately from numeric maps. Use theme_scales for legacy ramps."""
+    """Select categories independently. theme_scales applies only to non-neural plots."""
     name = _PALETTE_ALIASES.get(str(name).upper(), name)
     colors = {
         "contrast": ("#4575b4","#d73027","#555555","#1b9587","#b07812","#8856a7"),
@@ -314,11 +313,11 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
         custom_seq = isinstance(ramp, list)
         seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
                if custom_seq else mpl.colormaps[ramp])
-        div = mpl.colormaps["RdBu_r"]
-        if neural and not theme_scales:
-            seq, div = _neural_display_map(seq), _neural_display_map(div)
+        if neural:
+            seq = _neural_display_map(seq)
+            div = _neural_display_map(mpl.colormaps["RdBu_r"])
             custom_seq = True
-        elif not neural:
+        else:
             stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
                      else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
             div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)

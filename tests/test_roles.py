@@ -97,16 +97,13 @@ class GroupRoles(unittest.TestCase):
                     cf.group_styles(t, ["Target", "Standard"])
                 self.assertEqual(tuple(t.c), tuple(colors))
                 self.assertEqual(cf.style(k).c, t.c)
-                old = cf.style(k, neural_maps=True, theme_scales=True)
-                self.assertEqual(t.c, old.c)
                 self.assertEqual(t.div.name, "RdBu_r_light")
-                self.assertEqual(old.div.name, "RdBu_r")
                 for position in (0., .25, .5, .75, 1.):
-                    self.assertEqual(old.div(position), mpl.colormaps["RdBu_r"](position))
-                    if cf.lightness(old.div(position)) >= 52:
-                        self.assertEqual(t.div(position), old.div(position))
+                    source = mpl.colormaps["RdBu_r"](position)
+                    if cf.lightness(source) >= 52:
+                        self.assertEqual(t.div(position), source)
                     else:
-                        self.assertGreater(cf.lightness(t.div(position)), cf.lightness(old.div(position)))
+                        self.assertGreater(cf.lightness(t.div(position)), cf.lightness(source))
 
     def test_known_pairs_in_both_directions(self):
         for k in PREFERRED:
