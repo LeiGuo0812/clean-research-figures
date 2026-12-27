@@ -8,6 +8,15 @@ Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Py
 
 Simulated follow-up study with 48 participants per group. [Code](../examples/study.py) · [PDF](study_D.pdf) · [SVG](study_D.svg) · [Caption](study_D.md)
 
+<details>
+<summary>EEG scalp maps · Simulated P3 (300–500 ms)</summary>
+
+![Simulated P3 scalp maps with Pz circled and a shared color scale](eeg_topomap.png)
+
+[Reproduce](examples.md#脑电地形图-eeg-scalp-maps) · [Code](../examples/eeg_topomap.py) · [PDF](eeg_topomap.pdf) · [SVG](eeg_topomap.svg) · [Caption](eeg_topomap.md)
+
+</details>
+
 ## Use the skill in Codex
 
 **Install** by sending this instruction to Codex.

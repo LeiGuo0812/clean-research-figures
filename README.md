@@ -8,6 +8,15 @@
 
 模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_D.pdf) · [SVG](docs/study_D.svg) · [图注](docs/study_D.md)
 
+<details>
+<summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
+
+![模拟 P3 头皮地形图，圈出 Pz，三图共用色标](docs/eeg_topomap.png)
+
+[复现步骤](docs/examples.md#脑电地形图-eeg-scalp-maps) · [源码](examples/eeg_topomap.py) · [PDF](docs/eeg_topomap.pdf) · [SVG](docs/eeg_topomap.svg) · [图注](docs/eeg_topomap.md)
+
+</details>
+
 ## 在 Codex 中使用
 
 **安装**　把这条指令发给 Codex。

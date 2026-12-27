@@ -29,6 +29,24 @@ python examples/atlas_colors.py
 | <a href="connectivity.png"><img src="connectivity.png" width="320" alt="信号与相关矩阵"></a> | **脑信号与相关矩阵 · Signals and correlations**<br>[connectivity.py](../examples/connectivity.py) · [PDF](connectivity.pdf) · [SVG](connectivity.svg) · [图注 / Caption](connectivity.md) |
 | <a href="atlas_colors.png"><img src="atlas_colors.png" width="320" alt="九套标准图谱色表"></a> | **九套图谱原色 · Original atlas colors**<br>[atlas_colors.py](../examples/atlas_colors.py) · [PDF](atlas_colors.pdf) · [SVG](atlas_colors.svg) · [图注 / Caption](atlas_colors.md)<br>[349 个标签 / Atlas labels · CSV](atlas_colors.csv) |
 
+## 脑电地形图 (EEG scalp maps)
+
+[![64 导联 P3 头皮地形图，标准刺激、目标刺激及配对差值共用色标](eeg_topomap.png)](eeg_topomap.png)
+
+64 名模拟参与者均接受两种刺激。图 A、B 分别显示标准和目标刺激后 300–500 ms 的平均电位，图 C 显示被试内差值（目标减标准）。三图共用 ±6 µV 色标，圈出 Pz。电极位置采用 BioSemi 64 模板。
+
+Simulated P3 window means for 64 paired participants, referenced to the 64-channel average. The panels show standard, target and target minus standard on one scale. The ring marks Pz.
+
+[eeg_topomap.py](../examples/eeg_topomap.py) · [PNG](eeg_topomap.png) · [PDF](eeg_topomap.pdf) · [SVG](eeg_topomap.svg) · [图注 / Caption](eeg_topomap.md) · [各电极均值 / Channel means · CSV](eeg_topomap.csv)
+
+安装基础依赖后，另装 MNE 即可运行。无需下载脑电记录。<br>
+Install MNE alongside the base dependencies. No EEG recording is required.
+
+```bash
+python -m pip install mne
+python examples/eeg_topomap.py
+```
+
 ## 脑表面示例 · Cortical surfaces
 
 | 预览 · Preview | 图件与源码 · Files |
