@@ -87,7 +87,7 @@ SVG 保留文字节点，在其他电脑上打开需要对应字体。密集热�
 | B7 | 亮青 `#00B0F0` | 洋红 `#B10DA1` | 分类散点图 |
 | B11 | 午夜蓝 `#191970` | 亮粉 `#FF69B4` | 突出目标条件 |
 
-表中为新项目双组示例。**分类角色只分配原色。** 比较同一色板前两色的相对冷暖。以上六套均用第 1 色表示对照，第 2 色表示干预。D、B2、B7 的干预色明度较低，仍保留暖色实线方点。对照使用冷色虚线圆点。项目已有映射时传入 `color_map`，保留组名对应的颜色和原透明度。第 00 题 EEG 的独立配色可通过 `cf.blind_eeg_colors("H")` 复用。
+表中为新项目双组示例。**分类角色只分配原色。** 以上六套均用第 1 色表示对照（冷色虚线圆点），第 2 色表示干预（暖色实线方点）。项目已有映射时传入 `color_map`，保留组名对应的颜色和原透明度。第 00 题 EEG 的独立配色可通过 `cf.blind_eeg_colors("H")` 复用。
 
 [21 套色板的双组分配核对表](docs/role_assignments.csv) · [PDF 对照图](docs/palettes.pdf) · [SVG](docs/palettes.svg) · [图注](docs/palettes.md) · [原始色值和锁定映射](skills/clean-research-figures/references/implementation.md)
 
