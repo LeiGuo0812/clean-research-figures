@@ -2,7 +2,7 @@
 
 [中文说明](../README.md) · [Skill](../skills/clean-research-figures/SKILL.md) · [Python helper](../skills/clean-research-figures/scripts/cleanfig.py)
 
-Create multi-panel research figures with stable group colors, informative in-plot annotations and a separate figure caption. Use the skill with Codex or run the Python examples directly. All the figures on this page use deterministic synthetic data.
+Create multi-panel research figures with stable group colors, informative in-plot annotations and a separate figure caption. Use the skill with Codex or run the Python examples directly. The example measurements are simulated. Brain maps use published templates, atlas labels and color tables. Keep in-plot keys with the data. Write the figure caption separately, using inline panel references without subheadings.
 
 ![Weekly changes, individual distributions, an evoked potential and a forest plot of mean differences](study_D.png)
 
@@ -20,7 +20,7 @@ For manual installation, copy the entire `skills/clean-research-figures` directo
 
 ```text
 Use $clean-research-figures to draw changes from baseline in my visits table.
-A is the control and B is the intervention. Use palette H and show group sizes.
+A is the control and B is the intervention. Plot week 12 minus week 0 for each participant. Use palette H and show group sizes.
 Preserve the original time windows and units. Write a separate English caption,
 export PNG, PDF and SVG, and include the plotting code.
 ```
@@ -46,16 +46,24 @@ Each script writes a 450 dpi PNG, a PDF, an editable-text SVG and a Markdown cap
 
 ![Six palettes applied to identical observations](palettes.png)
 
-The defaults are **D → H → B2 → B5 → B7 → B11**. Pick a palette once per project. The intervention or focus uses the warmer of the two original swatches with squares and a solid line. The control or reference uses the cooler swatch with circles and a dashed line. Define roles from the study design, independently of the estimated effects. With anonymous group IDs, supply both roles explicitly.
+The defaults are **D → H → B2 → B5 → B7 → B11**. Keep a study-wide mapping for each grouping variable. When comparing palettes, keep the same data, labels, layout and axis ranges across versions. The intervention or focus uses the warmer of the two original swatches with squares and a solid line. The control or reference uses the cooler swatch with circles and a dashed line. Define roles from the study design, independently of the estimated effects. When the design identifies both roles, pass both explicitly. For peer categories or anonymous A/B codes without supporting information, use `focus=[]`. The theme alone cannot identify groups. Automatic matching recognizes only specific pairs. For example, `Intervention` and `Sham` would both return `other` without an explicit mapping.
 
 ```python
+import cleanfig as cf
+
 theme = cf.style("D")
 styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
+trial = cf.group_styles(theme, ["Intervention", "Sham"],
+                        reference="Sham", focus="Intervention")
+assert trial["Intervention"].role == "focus"
+assert trial["Sham"].role == "reference"
 ```
 
 [Role assignments across 21 palettes](role_assignments.csv) · [Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
 
-Roles only assign existing colors. Preserve hue, lightness, saturation and existing opacity unless the user explicitly authorizes a change. For every authorized change, report the before and after HEX and alpha values and identify the affected groups, panels, layers and files outside the figure. All six preferred palettes use the first swatch for the control and the second for the intervention. Keep the original project mapping with `color_map={"Control": "#4575B4", "Intervention": "#D73027"}` for D. The initial EEG comparison has a separate `cf.blind_eeg_colors("H")` preset. Preserve all annotations, including statistical labels, brain labels, keys and units. SVG keeps editable text. Dense images and surface layers can be embedded rasters.
+Roles only assign existing colors. Preserve hue, lightness, saturation and existing opacity unless the user explicitly authorizes a change. For every authorized change, report the before and after HEX and alpha values and identify the affected groups, panels, layers and files outside the figure. All six preferred palettes use the first swatch for the control and the second for the intervention. If only one role is supplied, the other member of a pair uses the remaining swatch with a dash-dot line and retains the role `other`. For multiple focus groups, normalized group names determine which gets the main color, independently of the order of the `focus` list.
+
+`color_map` binds a distinct theme swatch to every group. For repeated colors or colors outside the theme, reuse the project's own mapping. Restore each layer's opacity, label colors, fills and strokes separately. Only for the original EEG comparison (task 00), `cf.blind_eeg_colors("D")` and `cf.blind_eeg_colors("H")` expose band opacity as `alpha` (0.23 and 0.61 respectively). The waveform lines remain opaque.
 
 ## Separate categories from numeric scales
 
@@ -74,7 +82,7 @@ Use `cf.continuous_palettes(preferred_only=True)` for the 13 preferred maps. The
 
 ![Six simulated traces and their Pearson correlations](connectivity.png)
 
-Signal colors encode categories. Matrix colors encode correlations on a common scale from −1 to 1. The simulated traces illustrate the display and carry no anatomical inference.
+The example preserves theme A. Each region ID maps to a module with a fixed color. The matrix uses a separate common correlation scale from −1 to 1, with near-white at zero. The simulated traces illustrate the display and carry no anatomical inference.
 
 [Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
 
@@ -84,7 +92,7 @@ For new maps with a free choice of colors, select K01, K17, K19, K20 or K44 acco
 
 ![Five palettes on the same left hemisphere, with original swatches](neuro_categories.png)
 
-Use `cf.neuro_categories("Yeo7", palette="K44")` for the seven fixed assignments, or `cf.neuro_group_colors("K20", ["M1", "M2", "M3"])` to bind custom categories in a stable study-wide order. K20 has six colors. The gray mask at Limbic (5*) indicates an unassigned network. For seven distinct colors, choose one of the other four palettes. With K20 and `cycle=True`, Limbic reuses the first color and the other six assignments stay fixed. K44 retains 12 sampled RGB values with unknown original layer opacity.
+Use `cf.neuro_categories("Yeo7", palette="K44")` for the seven fixed assignments, or `cf.neuro_group_colors("K20", ["M1", "M2", "M3"])` to bind custom categories in a stable study-wide order. K20 has six colors. The gray mask at Limbic (5*) indicates an unassigned network. A full K20 lookup raises an error by default. To reproduce the preview, query the other six networks and mask Limbic separately. For seven distinct colors, choose one of the other four palettes. With K20 and `cycle=True`, Limbic reuses the first color and the other six assignments stay fixed. K44 retains 12 sampled RGB values with unknown original layer opacity.
 
 [Source values and provenance](../skills/clean-research-figures/scripts/neuro_category_palettes.json) · [Example](../examples/neuro_categories.py) · [PDF](neuro_categories.pdf) · [SVG](neuro_categories.svg) · [Caption](neuro_categories.md)
 
@@ -96,7 +104,7 @@ python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Network
 
 ### Reuse swatches for large parcellations
 
-Use `cf.neuro_categories("Schaefer100_7", palette="K44", cycle=True)` for a built-in atlas or `cf.neuro_group_colors("K44", full_ids, cycle=True)` for an external ordered list of valid parcel IDs. Bind the full list once before selecting views or hemispheres. DK34 retains the reviewed parcel order. All five palettes reuse exact swatches. Draw boundaries from parcel IDs and provide a label key because repeated colors can span different networks.
+Use `cf.neuro_categories("Schaefer100_7", palette="K44", cycle=True)` for a built-in atlas or `cf.neuro_group_colors("K44", full_ids, cycle=True)` for an external ordered list of valid parcel IDs. Bind the full list once before selecting views or hemispheres. DK34 retains the reviewed parcel order. For built-in atlases other than Yeo7, choosing a K palette requires `cycle=True` even if there are enough colors. Repetition starts only when the palette runs out. Omit both arguments for original atlas colors. Draw boundaries from parcel IDs and provide a label key because repeated colors can span different networks.
 
 ![Five palettes on the left lateral surface for three atlas resolutions](neuro_parcels.png)
 
@@ -110,9 +118,9 @@ Use `cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])` for an exact
 
 ## Continuous brain maps
 
-The default preview uses G03. For one-direction neural intensity choose G04 via `cf.style(neural_maps=True).seq`. Explicit A or neuro themes preserve Blues_light. Keep zero-centered scales for signed effects.
+The default preview uses G03. For one-direction neural intensity choose G04 via `cf.style(neural_maps=True).seq`. Following the A layout alone leaves the chosen theme intact. Selecting the A or neuro color theme also selects its group colors and Blues_light. With `t = cf.style(neural_maps=True)`, specify `t.div` and a shared `cf.signed_norm` for signed neural fields. Standalone `cf.continuous_scale` calls for sequential and diverging data still default to S01 and V01 unless passed `theme=t`. Mask invalid inputs before lookup and keep missing values distinct from zero and background.
 
-Use `cf.neuro_cmap("SBP")` for the [pySimpleBrainPlot default](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349). The [source algorithm](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194) samples 256 colors from 0.15 to 0.85 of `RdYlGn`, from red to pale yellow to green. SBP preserves those samples without further lightening. Use `SBP_r` to reverse the palette. If you pass the resulting map back to pySimpleBrainPlot, set `cmap_range=(0.0, 1.0)` to avoid a second crop.
+Use `cf.neuro_cmap("SBP")` for the [pySimpleBrainPlot default](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349). The [source algorithm](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194) samples 256 colors from 0.15 to 0.85 of `RdYlGn`, from red to pale yellow to green. SBP preserves those samples without further lightening. Use `SBP_r` to reverse the palette. If you pass the resulting map back to pySimpleBrainPlot, set `cmap_range=(0.0, 1.0)` to avoid a second crop. For the upstream constant-field convention, explicitly map equal valid values to 0.5 only when no fixed limits are supplied.
 
 ![Simulated left DK parcel measurements with the SBP scale](simplebrainplot.png)
 
@@ -122,12 +130,17 @@ For the cortical surface example, install `nilearn` and `numba` and run `python 
 
 The seven [N/G brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
 
-N/G continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors.
+N/G continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors. To reproduce a continuous N/G map in another language, export its 4096 display samples with `cf.neuro_cmap`. The JSON anchors document the original swatches.
 
 ![Seven gradients on the same simulated left cortical surface](brain_maps.png)
 
 The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf), an [SVG](brain_maps.svg) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors.
 
-The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
+## Check the exported figure
+
+- Retain all in-plot labels and keys, including units, electrodes, time windows and statistics. Ordinary axes titles and a visible figure title block export. First place any data-bearing text verbatim beside its marks with `text` or `annotate`, then clear the redundant headings. Axis labels and colorbar titles remain in place.
+- Use bold uppercase panel letters. Use opaque black for black labels on white in new figures. Check regular and bold Arial and Microsoft YaHei, and disclose font substitutions. Apply the 1.1 size factor to key labels once from the unscaled baseline. Check table headers, manual labels and all 3D axes separately.
+- Duplicate detection covers identifiers marked by `cf.panel`. Review axis labels, ticks, colorbar units and panel letters separately from the partial list returned by `cf.export`. Check embedded fonts in PDF and editable text nodes in SVG. The viewing machine needs matching fonts. Dense images and surface layers may be embedded rasters. Supply reproducible code alongside the exported files.
+- See the [paired, forest and correlation examples](../skills/clean-research-figures/references/neuro.md#配对图与森林图及相关图) and [in-plot labels for survival and other figures](../skills/clean-research-figures/references/legend.md#图内图例与读图标注).
 
 See the [source acknowledgments](../README.md#来源与致谢) for design references and third-party palette information.

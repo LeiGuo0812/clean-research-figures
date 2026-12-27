@@ -59,6 +59,55 @@ class BrainPalettes(unittest.TestCase):
         self.assertEqual([keys[i] for i in (0, 127, 128, 255)],
                          ["#E54E35", "#FFFEBE", "#FEFFBE", "#3FAA59"])
 
+    def test_signed_lookup_masks_invalid_values_and_preserves_endpoints(self):
+        field = np.ma.array([-2., 0., 2., np.nan, np.inf, -np.inf, 10.],
+                            mask=[False] * 6 + [True])
+        norm = cf.signed_norm(field)
+        cmap = cf.neuro_cmap("G08").with_extremes(bad="#BFBFBF")
+        self.assertEqual((norm.vmin, norm.vmax), (-2., 2.))
+        colors = cmap(norm(field))
+        np.testing.assert_array_equal(colors[:3], cmap([0., .5, 1.]))
+        np.testing.assert_array_equal(colors[3:], np.tile(cmap.get_bad(), (4, 1)))
+        for value in (np.nan, np.inf, -np.inf):
+            np.testing.assert_array_equal(cmap(norm(value)), cmap.get_bad())
+
+    def test_connectivity_colors_follow_regions_after_reordering(self):
+        import runpy
+        from unittest.mock import patch
+
+        with mpl.rc_context(), patch.object(sys, "path", sys.path.copy()):
+            example = runpy.run_path(str(ROOT / "examples" / "connectivity.py"))
+            render = example["render"]
+            regions, signals = example["REGIONS"], example["simulate"]()
+            order = [4, 1, 3, 0, 5, 2]
+            colors = cf.style("A").c
+            expected = [colors[i // 2] for i in order]
+            reordered = tuple(regions[i] for i in order)
+            with patch.dict(render.__globals__, REGIONS=reordered, simulate=lambda: signals[order]), \
+                    patch.object(cf, "export") as export:
+                render(Path("outputs"))
+            traces, matrix, _ = export.call_args.args[0].axes
+            self.assertEqual([line.get_color() for line in traces.lines], expected)
+            self.assertEqual([label.get_text() for label in matrix.get_xticklabels()], list(reordered))
+            np.testing.assert_allclose(matrix.images[0].get_array(), np.corrcoef(signals[order]))
+
+    def test_explicit_theme_per_layer(self):
+        with mpl.rc_context():
+            t = cf.style(neural_maps=True)
+            for kind, ordinary, neural in (("seq", "S01", "G04"), ("div", "V01", "RdBu_r_light")):
+                data = [0, 1] if kind == "seq" else [-1, 1]
+                self.assertEqual(cf.continuous_scale(kind, data)["cmap"].name, ordinary)
+                self.assertEqual(cf.continuous_scale(kind, data, theme=t)["cmap"].name, neural)
+            self.assertEqual(t.c, cf.style("D").c)
+            self.assertEqual(cf.style("A").seq.name, "Blues_light")
+
+    def test_builtin_atlas_k_palette_with_spare_colors(self):
+        with self.assertRaises(ValueError):
+            cf.neuro_categories("MDTB10", palette="K44")
+        colors = cf.neuro_categories("MDTB10", palette="K44", cycle=True)
+        self.assertEqual(len(set(colors.values())), 10)
+        self.assertEqual(list(colors.values()), cf.neuro_category_palettes()["K44"]["colors"][:10])
+
     def test_simplebrainplot_numeric_limits(self):
         cm = cf.neuro_cmap("SBP")
         norm = cf.signed_norm([-2, 1], [0, 2])

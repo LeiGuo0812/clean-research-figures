@@ -12,7 +12,9 @@
 | K20 | 海松青、琥珀与覆盆子 | 6 | 1 · 2 · 3 · 4 · 缺 · 5 · 6 | [Cox 等（2024）](https://pubmed.ncbi.nlm.nih.gov/39146701/) · [图源](https://arxiv.org/pdf/2406.10395v3#page=5) Fig. 2 · PDF p.5 |
 | K44 | 群青、赤陶与葡萄紫 | 12 | 1 · 2 · 3 · 4 · 6 · 7 · 10 | [Zu S 等（2023）](https://www.nature.com/articles/s41586-023-06824-9) · [图源](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06824-9/MediaObjects/41586_2023_6824_Fig1_HTML.png) Fig. 1f |
 
-七个位置固定为视觉、躯体运动、背侧注意、显著性／腹侧注意、边缘、控制、默认网络。K17、K19 和 K44 的七网络示例只使用部分原色。K20 只有六色，试色图以遮罩标记未分配的边缘网络。需要七个独立颜色时从另外四套选择。允许重复用色时，`cf.neuro_categories("Yeo7", palette="K20", cycle=True)` 只把第一个原色 `#073B4C` 也分给边缘网络，其他六个色位保持不变。复现原盲选时按原图留空。K01、K17、K19、K20 源自矢量图，原始 alpha 为 1。K44 记录图中可见 RGB，原图层透明度未知，保留 `null`，不推断、不叠加透明效果。
+七个位置固定为视觉、躯体运动、背侧注意、显著性／腹侧注意、边缘、控制、默认网络。K17、K19 和 K44 的七网络示例只使用部分原色。K01、K17、K19、K20 源自矢量图，原始 alpha 为 1。K44 记录图中可见 RGB，原图层透明度未知，保留 `null`，不推断、不叠加透明效果。
+
+**Yeo7 与 K20。** K20 只有六色，直接请求完整七网络会报错。复现试色图时只请求六个已分配网络，另用原图遮罩标记边缘网络（Limbic）。需要七个独立颜色时从另外四套选择。允许重复用色并明确启用 `cf.neuro_categories("Yeo7", palette="K20", cycle=True)` 时，边缘网络复用首色 `#073B4C`，其他六个色位不变。
 
 ```python
 import cleanfig as cf
@@ -23,15 +25,21 @@ yeo = cf.neuro_categories("Yeo7", palette="K17")
 subset = cf.neuro_categories("Yeo7", ["Default", "Visual"], palette="K17")
 assert subset["Default"] == yeo["Default"]
 modules = cf.neuro_group_colors("K20", ["M1", "M2", "M3", "M4", "M5", "M6"])
+
+# 复现七网络试色图。灰色只标记未分配区域，不计入 K20 原色。
+names = list(cf.neuro_categories("Yeo7"))
+assigned = [name for name in names if name != "Limbic"]
+k20 = cf.neuro_categories("Yeo7", assigned, palette="K20")
+fills = ["#E1E5E9" if name == "Limbic" else k20[name] for name in names]
 ```
 
 ## 多脑区循环补色
 
-新绘制的脑区或模块多于色板容量时，可以循环使用全部原色。在 Python 中加 `cycle=True`。例如 K44 有 12 色，第 13、25 个脑区复用第 1 色。仅重复取用，不插值、不调色、不增加透明效果。需要每类颜色唯一时保持默认严格模式。
+新绘制的脑区或模块多于色板容量时，可以循环使用全部原色。例如 K44 有 12 色，第 13、25 个脑区复用第 1 色。仅重复取用，不插值、不调色、不增加透明效果。要求颜色唯一时，先核对完整类别数与可用原色数。
 
 - 先核对图谱版本、标签 ID、侧别和背景。排除背景、内侧壁及缺失值。按全图谱稳定顺序建表并保存，左右半球、外侧和内侧、子图、筛选结果与图例均从同一表取色。已有项目保留原映射。
-- 内置图谱指定 K 色板并开启循环时，DK34 复用盲选的固定分区顺序，Yeo7 按上表保留已分配色位。其他图谱按该版本完整标签表顺序循环。省略色板和循环参数可取原始图谱色。
-- 外部图谱使用研究确定的完整有序标签表，保留侧别。不要按当前数据出现顺序、子图可见面积或半球分别重排。需要区分同名左右脑区时，用带侧别的唯一 ID。
+- 内置图谱保留原色时，调用 `cf.neuro_categories` 并省略 `palette` 和 `cycle`。改用 K 色板时，Yeo7 保留上表固定色位。其余内置图谱即使颜色够用，也必须传 `cycle=True`，超出容量才实际重复。例如 MDTB10 用 K44 时十区仍各用一色。DK34 复用盲选的固定分区顺序，其他图谱按该版本完整标签表顺序取色。
+- 外部图谱使用 `cf.neuro_group_colors` 和研究确定的完整有序 ID 表。默认严格模式要求颜色足够，允许循环时传 `cycle=True`。不要按当前数据出现顺序、子图可见面积或半球分别重排。需要区分同名左右脑区时，用带侧别的唯一 ID。
 - 保留脑区编号、标签和轮廓。按区域 ID 画边界，使相邻同色区仍可分辨。随图附标签与色位对照，注明颜色重复使用。同色本身不表示相同功能、网络或统计结果。若颜色编码网络身份，在网络层级建表，再按网络归属映射到脑区。
 
 ```python

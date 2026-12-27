@@ -139,10 +139,11 @@ CAPTION = (
     "(C) Mean week 12 stimulus-locked event-related potentials at Pz, "
     "positive upward, after subtracting each participant's mean in the 200 ms "
     "before onset. The shaded P3 window spans 300–500 ms. "
-    "(D) Between-group differences in mean change at each follow-up visit. "
-    "Colored bands and error bars show pointwise approximate 95% confidence "
-    "intervals (estimate ± 1.96 standard errors). Differences use the square "
-    "root of the sum of the two independent group mean variances."
+    "(D) At each follow-up, Δ is the mean change in the intervention group minus "
+    "the mean change in the control group. For these independent groups, "
+    "SE(Δ) = √(SE₁² + SE₂²), where SE₁ and SE₂ are the standard errors of the "
+    "respective group means. Bands and error bars show pointwise approximate "
+    "95% confidence intervals (estimate ± 1.96 SE)."
 )
 
 

@@ -202,6 +202,31 @@ class GroupRoles(unittest.TestCase):
                          ["#4575B4", "#D73027", "#4575B4", "#D73027", .23])
         self.assertEqual(cf.style("H").c[:2], ("#606798", "#b83c72"))
 
+    def test_explicit_roles_for_intervention_and_sham(self):
+        for code in PREFERRED:
+            theme = cf.style(code)
+            for groups in permutations(("Intervention", "Sham")):
+                with self.subTest(palette=code, order=groups):
+                    roles = cf.group_styles(theme, groups, reference="Sham", focus="Intervention")
+                    self.assert_pair(roles["Sham"], roles["Intervention"], code)
+                    partial = cf.group_styles(theme, groups, focus="Intervention")
+                    self.assertEqual(partial["Sham"].color, roles["Sham"].color)
+                    self.assertEqual((partial["Sham"].role, partial["Sham"].linestyle),
+                                     ("other", "-."))
+
+    def test_third_swatch_depends_on_roles_and_focus_order_is_stable(self):
+        for code, peer, extra in (("B7", "#FFC000", "#00B050"),
+                                  ("B11", "#FFD700", "#1E90FF")):
+            t = cf.style(code)
+            groups = ["C", "B", "A"]
+            self.assertEqual(cf.group_styles(t, groups, focus=[])["C"].color, peer)
+            one = cf.group_styles(t, groups, reference="A", focus="B")
+            self.assertEqual(one["C"].color, extra)
+            first = cf.group_styles(t, groups, reference="A", focus=["C", "B"])
+            second = cf.group_styles(t, groups, reference="A", focus=["B", "C"])
+            self.assertEqual(first, second)
+            self.assert_pair(first["A"], first["B"], code)
+
     def test_known_pairs_in_both_directions(self):
         for k in PREFERRED:
             t = cf.style(k)

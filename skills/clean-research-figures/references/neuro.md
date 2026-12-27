@@ -1,12 +1,16 @@
 # 神经科学制图
 
-读图顺序通常从时间或空间主效应到条件与个体差异，最后到效应量或行为关联。只选任务实际需要的面板，不补无关图。
+A 的组织规范只指导面板安排。读图顺序通常从时间或空间主效应到条件与个体差异，最后到效应量或行为关联。只选任务实际需要的面板，不补无关图。仅在明确选用 A 配色主题时调用 `cf.style("A")`（同 `cf.style("neuro")`），它会同时选择 A 的分类色和 Blues_light 强度色。
 
 分类标签先看[五套入选分类色与九套图谱原色](atlas.md)。自由配色的脑网络与模块先在五套 K 色板中选择。脑区多时允许按完整图谱顺序循环复用原色，按分区 ID 绘制边界，跨面板复用同一映射。固定图谱沿用原始标签及色表。脑沟阴影只影响显示，色键使用原值。
 
 ## 脑图色阶
 
-新作脑表面预览优先 G03，`cf.neuro_cmap()` 直接返回该色阶。单向强度优先 G04，使用 `cf.style(neural_maps=True).seq`。点名 A 或 neuro 时保留原主题的 Blues_light。零中心统计量仍用蓝白红或 G08。已有确认的色阶和方向优先。
+已有确认的色阶和方向优先。混合图逐层指定 `cmap` 和 `norm`，色条复用对应图层的映射。新图可用 `t = cf.style(neural_maps=True)` 保留普通分组默认色板 D，并按下列用途选色。
+
+- 脑表面预览优先色板 G03，用 `cf.neuro_cmap()`。定量单向强度优先色板 G04，用 `t.seq`。
+- 神经差值默认用 `t.div`（负蓝、零近白、正红），配合 `cf.signed_norm(field1, field2)` 让可比图层共用零中心对称色限。仅指定色阶无法固定零点。
+- `cf.continuous_scale` 不会自动继承当前主题。未指定 `theme` 和 `palette` 时，顺序与发散分别用普通色阶 S01 和 V01。需要沿用上述神经色阶时传 `theme=t`。
 
 每个系列只展示一次，表中为从低到高的默认方向。原始锚点 HEX、原图类型、取色方式、论文及图号见 [neuro_palettes.json](../scripts/neuro_palettes.json)。N03 源于分类色，G04、G07 源于有序色，连续形式来自试色图。原文中的组别、单位、数据范围和阈值只适用于原研究。
 
@@ -38,27 +42,41 @@
 
 **编号说明。** N10 归入 G03 系列。其原始双色为兰花色 #C777B0 和冰青色 #6FCBDC，与 G03 五色反向的色值略有不同。只有明确指定 N10 或复现旧图时用 `cf.neuro_cmap("N10")`。可从 `cf.neuro_palettes(include_variants=True)["N10"]["colors"]` 读取原色。
 
-N/G 连续色阶先按原始 sRGB 锚点等距线性插值至 4096 个样点，再按 D65 白点计算 CIELAB 明度 L*。令 `d = max(52 − L*, 0)`，对明度增加 `0.52 × d² / (d + 5)`，保持 a*、b*，转回 sRGB 后量化至 8 位，按需倒序。JSON 中的锚点用于离散分级、插值和文献溯源。连续绘图时始终使用完成明度变换的色阶。N/G 系列跨语言可直接导出 `cf.neuro_cmap("N03")(np.arange(4096), bytes=True)[:, :3]`。
+N/G 连续色阶先按原始 sRGB 锚点等距线性插值至 4096 个样点，再按 D65 白点计算 CIELAB 明度 L*。令 `d = max(52 − L*, 0)`，对明度增加 `0.52 × d² / (d + 5)`，保持 a*、b*，转回 sRGB 后量化至 8 位，按需倒序。
 
-- 有符号差值默认负蓝正红。指定 G08 时用 `cmap=cf.neuro_cmap("G08")` 和 `norm=cf.signed_norm(field1, field2)`，共用对称色限。G08 反向后负紫、零白、正黄，图注同步说明。用于有实际中点的其他指标时，显式设置该中点。白色有数值含义，缺失值用掩膜或另设颜色。
+**跨语言复用。** N/G 的 JSON `colors` 保存原始锚点，用于离散分级和溯源。例如色板 G04 的原分级末色是 `#884059`，连续高端是 `#984E67`。在 R 或 MATLAB 绘制连续脑图时，直接导出 `cf.neuro_cmap("G04")(np.arange(4096), bytes=True)[:, :3]` 的显示色表，保持原顺序，不再提亮。SBP 单独保留原生 256 色。普通统计图见[普通色表的暗端与来源](continuous.md#暗端与来源)。
+
+- 指定 G08 绘制差值时，用 `cf.neuro_cmap("G08")` 配合上述对称色限。G08 反向后负紫、零白、正黄，图注同步说明。用于有实际中点的其他指标时，显式设置该中点。
+- 缺失、背景与真实零值分开处理。直接给顶点、脑区或数组取色时，先用 `np.ma.masked_invalid(field)` 遮罩 NaN 和正负无穷，再归一化、取色。若新图约定缺失为灰色，每个相关色阶分别用 `.with_extremes(bad="#BFBFBF")`。已有图层沿用原缺失色和透明度。
 - 需要原始分级时用 `cf.neuro_cmap("G07", discrete=True)`，配合实际分箱边界和 `BoundaryNorm`。按编号要求渐变时保持默认连续形式。无序标签用离散类别键。
 
 ### SimpleBrainPlot 脑区连续色
 
 `SBP`、`SimpleBrainPlot` 和 `pySimpleBrainPlot` 指向同一色阶。按 [pySimpleBrainPlot 默认设置](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349)和[采样代码](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L166-L194)，在 Matplotlib `RdYlGn` 的 0.15 至 0.85 之间等距取样，含端点，保留 256 个色位。低端 `#E54E35`，归一化 0.5 处 `#FEFFBE`，高端 `#3FAA59`。完整 HEX 表见 [SBP 记录](../scripts/neuro_palettes.json)。保持原始 RGBA，不应用 N/G 的暗端提亮，也不要把截取比例当成数据的分位数阈值。
 
+`cf.neuro_cmap("SBP")` 只提供色阶。已指定色限或多个子图共用范围时，优先使用共同的 `norm`。仅在复现[上游色限规则](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L385-L400)且未指定范围时，用有效值的最小值和最大值。若有效值完全相同，显式映射到 0.5，避免 `Normalize()` 将它们映射到低端。全缺失时保留遮罩。
+
 ```python
+import numpy as np
 import cleanfig as cf
 from matplotlib.colors import Normalize, to_hex
 
+def sbp_positions(values, norm=None):
+    x = np.ma.masked_invalid(np.ma.asarray(values, dtype=float))
+    if not x.count():
+        return x
+    if norm is None and x.min() == x.max():
+        return np.ma.array(np.full(x.shape, 0.5), mask=np.ma.getmaskarray(x))
+    return (Normalize(clip=True) if norm is None else norm)(x)
+
 cmap = cf.neuro_cmap("SBP")
 norm = Normalize(vmin=-1, vmax=1, clip=True)
-values = [-1.0, -0.5, 0.0, 0.5, 1.0]
-fills = [to_hex(cmap(norm(v))) for v in values]
+fills = cmap(sbp_positions([-1, -0.5, 0, 0.5, 1], norm))
+assert to_hex(cmap(sbp_positions([3, 3]))[0]).upper() == "#FEFFBE"
 ```
 
 - 按图谱标签匹配每个脑区的数值。用同一个 `norm` 和 `cmap` 绘制脑区与色条。每区一个数值，按值映射，禁止按区域顺序循环。独立排除内侧壁、背景与缺失区。
-- 使用[上游色限规则](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L385-L400)时，缺省范围取有效数据的最小和最大值。未设色限且全为同一值时映射至 0.5。需要零点对应浅黄色时使用对称范围。多个可比子图共用色限。红绿不代表临床好坏或实验角色。
+- 需要零点对应浅黄色时使用对称范围。`SBP_r` 反转全部 256 个原色位，两个中间色位互换，0.5 处为 `#FFFEBE`。保留该差异。红绿不代表临床好坏或实验角色。
 - 直接调用 pySimpleBrainPlot 时，使用其默认 `cm` 和 `cmap_range` 即可。若传入已截取的 `cm=cf.neuro_cmap("SBP")`，须同时传 `cmap_range=(0.0, 1.0)`，避免重复截取。色值对照以 `matplotlib.colors.to_hex` 转换的 SVG 填色为准。
 
 ## EEG、ERP 与时频
@@ -71,5 +89,11 @@ fills = [to_hex(cmap(norm(v))) for v in values]
 ## 成像、网络与统计
 
 - 脑切片和表面图确认模板空间、仿射、坐标、视角与左右方向，保留必要的 L/R 和位置标记。底图和统计图核对配准，不把缺失、掩膜外和零值混在一起。连续统计场、概率与离散标签分别处理。图注交代阈值、校正、掩膜及切片选择依据，仅陈述已有信息。
-- 模块排序用于连接矩阵和网络图时保持一致。相关系数可用共同的 [−1,1] 色限，其他统计量按可比数据选共同界限。默认负值蓝、正值红，零近白。缺测用灰或掩膜。模块色编码类别，边符号另用实线和虚线。图注写明排序、边筛选、方向、宽度和节点大小含义。
-- 同一批参与者的配对结果显示个体和连线，可加半小提琴或箱线及条件均值。效应量森林图画点与区间，按差值 0 或比值 1 画参照线。保留逐行查值的估计值和区间列，用空列或嵌套网格对齐。脑网络的模块颜色键、边符号与宽度、节点大小说明均随图保留。相关图保留 r、拟合斜率或已有的显著性标注。
+- 先按脑区 ID 查模块，再按模块查已确认的颜色。连接矩阵和网络图使用相同模块顺序，调换行序时颜色跟随模块。仓库连接示例固定使用 A 主题，自由配色的新模块按 K 色板规则选择。脑网络的模块颜色键、边符号与宽度、节点大小说明均随图保留。
+- 矩阵数值独立映射。相关系数可用共同的 [−1,1] 色限，其他统计量按可比数据选共同界限。默认负值蓝、正值红，零近白。缺测用灰或掩膜。边符号另用实线和虚线。图注写明排序、边筛选、方向、宽度和节点大小含义。
+
+## 配对图与森林图及相关图
+
+- 同一批参与者的配对结果显示个体和连线，可加半小提琴或箱线及条件均值。
+- 效应量森林图画点与区间，按差值 0 或比值 1 画参照线。保留逐行查值的估计值和区间列，用空列或嵌套网格对齐。
+- 相关图保留 r、拟合斜率或已有的显著性标注。

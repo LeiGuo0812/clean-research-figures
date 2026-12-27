@@ -363,7 +363,7 @@ def label_ink(color, minimum=4.5):
     return color if 1.05 / (.05 + luminance(color)) >= minimum else "#000000"
 
 def blind_eeg_colors(code="H"):
-    """Exact task 00 line and band colors, in the original condition order."""
+    """Task 00 colors in condition order. Apply alpha to bands only. Lines are opaque."""
     original = {
         "D": ("#4575B4", "#D73027", "#4575B4", "#D73027", .23),
         "H": ("#7884B4", "#A13D69", "#B4C0E4", "#F0C0CC", .61),
@@ -566,7 +566,9 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     suppress inference for peer categories. No outcomes or row order are used.
     For new comparisons, use the cooler swatch for the reference and the
     warmer one for the focus. A complete project color_map has priority.
-    Supply a mapping from group labels to exact, unique theme colors.
+    Map every group to a distinct, exact theme swatch. Restore opacity and
+    individual layer styles separately. For known designs pass both roles.
+    Unrecognized pairs become peers, so check the returned roles before plotting.
     """
     if isinstance(groups,str):
         raise ValueError("Supply a sequence of unique group labels")
@@ -636,7 +638,7 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     return {n:result[n] for n in names}
 
 def signed_norm(*fields, limit=None):
-    """Share a zero-centred symmetric range only between comparable fields."""
+    """Share a symmetric zero-centred range and mask nonfinite inputs on lookup."""
     if limit is None:
         values=[]
         for field in fields:
@@ -647,7 +649,7 @@ def signed_norm(*fields, limit=None):
         limit=max(values,default=0)
     if not np.isfinite(limit) or limit<=0:
         raise ValueError("Need a finite positive limit or nonzero finite data")
-    return TwoSlopeNorm(vmin=-float(limit),vcenter=0,vmax=float(limit))
+    return _FiniteDivergingNorm(vmin=-float(limit), vcenter=0, vmax=float(limit))
 
 def panel(fig, letter, x, y, *, size=10.5, uppercase=True):
     """Add a bold panel letter at figure coordinates, uppercase by default."""
@@ -692,7 +694,11 @@ def typography(fig):
     return fig
 
 def check(fig):
-    """Check structural titles. Preserve annotations, including data tables, scales and keys."""
+    """Check tagged panel IDs and structural titles. Return a partial review list.
+
+    Axis names, ticks, colorbar labels and panel letters require a separate check.
+    Title errors leave the original text in place for manual relocation.
+    """
     typography(fig)
     fig.canvas.draw()
     panels=[a.get_text() for a in fig.texts if (a.get_gid() or "").startswith("clean-panel-")]
@@ -700,7 +706,11 @@ def check(fig):
         raise ValueError("Duplicated panel identifier")
     title=getattr(fig,"_suptitle",None)
     if title is not None and title.get_visible() and title.get_text().strip():
-        raise ValueError("Move the figure title outside the data canvas")
+        raise ValueError(
+            "Keep all data and decoding text from the figure title verbatim near "
+            "the relevant marks. Move only a redundant heading off the canvas "
+            "before clearing the title."
+        )
     review=[a.get_text() for a in fig.texts if a.get_visible() and a.get_text().strip()
             and not (a.get_gid() or "").startswith("clean-panel-")]
     for key in fig.legends:
@@ -709,7 +719,11 @@ def check(fig):
         titles=[ax.get_title(loc=loc).strip() for loc in ("left","center","right")]
         if any(titles):
             if getattr(ax,"_colorbar",None) is None:
-                raise ValueError("Place panel names in the external legend, not the axes title")
+                raise ValueError(
+                    "Preserve conditions, variables, times, electrodes, units and statistics "
+                    "from axes titles verbatim on the plot with text() or annotate(). "
+                    "Remove only redundant panel names after checking the labels."
+                )
             review.extend(s for s in titles if s)
         review.extend(a.get_text() for a in ax.texts if a.get_visible() and a.get_text().strip())
         for table in ax.tables:
@@ -725,7 +739,7 @@ def check(fig):
     return review
 
 def export(fig, base, caption, *, dpi=450, svg=True):
-    """Write PNG, PDF, editable-text SVG and a separate UTF-8 caption."""
+    """Write PNG, PDF, editable-text SVG and a UTF-8 caption. Supply source code separately."""
     base=Path(base)
     if not isinstance(caption,str) or not caption.strip():
         raise ValueError("Supply a separate caption")

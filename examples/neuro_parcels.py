@@ -77,7 +77,7 @@ def render(folder, out):
                 )
             )
         for col, (atlas, full, visible, view) in enumerate(maps):
-            # Map both hemispheres together even when only the left is drawn.
+            # Map all atlas labels before selecting the visible hemisphere.
             if atlas == "Schaefer400_7":
                 mapping = cf.neuro_group_colors(code, full, cycle=True)
             else:
@@ -92,9 +92,9 @@ def render(folder, out):
         "Rows A–E use K01, K17, K19, K20 and K44 on the left lateral fsaverage5 surface. "
         "The color keys show every unshaded source swatch. Colors repeat across distinct "
         "parcels. Use parcel boundaries and the accompanying label table to identify regions. "
-        "DK uses the 34 reviewed cortical names. Schaefer counts include both hemispheres "
-        "(7-network order). Each mapping uses all left IDs followed by all right IDs, "
-        "of which only the left hemisphere is drawn. Each atlas has its own assignment."
+        "DK uses 34 cortical names shared across hemispheres. The Schaefer counts "
+        "include both hemispheres in 7-network order. The Schaefer mappings list "
+        "left-hemisphere IDs before right-hemisphere IDs. Each atlas has its own assignment."
     )
     cf.export(fig, out / "neuro_parcels", caption, dpi=240)
     plt.close(fig)

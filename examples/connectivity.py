@@ -16,6 +16,11 @@ sys.path.insert(0, str(ROOT / "skills" / "clean-research-figures" / "scripts"))
 import cleanfig as cf
 
 REGIONS = ("V1", "MT", "M1", "S1", "PCC", "mPFC")
+REGION_MODULE = {
+    "V1": "visual", "MT": "visual",
+    "M1": "sensorimotor", "S1": "sensorimotor",
+    "PCC": "default-mode", "mPFC": "default-mode",
+}
 
 
 def simulate():
@@ -31,7 +36,10 @@ def simulate():
 
 
 def render(out):
+    # Preserve this example's A theme and bind colors to modules across row orders.
     theme = cf.style("neuro", neural_maps=True)
+    module_colors = {"visual": theme.c[0], "sensorimotor": theme.c[1],
+                     "default-mode": theme.c[2]}
     signals = simulate()
     corr = np.corrcoef(signals)
     norm = cf.signed_norm(corr, limit=1)
@@ -41,8 +49,8 @@ def render(out):
 
     ax = fig.add_axes([.086, .201, .377, .69])
     offsets = np.arange(len(signals))[::-1] * 5.5
-    for i, (row, offset) in enumerate(zip(signals, offsets)):
-        ax.plot(row + offset, color=theme.c[i // 2], lw=.95)
+    for region, row, offset in zip(REGIONS, signals, offsets, strict=True):
+        ax.plot(row + offset, color=module_colors[REGION_MODULE[region]], lw=.95)
     ax.set(yticks=offsets, yticklabels=REGIONS, xlabel="Time (s)",
            xlim=(0, 240), xticks=np.arange(0, 241, 60),
            ylim=(-3.2, offsets[0] + 3.2))
@@ -67,7 +75,8 @@ def render(out):
         "240 s and offset vertically for display. Paired colors mark visual (V1, MT), "
         "sensorimotor (M1, S1) and default-mode (PCC, mPFC) examples. "
         "(B) Pearson correlations calculated from the six traces before display offsets. "
-        "Blue indicates negative correlation, white zero and red positive correlation. "
+        "Blue indicates negative correlations, near-white indicates zero and red "
+        "indicates positive correlations. "
         "The mixing weights were chosen for illustration and carry no anatomical inference."
     )
     cf.export(fig, out / "connectivity", caption)

@@ -1,6 +1,6 @@
 # Clean Research Figures · 科研绘图
 
-用 Codex 制作论文组图，或在 Python 里直接调用 Matplotlib 绘图工具。按研究设计固定组别颜色，保留图内数值、统计标注和色标，把解释文字放进独立图注。
+用 Codex 制作论文组图，或在 Python 里直接调用 Matplotlib 绘图工具。按研究设计固定组别颜色。图内图例（legend/key）、数值、统计标注和色标随图保留。独立图注（figure caption/figure legend）用连续正文交代研究背景、方法和面板含义。
 
 [安装 Skill](#安装-skill) · [运行示例](#运行示例) · [六套配色](#六套配色) · [普通连续变量](#普通连续变量) · [神经影像与脑电](#神经影像与脑电) · [English](docs/README.en.md)
 
@@ -25,8 +25,8 @@
 ```text
 请用 $clean-research-figures 绘制随访结果。数据在 visits.csv，列为 id、arm、week、score。
 week 0 是基线，arm 中 A 是对照，B 是干预。使用 D 配色。
-A 面板画相对个人基线的变化，B 面板画末次随访的个体分布。
-请先检查重复记录和缺失基线，注明各时点样本量和区间算法。
+A 面板画相对个人基线的变化，B 面板画第 12 周评分减个人第 0 周评分的分布。
+请先检查重复记录、缺失基线和第 12 周缺访，注明各时点可用人数和区间算法。
 输出可复现代码、PNG、PDF、SVG 和单独的英文图注。
 ```
 
@@ -36,7 +36,7 @@ A 面板画相对个人基线的变化，B 面板画末次随访的个体分布�
 同一条件在所有面板使用相同颜色。保留全部图内标注。独立图注省略小标题，图间不加赘文。
 ```
 
-这两条指令供替换为自己的数据和分析约定。下方示例可以直接运行，无需准备 CSV 或脑电文件。
+以上时间点和结局是示例。实际研究按分析方案核对访视窗、变化量和缺失处理。下方示例可以直接运行，无需准备 CSV 或脑电文件。
 
 ## 运行示例
 
@@ -74,7 +74,7 @@ SVG 保留文字节点，在其他电脑上打开需要对应字体。密集热�
 
 ## 六套配色
 
-默认顺序为 **D → H → B2 → B5 → B7 → B11**。指定配色或已有项目约定优先。每个研究只建立一次组别映射，跨面板复用。新图中干预组用相对暖色、对照组用相对冷色。组别排列、均值高低和显著性都不会改变角色。
+默认顺序为 **D → H → B2 → B5 → B7 → B11**。指定配色或已有项目约定优先。每个研究的每项分组变量各建立一次映射，跨面板复用。比较多套配色时保持数据、标注、布局和坐标一致，若需调整范围，各版同步调整。新图中干预组用相对暖色、对照组用相对冷色。组别排列、均值高低和显著性都不会改变角色。
 
 ![相同随访数据按 D、H、B2、B5、B7、B11 六套配色展示，干预组为实线方形，对照组为虚线圆形](docs/palettes.png)
 
@@ -87,7 +87,9 @@ SVG 保留文字节点，在其他电脑上打开需要对应字体。密集热�
 | B7 | 亮青 `#00B0F0` | 洋红 `#B10DA1` | 分类散点图 |
 | B11 | 午夜蓝 `#191970` | 亮粉 `#FF69B4` | 突出目标条件 |
 
-表中为新项目双组示例。**分类角色只分配原色。** 以上六套均用第 1 色表示对照（冷色虚线圆点），第 2 色表示干预（暖色实线方点）。项目已有映射时传入 `color_map`，保留组名对应的颜色和原透明度。第 00 题 EEG 的独立配色可通过 `cf.blind_eeg_colors("H")` 复用。
+表中为新项目双组示例。**分类角色只分配原色。** 以上六套均用第 1 色表示对照（冷色虚线圆点），第 2 色表示干预（暖色实线方点）。重绘时按原组名复用已有映射。`color_map` 要求覆盖全部组别，颜色互异且属于当前主题，只固定主色。其他情况直接复用项目色表。线、点、置信带、文字、描边、背景各自的色值与透明度需另行保留。
+
+复现盲选第 00 题 EEG 时，`cf.blind_eeg_colors("D")` 或 `cf.blind_eeg_colors("H")` 返回的 `alpha` 只用于置信带（D 为 0.23，H 为 0.61），主线均不透明。常规 D、H 和已有项目沿用各自映射。
 
 [21 套色板的双组分配核对表](docs/role_assignments.csv) · [PDF 对照图](docs/palettes.pdf) · [SVG](docs/palettes.svg) · [图注](docs/palettes.md) · [原始色值和锁定映射](skills/clean-research-figures/references/implementation.md)
 
@@ -116,7 +118,17 @@ cf.export(fig, "outputs/quickstart", "Simulated means. A is the reference and B 
 plt.close(fig)
 ```
 
-只有 A/B 代码时显式指定角色。存在多个重点组时可传 `focus=["B", "C"]`。平级类别用 `focus=[]`。每个颜色键支持一至六个组，更多组别可按研究问题分面。
+**先核对研究设计。** 上例已知 A 为对照、B 为干预。`cf.style()` 只设置主题，按绘图顺序取色无法判断角色。`group_styles` 仅自动匹配部分成对组名，例如 `Intervention` 和 `Sham` 直接传入时均会得到 `other`。若方案确认假刺激是参照，请同时指定两个角色，并在绘图前核对。
+
+```python
+roles = cf.group_styles(theme, ["Intervention", "Sham"],
+                        reference="Sham", focus="Intervention")
+assert roles["Sham"].role == "reference"
+assert roles["Intervention"].role == "focus"
+```
+
+- 只有 A/B 代码且缺少依据，或类别平级时，用 `focus=[]`。只显式传一个角色时，双组中的另一组仍取配对色，但身份为 `other`，使用点划线。
+- 多个重点可传 `focus=["B", "C"]`。首个重点由标准化组名排序决定，调整列表先后不会更换主重点色。每张映射表支持一至六组，更多组别可按研究问题分面。详见[研究角色与第三组示例](skills/clean-research-figures/references/implementation.md#首选色板与研究角色)。
 
 ## 普通连续变量
 
@@ -154,7 +166,7 @@ bar.set_label("Risk ratio")
 
 ![五套配色在同一左半球的外侧面、内侧面与原始色值对照](docs/neuro_categories.png)
 
-K20 的边缘网络（5*）未分配，灰色代表遮罩。需要七个独立颜色时可以用其余四套。K20 开启循环时，边缘网络可复用第一个颜色，其余六个网络保留原映射。K44 保留图中采样的 12 个 RGB，原图层透明度未知。[固定色位和取色出处](skills/clean-research-figures/references/atlas.md) · [完整色值](skills/clean-research-figures/scripts/neuro_category_palettes.json) · [PDF](docs/neuro_categories.pdf) · [SVG](docs/neuro_categories.svg) · [图注](docs/neuro_categories.md)
+K20 的边缘网络（5*）未分配，灰色代表遮罩。直接请求完整七网络会报错。复现时按[六个有效网络的示例](skills/clean-research-figures/references/atlas.md#五套入选分类色)查询，再单独遮罩边缘网络。需要七个独立颜色时可以用其余四套。K20 开启循环时，边缘网络可复用第一个颜色，其余六个网络保留原映射。K44 保留图中采样的 12 个 RGB，原图层透明度未知。[固定色位和取色出处](skills/clean-research-figures/references/atlas.md) · [完整色值](skills/clean-research-figures/scripts/neuro_category_palettes.json) · [PDF](docs/neuro_categories.pdf) · [SVG](docs/neuro_categories.svg) · [图注](docs/neuro_categories.md)
 
 ```python
 # 按入选图的固定色位复现七网络
@@ -172,7 +184,7 @@ python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Network
 
 ### 多脑区循环补色
 
-几十或几百个脑区可按固定顺序重复使用整套 K 色板。K44 的第 13 个、25 个色位复用第 1 个原色。先为全图谱建表，按需取半球或区域子集。与上图相同，A–E 对应五套入选色板。分区轮廓来自标签 ID，同色的分区可以属于不同网络。
+几十或几百个脑区可按固定顺序重复使用整套 K 色板。除 Yeo7 外，内置图谱指定 K 色板时都要传 `cycle=True`，颜色足够时仍逐一使用不同原色。K44 的第 13 个、25 个色位复用第 1 个原色。先为全图谱建表，按需取半球或区域子集。与上图相同，A–E 对应五套入选色板。分区轮廓来自标签 ID，同色的分区可以属于不同网络。
 
 ![五套色板在 DK 34、Schaefer 100 与 Schaefer 400 上的循环示例](docs/neuro_parcels.png)
 
@@ -207,13 +219,15 @@ colors = cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])
 
 ![左侧为六条模拟信号，右侧展示按相同脑区顺序排列的 Pearson 相关矩阵](docs/connectivity.png)
 
-脑区标签与矩阵顺序一致。信号颜色区分区域类别，矩阵颜色表示相关系数。示例固定色限为 [−1, 1]，负蓝、零白、正红。模拟信号仅供演示，不能据此推断真实脑区连接。
+脑区标签与矩阵顺序一致。示例固定使用 A 主题的三种分类原色，按脑区 ID 查模块，再按模块查颜色。新建且可自由配色的网络图按 K 色板规则选择。矩阵颜色单独表示相关系数，色限为 [−1, 1]，负蓝、零近白、正红。模拟信号仅供演示，不能据此推断真实脑区连接。
 
 [示例源码](examples/connectivity.py) · [矢量 PDF](docs/connectivity.pdf) · [图注](docs/connectivity.md) · [神经科学制图规范](skills/clean-research-figures/references/neuro.md)
 
-**脑图预览优先 G03，单向强度优先 G04。** `cf.neuro_cmap()` 默认 G03，`cf.style(neural_maps=True).seq` 默认 G04。点名 A 或 neuro 时沿用 A 的 Blues_light。原有图版保留编号和次序。其他色系有 N03、G01、G02、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
+**脑图预览优先 G03，单向强度优先 G04。** `cf.neuro_cmap()` 默认 G03，`cf.style(neural_maps=True).seq` 默认 G04。仅参考 A 的面板组织时保留原分组主题。明确选用 A 或 neuro 配色主题时，分类色和强度色一起切换，强度色为 Blues_light。原有图版保留编号和次序。其他色系有 N03、G01、G02、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
 
-N/G 系列沿用原有暗端提亮规则。图层和色条使用同一映射，保留脑沟阴影和色限。G03 和 N10 的色阶较浅，保持原样。G08 的白色中点和离散色块保持不变。
+混合图逐层选择色阶和归一化。`t = cf.style(neural_maps=True)` 后，`cf.continuous_scale("seq", data)` 仍默认 S01，传入 `theme=t` 才使用 G04。神经差值用 `t.div` 与共享的 `cf.signed_norm`，单独调用普通 `continuous_scale("div", data)` 仍为 V01。取色前遮罩无效值，区分真实零、缺失与背景。
+
+N/G 系列沿用原有暗端提亮规则。跨语言绘制连续场时使用 `cf.neuro_cmap` 导出的 4096 个显示色位，JSON 原始锚点用于溯源和离散分级。图层和色条使用同一映射，保留脑沟阴影和色限。G03 和 N10 的色阶较浅，保持原样。G08 的白色中点和离散色块保持不变。
 
 N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧图可继续使用 `cf.neuro_cmap("N10")`，查原始色值用 `cf.neuro_palettes(include_variants=True)["N10"]`。差值图默认负蓝正红。G08 为负黄正紫，G08_r 为负紫正黄，两者的零点均为白色。参见[色阶用途](skills/clean-research-figures/references/neuro.md#脑图色阶)和[色值与出处](skills/clean-research-figures/scripts/neuro_palettes.json)。
 
@@ -223,7 +237,7 @@ N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧
 
 ![SBP 在左半球 34 个脑区的外侧面与内侧面示例](docs/simplebrainplot.png)
 
-图中为模拟连续值，两个视角共用 −1 至 1 的色限。脑区按数值着色。直接向 pySimpleBrainPlot 传入已截取的色阶时，设置 `cmap_range=(0.0, 1.0)`，以免截取两次。
+图中为模拟连续值，两个视角共用 −1 至 1 的色限。只有在复现上游规则、未设色限且有效值全相同时，才需显式映射至 0.5。脑区按数值着色。直接向 pySimpleBrainPlot 传入已截取的色阶时，设置 `cmap_range=(0.0, 1.0)`，以免截取两次。
 
 [脚本](examples/simplebrainplot.py) · [PDF](docs/simplebrainplot.pdf) · [SVG](docs/simplebrainplot.svg) · [模拟值与填色](docs/simplebrainplot.csv) · [图注](docs/simplebrainplot.md) · [使用说明](skills/clean-research-figures/references/neuro.md#simplebrainplot-脑区连续色)
 
@@ -252,7 +266,10 @@ python examples/brain_maps.py
 
 - 默认使用 Arial 和微软雅黑。字体需要在本机安装，仓库不分发字体。缺少首选字体时可使用 Liberation Sans 和 Noto Sans CJK SC 等替代，导出后检查缺字和换行。
 - 面板用大写字母。常规轴线和刻度文字使用纯黑，关键标签加粗并放大到原字号的 1.1 倍。保留全部图内标注，包括数值、检验标记、样本量、单位和色标。详见[图内标注与图注分工](skills/clean-research-figures/references/legend.md)。
-- `cf.export` 会检查重复面板编号和多余标题。需要逐项复核的图内文字会返回给调用方。统计模型、标注依据和最终排版仍需人工核对。
+- 按未放大的基准字号建图，避免已达标的字号再乘 1.1。表头、手工标签、三维图各轴与刻度须单独核实。核查 Arial 与微软雅黑的常规、粗体及实际回退。PDF 查嵌字，SVG 查文字节点及可编辑范围。
+- `cf.check` 和 `cf.export` 会拦截普通子图标题和可见的总标题。将其中的条件、时间、读数等原文先放到对应图元旁，再清除冗余标题。坐标轴名称和色条标题保留。图内图例与标注不得移入独立图注代替。
+- 脚本只查 `cf.panel` 标记的重复编号，返回部分待核文字。另核对坐标、刻度、色条单位、面板编号、图层颜色与统计依据。`cf.export` 默认只写出三种图和图注，复现代码另附。
+- [配对图、森林图与相关图](skills/clean-research-figures/references/neuro.md#配对图与森林图及相关图)和[生存图等标注实例](skills/clean-research-figures/references/legend.md#图内图例与读图标注)同样适用于普通统计任务。引用时区分规则编号、色板编号及面板字母。
 - 在仓库根目录运行 `python -m unittest discover -s tests -v`，检验角色映射、顺序不变性、色阶和渲染行为。
 
 ## 来源与致谢

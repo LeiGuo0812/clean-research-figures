@@ -100,6 +100,42 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicated panel"):
             cf.check(self.fig)
 
+    def test_relocate_a_data_title_before_export(self):
+        label = "Pz · 300–500 ms"
+        self.ax.set_title(label, loc="left")
+        with self.assertRaises(ValueError):
+            cf.check(self.fig)
+        self.assertEqual(self.ax.get_title(loc="left"), label)
+        self.ax.text(.2, .8, label, transform=self.ax.transAxes)
+        self.ax.set_title("", loc="left")
+        cb = self.fig.colorbar(self.ax.imshow([[0, 1]]), ax=self.ax)
+        cb.ax.set_title("µV")
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder) / "wave"
+            review = cf.export(self.fig, base, "Synthetic waveform.", dpi=96)
+            self.assertIn(label, review)
+            root = ET.parse(base.with_suffix(".svg"))
+            text = ["".join(t.itertext()) for t in root.iter("{http://www.w3.org/2000/svg}text")]
+            self.assertEqual(text.count(label), 1)
+            self.assertIn("µV", text)
+            self.assertIn("Week", text)
+
+    def test_manual_headers_and_3d_labels_keep_one_size_increase(self):
+        ax3d = self.fig.add_subplot(122, projection="3d")
+        table = self.ax.table(cellText=[["Sham"]], colLabels=["Group"])
+        table.auto_set_font_size(False)
+        header = table[0, 0].get_text()
+        axes = [ax3d.set_xlabel("X"), ax3d.set_ylabel("Y"), ax3d.set_zlabel("Z")]
+        for text in [header, *axes]:
+            text.set_fontsize(8)
+            cf.key_label(text)
+        cf.check(self.fig)
+        cf.check(self.fig)
+        self.assertAlmostEqual(table[1, 0].get_text().get_fontsize(), 8.)
+        for text in [header, *axes]:
+            self.assertAlmostEqual(text.get_fontsize(), 8.8)
+            self.assertEqual(text.get_fontweight(), "bold")
+
     def test_detect_titles(self):
         self.ax.set_title("Unneeded heading")
         with self.assertRaisesRegex(ValueError, "panel names"):
