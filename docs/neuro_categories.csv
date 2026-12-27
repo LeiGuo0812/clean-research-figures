@@ -1,0 +1,92 @@
+palette,atlas,label,swatch,hex
+CR01,Yeo7,Visual,1,#ff3b30
+CR01,Yeo7,Somatomotor,2,#ff9500
+CR01,Yeo7,Dorsal Attention,3,#ffcc00
+CR01,Yeo7,Salience / Ventral Attention,4,#4cd964
+CR01,Yeo7,Limbic,5,#5ac8fa
+CR01,Yeo7,Control,6,#007aff
+CR01,Yeo7,Default,7,#5856d6
+CR03,Yeo7,Visual,1,#0072B2
+CR03,Yeo7,Somatomotor,2,#56B4E9
+CR03,Yeo7,Dorsal Attention,3,#009E73
+CR03,Yeo7,Salience / Ventral Attention,4,#F5C710
+CR03,Yeo7,Limbic,5,#E69F00
+CR03,Yeo7,Control,6,#D55E00
+CR03,Yeo7,Default,1,#0072B2
+CR04,Yeo7,Visual,1,#CC79A7
+CR04,Yeo7,Somatomotor,2,#0072B2
+CR04,Yeo7,Dorsal Attention,3,#56B4E9
+CR04,Yeo7,Salience / Ventral Attention,4,#009E73
+CR04,Yeo7,Limbic,5,#F5C710
+CR04,Yeo7,Control,6,#E69F00
+CR04,Yeo7,Default,7,#D55E00
+CR07,Yeo7,Visual,1,#E69F00
+CR07,Yeo7,Somatomotor,2,#56B4E9
+CR07,Yeo7,Dorsal Attention,3,#009E73
+CR07,Yeo7,Salience / Ventral Attention,4,#F0E442
+CR07,Yeo7,Limbic,5,#0072B2
+CR07,Yeo7,Control,6,#D55E00
+CR07,Yeo7,Default,7,#CC79A7
+CR09,Yeo7,Visual,1,#0D0887
+CR09,Yeo7,Somatomotor,2,#501F80
+CR09,Yeo7,Dorsal Attention,3,#92377A
+CR09,Yeo7,Salience / Ventral Attention,4,#D25172
+CR09,Yeo7,Limbic,5,#DD8B57
+CR09,Yeo7,Control,6,#E7C33C
+CR09,Yeo7,Default,7,#F3FB40
+CR12,Yeo7,Visual,1,#364B9A
+CR12,Yeo7,Somatomotor,2,#E8EFF6
+CR12,Yeo7,Dorsal Attention,4,#97CAE1
+CR12,Yeo7,Salience / Ventral Attention,6,#EAECCC
+CR12,Yeo7,Limbic,7,#FEDA8A
+CR12,Yeo7,Control,8,#FDB366
+CR12,Yeo7,Default,10,#DD3C2D
+CR23,Yeo7,Visual,1,#D43E4F
+CR23,Yeo7,Somatomotor,2,#FC8D58
+CR23,Yeo7,Dorsal Attention,4,#97D492
+CR23,Yeo7,Salience / Ventral Attention,6,#FFDBA1
+CR23,Yeo7,Limbic,7,#F65A6F
+CR23,Yeo7,Control,8,#7D1D67
+CR23,Yeo7,Default,10,#58A35A
+CR27,Yeo7,Visual,1,#1F466F
+CR27,Yeo7,Somatomotor,2,#386795
+CR27,Yeo7,Dorsal Attention,4,#73BCD5
+CR27,Yeo7,Salience / Ventral Attention,6,#FEE6B5
+CR27,Yeo7,Limbic,7,#FFD06E
+CR27,Yeo7,Control,8,#F8AA59
+CR27,Yeo7,Default,10,#E86254
+CR28,Yeo7,Visual,1,#4D6097
+CR28,Yeo7,Somatomotor,3,#767FB5
+CR28,Yeo7,Dorsal Attention,6,#DAB4CC
+CR28,Yeo7,Salience / Ventral Attention,8,#FBCEA0
+CR28,Yeo7,Limbic,10,#F09771
+CR28,Yeo7,Control,13,#C55635
+CR28,Yeo7,Default,15,#AF3D21
+CR31,Yeo7,Visual,1,#1E90FF
+CR31,Yeo7,Somatomotor,2,#3E9BFF
+CR31,Yeo7,Dorsal Attention,4,#80B1FF
+CR31,Yeo7,Salience / Ventral Attention,6,#C2C7FF
+CR31,Yeo7,Limbic,7,#E3D2FF
+CR31,Yeo7,Control,8,#FFDDAA
+CR31,Yeo7,Default,10,#FFD700
+CR35,Yeo7,Visual,1,#3A9AB2FF
+CR35,Yeo7,Somatomotor,3,#91BAB6FF
+CR35,Yeo7,Dorsal Attention,4,#A5C2A3FF
+CR35,Yeo7,Salience / Ventral Attention,6,#DCCB4EFF
+CR35,Yeo7,Limbic,8,#E79805FF
+CR35,Yeo7,Control,9,#EC7A05FF
+CR35,Yeo7,Default,11,#F11B00FF
+K17,Yeo7,Visual,1,#197EC0
+K17,Yeo7,Somatomotor,2,#179993
+K17,Yeo7,Dorsal Attention,3,#D2AF81
+K17,Yeo7,Salience / Ventral Attention,5,#FED43A
+K17,Yeo7,Limbic,6,#C71F26
+K17,Yeo7,Control,7,#F37448
+K17,Yeo7,Default,8,#F38CB9
+B5,Yeo7,Visual,1,#0073C2
+B5,Yeo7,Somatomotor,2,#EFC000
+B5,Yeo7,Dorsal Attention,3,#CD534C
+B5,Yeo7,Salience / Ventral Attention,4,#7AA6DC
+B5,Yeo7,Limbic,5,#003C67
+B5,Yeo7,Control,6,#868686
+B5,Yeo7,Default,1,#0073C2

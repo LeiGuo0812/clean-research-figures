@@ -1,6 +1,6 @@
 """Render a synthetic longitudinal study with no external datasets.
 
-    python examples/study.py --palette D --out outputs
+    python examples/study.py --palette B5 --out outputs
 """
 import argparse
 from pathlib import Path
@@ -168,7 +168,7 @@ def render(palette, out, *, width_mm=None, min_pt=None, grow=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--palette", type=str.upper, choices=cf.PREFERRED_PALETTES,
+    parser.add_argument("--palette", type=str.upper, choices=cf.CATEGORICAL_PALETTES,
                         default=cf.PREFERRED_PALETTES[0])
     parser.add_argument("--out", type=Path, default=Path("outputs"))
     parser.add_argument("--width-mm", type=float, help="Final figure width in mm (default 183)")

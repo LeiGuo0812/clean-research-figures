@@ -1,62 +1,239 @@
 {
-  "P1": {
-    "title": "海蓝与珊瑚红", "name": "blue-coral",
-    "colors": ["#28648C", "#C64E43", "#626B80", "#278476", "#9160A1", "#AE741F"],
-    "words": ["海蓝", "珊瑚红", "蓝灰"],
-    "div": ["#204D70", "#A8CADE", "#FAFAFA", "#F4BCAC", "#AA372C"], "seq": "Blues",
-    "source": "Pinotsis et al. · Frontiers in Psychiatry · Fig. 5",
-    "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.938694/full#F5",
-    "basis": "论文用蓝、红区分两组的 EEG/ERP 等特征分布。这里将蓝色加深，红色向珊瑚红偏移，另配蓝灰。",
-    "use": "延续 D 的蓝红对比，适合两组数据、雨云图和事件相关电位。"
+  "CR01": {
+    "name": "tidyplots.apple",
+    "colors": [
+      "#ff3b30",
+      "#ff9500",
+      "#ffcc00",
+      "#4cd964",
+      "#5ac8fa",
+      "#007aff",
+      "#5856d6"
+    ]
   },
-  "P2": {
-    "title": "松石绿与莓红", "name": "teal-berry",
-    "colors": ["#107A78", "#AE386F", "#60659B", "#AC6B28", "#4472A0", "#676D75"],
-    "words": ["松石绿", "莓红", "靛蓝"],
-    "div": ["#075E60", "#9BCFC9", "#FAFAFA", "#EFB4CE", "#902552"], "seq": "PuBuGn",
-    "source": "Bailes et al. · eLife · Fig. 2",
-    "url": "https://elifesciences.org/articles/86453#fig2",
-    "basis": "论文用青绿和洋红区分视觉皮层中响应快慢不同的体素。这里压低两色的亮度，并用靛蓝补充第三组。",
-    "use": "保留 H 的玫红与青绿，适合条件对照、回归和纵向随访。"
+  "CR02": {
+    "name": "tidyplots.candy",
+    "colors": [
+      "#9b5de5",
+      "#f15bb5",
+      "#fee440",
+      "#00bbf9",
+      "#00f5d4"
+    ]
   },
-  "P3": {
-    "title": "鸢尾紫与赭橙", "name": "iris-orange",
-    "colors": ["#694D99", "#BA5A18", "#5B6974", "#278378", "#A03766", "#3977AA"],
-    "words": ["鸢尾紫", "赭橙", "石板灰"],
-    "div": ["#573681", "#C6B6DD", "#FAFAFA", "#F3C297", "#A64413"], "seq": "Purples",
-    "source": "Nicholas et al. · eLife · Fig. 1B",
-    "url": "https://elifesciences.org/articles/81679#fig1",
-    "basis": "论文用紫、橙表现两副牌的估计值，用灰线表示真实值。这里保留三色关系，调整明度以便白底排版。",
-    "use": "紫橙区分两条轨迹，灰色可用于参照组。适合行为任务和模型比较。"
+  "CR03": {
+    "name": "tidyplots.friendly",
+    "colors": [
+      "#0072B2",
+      "#56B4E9",
+      "#009E73",
+      "#F5C710",
+      "#E69F00",
+      "#D55E00"
+    ]
   },
-  "P4": {
-    "title": "深青与琥珀金", "name": "lagoon-amber",
-    "colors": ["#145D65", "#A37109", "#C64F60", "#4574AE", "#8361A0", "#617160"],
-    "words": ["深青", "琥珀金", "鲑红"],
-    "div": ["#0D515B", "#9DCACD", "#FAFAFA", "#F4D397", "#936204"], "seq": "GnBu",
-    "source": "Liu et al. · eLife · Fig. 4",
-    "url": "https://elifesciences.org/articles/99997#fig4",
-    "basis": "论文用青绿、金黄和鲑红表示三种脑状态，另用蓝色表示头动。这里加深金黄和青绿，并将鲑红略向玫红偏移。",
-    "use": "三类状态各有主色，适合脑网络模块、分组散点和状态转移。"
+  "CR04": {
+    "name": "tidyplots.friendly_long",
+    "colors": [
+      "#CC79A7",
+      "#0072B2",
+      "#56B4E9",
+      "#009E73",
+      "#F5C710",
+      "#E69F00",
+      "#D55E00"
+    ]
   },
-  "P5": {
-    "title": "藏蓝与湖蓝", "name": "navy-lake",
-    "colors": ["#293F71", "#1983A1", "#A67212", "#BA4953", "#277865", "#805490"],
-    "words": ["藏蓝", "湖蓝", "暗金"],
-    "div": ["#263865", "#A5BBDB", "#FAFAFA", "#F4D699", "#92600B"], "seq": "YlGnBu",
-    "source": "Delamare et al. · eLife · Fig. 3",
-    "url": "https://elifesciences.org/articles/88053#fig3",
-    "basis": "论文用深蓝、浅蓝和黄色画三种打乱条件的轨迹，用红色画实际输出。这里加深浅蓝和黄色，前两组用同色系的深浅区分。",
-    "use": "双蓝让两条相关轨迹形成一组，暗金强调第三组。适合时间序列和预测曲线。"
+  "CR05": {
+    "name": "tidyplots.ibm",
+    "colors": [
+      "#5B8DFE",
+      "#725DEE",
+      "#DD227D",
+      "#FE5F00",
+      "#FFB109"
+    ]
   },
-  "P6": {
-    "title": "翡翠绿与橘橙", "name": "dark2",
-    "colors": ["#1B9E77", "#D95F02", "#7570B3", "#E7298A", "#66A61E", "#E6AB02"],
-    "words": ["翡翠绿", "橘橙", "蓝紫"],
-    "div": ["#12634E", "#A4DCC8", "#FAFAFA", "#F2C69D", "#A84A05"], "seq": "BuGn",
-    "source": "Harrower & Brewer · ColorBrewer · Dark2",
-    "url": "https://colorbrewer2.org/?n=6&scheme=Dark2&type=qualitative",
-    "basis": "六个类别色直接采用 ColorBrewer Dark2 的六色表。发散色另配，顺序色使用 BuGn。亮绿和黄色更适合成片填充。",
-    "use": "靠近 A 的橙绿搭配，适合模块、分类和组成图。浅亮色配深色文字或轮廓。"
+  "CR06": {
+    "name": "tidyplots.metro",
+    "colors": [
+      "#4DACD6",
+      "#4FAE62",
+      "#F6C54D",
+      "#E37D46",
+      "#C02D45"
+    ]
+  },
+  "CR07": {
+    "name": "tidyplots.okabeito",
+    "colors": [
+      "#E69F00",
+      "#56B4E9",
+      "#009E73",
+      "#F0E442",
+      "#0072B2",
+      "#D55E00",
+      "#CC79A7"
+    ]
+  },
+  "CR08": {
+    "name": "tidyplots.seaside",
+    "colors": [
+      "#8ecae6",
+      "#219ebc",
+      "#023047",
+      "#ffb703",
+      "#fb8500"
+    ]
+  },
+  "CR10": {
+    "name": "lovelyplots.colors5_light",
+    "colors": [
+      "#264653",
+      "#2A9D8F",
+      "#E9C46A",
+      "#F4A261",
+      "#E76F51"
+    ]
+  },
+  "CR12": {
+    "name": "lovelyplots.colorsblind10",
+    "colors": [
+      "#364B9A",
+      "#E8EFF6",
+      "#6EA5CD",
+      "#97CAE1",
+      "#C2E4EE",
+      "#EAECCC",
+      "#FEDA8A",
+      "#FDB366",
+      "#F67E4B",
+      "#DD3C2D"
+    ]
+  },
+  "CR14": {
+    "name": "nature.breeze",
+    "colors": [
+      "#E9212C",
+      "#01844F",
+      "#7195C5",
+      "#414986"
+    ]
+  },
+  "CR16": {
+    "name": "nature.vivid",
+    "colors": [
+      "#198E5C",
+      "#5C8DC7",
+      "#EF7F29",
+      "#A64294",
+      "#EC050E"
+    ]
+  },
+  "CR22": {
+    "name": "science.swallow",
+    "colors": [
+      "#B43665",
+      "#E58027",
+      "#EFB421",
+      "#6FA6CF"
+    ]
+  },
+  "CR24": {
+    "name": "sxs.vintage",
+    "colors": [
+      "#5D8CC2",
+      "#F1BC3A",
+      "#E7673A",
+      "#50A07D",
+      "#0D294E"
+    ]
+  },
+  "CR27": {
+    "name": "akun.ukiyo",
+    "colors": [
+      "#1F466F",
+      "#386795",
+      "#528FAC",
+      "#73BCD5",
+      "#ABDCE0",
+      "#FEE6B5",
+      "#FFD06E",
+      "#F8AA59",
+      "#EF8A46",
+      "#E86254"
+    ]
+  },
+  "CR28": {
+    "name": "xhs.sunset",
+    "colors": [
+      "#4D6097",
+      "#5F6FA7",
+      "#767FB5",
+      "#9594C4",
+      "#B7A5CD",
+      "#DAB4CC",
+      "#F0C5C3",
+      "#FBCEA0",
+      "#F1AE89",
+      "#F09771",
+      "#E3825C",
+      "#D46C49",
+      "#C55635",
+      "#B44021",
+      "#AF3D21"
+    ]
+  },
+  "CR29": {
+    "name": "xhs.maritime",
+    "colors": [
+      "#2AA7DE",
+      "#25377F",
+      "#CA0E12",
+      "#F6BD21"
+    ]
+  },
+  "CR30": {
+    "name": "xhs.ocean",
+    "colors": [
+      "#BFDFD2",
+      "#51999F",
+      "#4198AC",
+      "#7BC0CD",
+      "#DBCB92",
+      "#ECB66C",
+      "#EA9E58",
+      "#ED8D5A"
+    ]
+  },
+  "CR34": {
+    "name": "ggthemes.Jewel_Bright",
+    "colors": [
+      "#EB1E2CFF",
+      "#FD6F30FF",
+      "#F9A729FF",
+      "#F9D23CFF",
+      "#5FBB68FF",
+      "#64CDCCFF",
+      "#91DCEAFF",
+      "#A4A4D5FF",
+      "#BBC9E5FF"
+    ]
+  },
+  "CR35": {
+    "name": "ggthemes.Zissou1Continuous",
+    "colors": [
+      "#3A9AB2FF",
+      "#6FB2C1FF",
+      "#91BAB6FF",
+      "#A5C2A3FF",
+      "#BDC881FF",
+      "#DCCB4EFF",
+      "#E3B710FF",
+      "#E79805FF",
+      "#EC7A05FF",
+      "#EF5703FF",
+      "#F11B00FF"
+    ]
   }
 }

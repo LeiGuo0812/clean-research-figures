@@ -14,27 +14,22 @@
 
 ## 首选色板与研究角色
 
-优先级从高到低为 **D → H → B2 → B5 → B7 → B11**。新项目默认 D。cf.style() 与 cf.style("D") 均使用 contrast，cf.style("H") 使用 soft。多套对照按 cf.PREFERRED_PALETTES 的顺序选取。项目已有配色或用户指定时沿用指定方案。下表针对白底和有明确对照关系的图。
-
-D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 适合生物医学与干预研究，B5 适合强调组间对比，B7 适合多组分类与散点图，B11 适合突出重点条件。
+用户指定和已有映射优先。新项目双组对照默认 B5，按 `cf.PREFERRED_PALETTES` 的顺序 **B5 → B7 → B11** 展示。三组及以上优先用 [coloristr 的 CR 色板](#可选配色)。下表用于白底双组对照，以及明确指定 B 系列的多组图。
 
 | 首选 | 对照或参照 · 偏冷 | 干预或重点 · 偏暖 | 第三组示例色（一参照、一重点、一普通组） | 处理方式 |
 |---|---|---|---|---|
-| D | #4575B4 蓝 | #D73027 红 | #555555 | 两色明度接近，用线型和点形强调 |
-| H | #606798 靛蓝 | #B83C72 玫红 | #318980 | 两色明度接近，保留原顺序 |
-| B2 | #00A087 青绿 | #E64B35 朱红 | #3C5488 | 朱红用于重点，青绿用于参照 |
 | B5 | #0073C2 钴蓝 | #EFC000 金黄 | #CD534C | 新图可加深色细边，默认黄线与点无黑边 |
 | B7 | #00B0F0 亮青 | #B10DA1 洋红 | #00B050 | 洋红相对更暖，明度较低也保留分配 |
 | B11 | #191970 午夜蓝 | #FF69B4 亮粉 | #1E90FF | 保留原配色前两色 |
 
 先定位比较问题，再从设计说明或数据字典中确认组别。患者与健康人对比时患者为重点，患者内的干预试验则根据治疗分组区分。单独强调某组以显式指定为准。确保图例条目、点、线、区间、文字和外置图注对应同一分组。即使患者均值较低或效应不显著，角色也不改变。
 
-`cf.style()` 只设置主题。每个独立分组变量用全研究的稳定 ID 调用一次 `cf.group_styles`，所有面板和图例按 ID 取样式，子集也复用同一张表，显示名称可另行翻译。双组身份已知时同时指定 `reference` 与 `focus`，检查返回的 `role`。例如 `Intervention` 与 `Sham` 不在自动匹配的组合中。已知假刺激为参照时按如下方式绑定。
+每个独立分组变量用全研究的稳定 ID 调用一次 `cf.group_styles`，所有面板和图例按 ID 取样式，子集也复用同一张表，显示名称可另行翻译。双组身份已知时同时指定 `reference` 与 `focus`，检查返回的 `role`。例如 `Intervention` 与 `Sham` 不在自动匹配的组合中。已知假刺激为参照时按如下方式绑定。
 
 ```python
 import cleanfig as cf
 
-theme = cf.style("D")
+theme = cf.style("B5")
 groups = ["Intervention", "Sham"]
 styles = cf.group_styles(theme, groups, reference="Sham", focus="Intervention")
 assert styles["Sham"].role == "reference"
@@ -42,10 +37,10 @@ assert styles["Intervention"].role == "focus"
 ```
 
 - 两个参数都省略时，脚本只识别内置的双组组合，如 Sham 与 Active、健康对照与患者组、标准刺激与靶刺激。支持末尾样本量和部分含义一致的双语标签，如“患者组 Patients (n = 36)”与“健康对照 (HC) [N=41]”。未匹配时两组均为 `other`。遇到未匹配、组名冲突或剂量等限定词，先核对分组依据。
-- 只有 A/B 代码且无可靠依据、同级细胞亚群或关系不明时，用 `focus=[]` 关闭自动识别。未固定映射的平级类别按标准化组名排序，依次取主题原色。
+- 只有 A/B 代码且无可靠依据、同级细胞亚群或关系不明时，用 `focus=[]` 关闭自动识别。未固定映射的平级类别按标准化组名排序，B 系列依次取前 n 色，CR 系列等距选取 n 个色位。
 - 只显式给出一个角色时，剩余组均为 `other`。双组图中，另一组仍取配对的另一色，使用点划线。要固定参照的虚线圆点和重点的实线方点，显式给出两个角色。
 
-**相对冷暖与原色锁定。** 先遵循用户明确指定和项目已确认的映射。新图从 `theme.c` 前两种原色中为干预或重点组取偏暖色，为对照或参照组取偏冷色。当前六套首选均为第一色对照、第二色干预。保持原有透明度。
+**相对冷暖与原色锁定。** 先遵循用户明确指定和项目已确认的映射。新图从实际选中色板的前两种原色中为干预或重点组取偏暖色，为对照或参照组取偏冷色。三套 B 色板均为第一色对照、第二色干预。保持原有透明度。
 
 Python 以 HSV 色相环上距橙色 30° 的最短角距离比较冷暖。距离越近越偏暖，越靠近对侧的蓝色 210° 越偏冷。无彩色按中性处理，距离相同保持原序。这是复现本项目偏好的约定。两色都偏冷、都偏暖或很难分辨时，保留原色并用点形、虚实线和直接标注补充。
 
@@ -53,75 +48,71 @@ Python 以 HSV 色相环上距橙色 30° 的最短角距离比较冷暖。距�
 
 逐组检查图例、曲线、标记、置信带和末端数值。标注原本使用纯黑时继续用黑色，随组着色的标注跟随对应组。新建且未指定样式的浅色小字可用纯黑，极浅线条可加纯黑细边，不改变线和点的主色。图谱色另按[固定标签](atlas.md)匹配。
 
-**复现旧图。** 优先沿用已确认的项目映射。`color_map` 只固定组别主色，要求覆盖该表所有组别（1–6 组），各色互异且为当前 `theme.c` 中的原色。遇到重复色或主题外颜色，直接复用原项目映射。逐层读取并传入线、点、填充、置信带、描边、文字、图例和背景各自的颜色与 alpha。`edge`、`label_color` 和 `stroke()` 属于新样式建议，不能覆盖已有图元。下例假定对应关系已核实。
+**复现旧图。** 优先沿用已确认的项目映射。`color_map` 只固定组别主色，要求覆盖该表所有组别（1 至 `len(theme.c)` 组），各色互异且为当前 `theme.c` 中的原色。遇到重复色或主题外颜色，直接复用原项目映射。逐层读取并传入线、点、填充、置信带、描边、文字、图例和背景各自的颜色与 alpha。`edge`、`label_color` 和 `stroke()` 属于新样式建议，不能覆盖已有图元。下例假定对应关系已核实。
 
 ```python
 import cleanfig as cf
 
-t = cf.style("D")
+t = cf.style("B5")
 groups = ["Control", "Intervention"]
-fixed = {"Control": "#4575B4", "Intervention": "#D73027"}
+fixed = {"Control": "#0073C2", "Intervention": "#EFC000"}
 styles = cf.group_styles(t, groups, reference="Control", focus="Intervention", color_map=fixed)
 cells = ["B", "CD4 T", "CD8 T", "NK", "Mono", "DC"]
-t = cf.style("B2")
+t = cf.style("B7")
 cell_styles = cf.group_styles(t, cells, focus=[], color_map=dict(zip(cells, t.c)))
 ```
 
-第 01–12 题 D 的六色为 #4575B4、#D73027、#555555、#1B9587、#C47E0B、#8856A7，H 为 #606798、#B83C72、#318980、#9165AB、#C38346、#495673。
-
-**仅复现盲选第 00 题 EEG** 时，调用 `cf.blind_eeg_colors("H")` 或 `cf.blind_eeg_colors("D")`。两套主线（`standard`、`target`）的 alpha 均为 1。返回的 `alpha` 仅传给 `fill_between` 绘制置信带（`standard_band`、`target_band`）。H 主线为 #7884B4、#A13D69，置信带为 #B4C0E4、#F0C0CC，带的 alpha 为 0.61。D 各置信带与对应主线同色，带的 alpha 为 0.23。普通 D、H 与其他已确认的 EEG 项目沿用各自映射。
-
-## 兼容旧图的配色
-
-普通图的分组主题与[连续色阶](continuous.md)独立，默认顺序色 S01、发散色 V01。复现下表及 P、B 系列旧图原配色阶时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。`theme_scales` 仅影响普通统计图。
-
-沿用 A 的面板组织方式时保留原分组主题，新图未指定的普通分组色仍用 D。`t = cf.style(neural_maps=True)` 默认用 G04 表示神经强度，用 `t.div` 表示神经差值。显式选择 `cf.style("A")` 或 `cf.style("neuro")` 才会同时启用 A 的分类色与 Blues_light。混合图为每层明确传入 `cmap` 和 `norm`。`cf.continuous_scale("seq", field)` 与 `cf.continuous_scale("div", field)` 默认仍取 S01 与 V01，需要使用神经主题时传入 `theme=t`。
-
-| 方案 | 类别 1 | 类别 2 | 类别 3 | 有符号连续场 | 非负强度 |
-|---|---|---|---|---|---|
-| contrast | #4575B4 | #D73027 | #555555 | #235896 → #FAFAFA → #BC2523 | Blues |
-| soft | #606798 | #B83C72 | #318980 | #484878 → #FAFAFA → #A13D69 | BuPu |
-| neuro | #0072B2 | #D55E00 | #009E73 | RdBu_r_light，负蓝正红 | Blues_light |
-
-新图需要黑色的常规文字、数字与坐标轴使用纯黑 #000000。辅助线和次要图元可以使用 #596570 或 #DCE2E6。超过三类先考虑分面、不同标记与分组顺序。神经差值场与同页类别色分开设置。
-
 ## 可选配色
 
-下表给出前三个类别色。完整六色、发散色节点、顺序色与命名见 [palettes.json](../scripts/palettes.json)。P1–P5 参考论文中的色彩关系，色值针对白底重新设定，没有逐像素取色。P6 使用原类别色，发散色单独设计。
+普通分类共 **23 套、155 个原始色位**，含 20 套 CR 和 3 套 B。`cf.palette_codes("g")` 和 `cf.CATEGORICAL_PALETTES` 按选色顺序列出编号，`cf.palettes()` 给出全名与色值。脑区分类另有 13 套，见[八类配色清单](selection.md)。
 
-| 编号 | 第一组 | 第二组 | 第三组 | 适合的对照 | 配色依据 |
-|---|---|---|---|---|---|
-| P1 | #28648C | #C64E43 | #626B80 | 雨云图、ERP | [Pinotsis 等，图 5](https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2022.938694/full#F5) 的蓝红两组 |
-| P2 | #107A78 | #AE386F | #60659B | 两种条件、纵向随访 | [Bailes 等，图 2](https://elifesciences.org/articles/86453#fig2) 的青绿与洋红 |
-| P3 | #694D99 | #BA5A18 | #5B6974 | 模型轨迹和参照 | [Nicholas 等，图 1B](https://elifesciences.org/articles/81679#fig1) 的紫、橙与灰 |
-| P4 | #145D65 | #A37109 | #C64F60 | 三组网络和状态 | [Liu 等，图 4](https://elifesciences.org/articles/99997#fig4) 的青绿、金黄与鲑红 |
-| P5 | #293F71 | #1983A1 | #A67212 | 双蓝时间序列、第三组对照 | [Delamare 等，图 3](https://elifesciences.org/articles/88053#fig3) 的深蓝、浅蓝与黄 |
-| P6 | #1B9E77 | #D95F02 | #7570B3 | 模块和分类填色 | [ColorBrewer Dark2](https://colorbrewer2.org/?n=6&scheme=Dark2&type=qualitative) 的六个类别色 |
+- **先按全研究的类别数 n 选板。** `cf.select_categorical(n)` 返回编号，`cf.style(n_groups=n)` 设置相应主题。1–2 组用 B5，3–7 组用 CR01，8–10 组用 CR12，11–15 组用 CR28。超过 15 组时分面或沿用项目映射，普通分类不循环。
+- **按组绑定颜色。** 直接使用 `t = cf.style()` 时，`cf.group_styles(t, ids)` 在三组及以上且未传 `color_map` 时自动选 CR。请从返回表取色，原主题 `t.c` 和 Matplotlib 默认颜色循环仍是 B5。需要主题与分组用同一套原色时，预先指定 `n_groups`。
+- **固定方案。** 显式传入编号或全名会锁定色板，例如 `cf.style("B5")` 在三组及以上仍使用 B5。传 `color_map` 时先指定与现有映射匹配的主题。
 
-P5 的双蓝用虚实线或点形加强区分，正负连续场另用蓝白金。P6 的第五、第六色较亮，避免以亮色书写小字。图中优先用形状、位置和线型补充色彩编码，必要时检查灰度打印。
+### coloristr 平级多分类
 
-P6 的六个分类色取自 [ColorBrewer Dark2](https://colorbrewer2.org/?n=6&scheme=Dark2&type=qualitative)，保留原始色值。ColorBrewer 由 Cynthia A. Brewer 和 Mark Harrower 设计，见 [ColorBrewer 上游许可](ColorBrewer-LICENCE.txt)。本项目另配 P6 的发散色阶。
+| 原色数 | 可用编号 |
+| ---: | --- |
+| 4 | CR14、CR22、CR29 |
+| 5 | CR02、CR05、CR06、CR08、CR10、CR16、CR24 |
+| 6 | CR03 |
+| 7 | CR01、CR04、CR07 |
+| 8 | CR30 |
+| 9 | CR34 |
+| 10 | CR12、CR27 |
+| 11 | CR35 |
+| 15 | CR28 |
 
-## 生物信息学配色
+`cf.coloristr_palettes()` 返回[普通分类 CR 原色表](../scripts/palettes.json)。`cf.coloristr_colors("CR01")` 取完整原序，传入数量时等距取色，`reverse=True` 仅反转选出的顺序。平级类别的 `focus=[]` 使用相同取法。以 1 为起点，在首尾色位间等距取 n 个序号，正好一半时取偶数。只取一色时取首色。明确设定参照或重点时，改用[角色规则](#首选色板与研究角色)，从前两色分配主对照。已有固定映射优先。禁止插值、校色或改变已有透明度。脑区的循环规则另见[神经影像分类](atlas.md)。
 
-按编号直接调用 cf.style("B1") 至 cf.style("B12")。六个类别色均从公开代码中选取并重排。映射到当前数据时按研究问题确定类别顺序，不继承原论文中的细胞类型含义。顺序色和发散色分别用于单向强度、正负对照。单细胞数据的多个面板固定用同一类别色，表达分数和标准化分数用各自独立的色条。
+```python
+import cleanfig as cf
+
+ids = ["G01", "G02", "G03", "G04", "G05"]
+theme = cf.style(n_groups=len(ids))
+keys = cf.group_styles(theme, ids, focus=[])
+assert theme.name == "CR01"
+assert tuple(keys[k].color for k in ids) == cf.coloristr_colors("CR01", 5)
+```
+
+色值和全名来自 [coloristr 原色表](https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40)，按其 [R 取色规则](https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/color_utils.R#L7-L23)取子集，保留 8 位 HEX 的透明度通道。见 [MIT 许可](coloristr-LICENSE.md)。
+
+### B 系列
 
 | 方案 | 六个类别原色 | 出处 |
 |---|---|---|
-| B1 | #43B9F9 · #FF7D7D · #1FBF82 · #A983F2 · #FFB55C · #262C6B | [Granja 等，ArchR](https://www.nature.com/articles/s41588-021-00790-6) 的 [palHeme](https://github.com/GreenleafLab/ArchR_2020/blob/master/Code/ArchR_PostAnalysis_Large_Heme_Analysis.R#L100-L140) |
-| B2 | #00A087 · #E64B35 · #3C5488 · #4DBBD5 · #F39B7F · #8491B4 | [ggsci 的 Nature Reviews Cancer 风格色板](https://nanx.me/ggsci/reference/pal_npg.html) 的[前六色](https://github.com/nanxstats/ggsci/blob/master/R/palettes.R#L8-L15) |
-| B3 | #75659D · #DF9DB8 · #97C9D3 · #E3964E · #3F8DC1 · #4FA65B | [Liao 等，单细胞免疫图谱](https://www.nature.com/articles/s41591-020-0901-9) 的 [T 细胞色板](https://github.com/zhangzlab/covid_balf/blob/master/tcr_fig.R#L270-L298) |
-| B4 | #54B0E4 · #F781BF · #8DD3C7 · #BC9DCC · #FB9A99 · #B2DF8A | [CellChat · Nature Protocols](https://www.nature.com/articles/s41596-024-01045-4) · [色值](https://github.com/jinworks/CellChat/blob/main/R/visualization.R#L30-L48) |
 | B5 | #0073C2 · #EFC000 · #CD534C · #7AA6DC · #003C67 · #868686 | [ggsci · Journal of Clinical Oncology 风格色板](https://nanx.me/ggsci/reference/pal_jco.html) · [色值](https://github.com/nanxstats/ggsci/blob/master/R/palettes.R#L59-L66) |
-| B6 | #00BF7D · #C680FC · #00B0F6 · #F8766D · #E3964E · #75659D | [Liao et al. · Nature Medicine · 免疫细胞分群](https://www.nature.com/articles/s41591-020-0901-9) · [色值](https://github.com/zhangzlab/covid_balf/blob/master/macrophage_fig.R#L173-L184) |
 | B7 | #00B0F0 · #B10DA1 · #FFC000 · #00B050 · #F8A19F · #C00000 | [Kumar et al. · Nature · 人乳腺细胞图谱](https://www.nature.com/articles/s41586-023-06252-9) · [色值](https://github.com/navinlabcode/HumanBreastCellAtlas/blob/main/R/figures/figure1.R#L100-L140) |
-| B8 | #AEC7E8 · #FFBB78 · #98DF8A · #C5B0D5 · #FF9896 · #9EDAE5 | [Tabula Muris Consortium · Nature · 小鼠多组织图谱](https://www.nature.com/articles/s41586-018-0590-4) · [色值](https://github.com/czbiohub-sf/tabula-muris/blob/master/00_data_ingest/15_color_palette/tissue_colors.csv) |
-| B9 | #565DFD · #FE664D · #10686F · #4FA9FF · #FB34CD · #66C102 | [Janesick et al. · Nature Communications · 乳腺癌空间图谱](https://www.nature.com/articles/s41467-023-43458-x) · [色值](https://github.com/10XGenomics/janesick_nature_comms_2023_companion/blob/main/companion_functions.py#L93-L181) |
-| B10 | #54278F · #FE9929 · #7BCCC4 · #E7298A · #B8E186 · #B3CDE3 | [Ressler et al. · Nature Cancer · 基底细胞癌图谱](https://www.nature.com/articles/s43018-024-00879-x#Fig3) · [色值](https://github.com/cancerbits/ressler2024_neobcc/blob/main/notebook_template/Figure3.Rmd#L70-L114) |
 | B11 | #191970 · #FF69B4 · #FFD700 · #1E90FF · #9ACD32 · #FF8C00 | [Combes et al. · Cell · 泛癌免疫分型](https://www.sciencedirect.com/science/article/pii/S0092867421014264) · [色值](https://github.com/UCSF-DSCOLAB/pan_cancer_immune_archetypes/blob/main/scripts/10_feature_UMAP_IPI.py#L89-L108) |
-| B12 | #455A99 · #5CCCCC · #CCB05C · #3DCC7C · #2E8599 · #179968 | [Yao et al. · Nature · Allen 全小鼠脑图谱](https://www.nature.com/articles/s41586-023-06812-z) · [色值](https://alleninstitute.github.io/abc_atlas_access/notebooks/10x_snRNASeq_tutorial_part_1.html) |
 
-完整色阶在 [bio_palettes.json](../scripts/bio_palettes.json)。B3 的蓝白红锚点取自[同一研究的热图代码](https://github.com/zhangzlab/covid_balf/blob/master/macrophage_fig.R#L449-L457)，其余连续色阶为配套设计。B6 的前四个类别色来自巨噬细胞图，补充色与 B3 同源。B11 将代码中的具名色换算为 HEX。B12 使用 Allen 官方脑区元数据中的六色，类别对应关系按当前任务确定。按当前数据确定范围。新建且未指定颜色的小字可用 `cf.label_ink(color)` 选色。`cf.group_text(fig, theme)` 只返回可读性建议，不直接改动文字。EEG 和有正负方向的神经场沿用 neural_maps=True。
+六个原色来自表中公开代码，按已确认顺序保留。B11 的具名色已换算为 HEX。按当前研究定义分配类别含义。完整数据见 [bio_palettes.json](../scripts/bio_palettes.json) 和 `cf.bio_palettes()`。新图未指定的小字可用 `cf.label_ink(color)`，`cf.group_text(fig, theme)` 只提供建议。需要黑色的文字、数字和坐标轴用纯黑 #000000。辅助线和次要图元可用 #596570 或 #DCE2E6。
+
+### 分类与连续色阶
+
+分组主题与[连续色阶](continuous.md)独立。普通顺序色默认 S01、发散色 V01。CR 用于分类，coloristr 的连续色用 CS 或 CD 编号。B 系列配套色阶可直接按 B5S、B5V 等编号调用，复现整套旧主题用 `cf.style("B5", theme_scales=True)`。
+
+脑图有 17 套顺序色和 14 套发散色。向 `cf.continuous_scale` 传入 `neural=True` 或 `theme=cf.style(neural_maps=True)`，单向强度默认 G04，差值默认 RDBU。混合图逐层指定 `cmap` 与 `norm`。脑区分类用 `cf.neuro_categories`，省略色板时沿用图谱原色，`palette="auto"` 优先选 CR，Yeo7 以外的内置图谱使用自选色板时还需 `cycle=True`。
 
 ## Python
 
@@ -188,10 +179,6 @@ G07 若按十分位分组，用同一参考总体的有限、未遮罩数值计�
 
 ## 其他工作流
 
-跨语言取色时，普通连续色使用 `continuous_palettes.json` 的 `colors`，`source_colors` 仅供溯源。N/G 连续脑图从 `cf.neuro_cmap` 导出 4096 个显示色位，原始分级用 `discrete=True`。SBP 沿用原生 256 色。显示色表无需额外提亮。
+跨语言取色时，按[连续色阶来源](continuous.md#暗端与来源)导出实际使用的显示色表。N/G 连续脑图从 `cf.neuro_cmap` 导出 4096 个显示色位，原始分级用 `discrete=True`。SBP 沿用原生 256 色。显示色表无需额外提亮。
 
 沿用项目的 R、MATLAB、矢量编辑或脑图工具。以下默认样式仅用于新图中未指定的属性。R 用手动颜色、形状和线型映射，theme_classic 配合无框图例，用 plot.tag 或 patchwork 的 plot_annotation(tag_levels="A") 标大写字母，导出 cairo_pdf、svglite 和 ragg 位图。对 axis.text、axis.title、legend.title、legend.text 设纯黑、bold 和各自原字号的 1.1 倍。MATLAB 用固定 ColorOrder、手动标记、box off 和 tiledlayout，指定 XColor 与 YColor 为 [0 0 0]。按原值设置 FontWeight 和 FontSize，避免解释器自动倍率叠加。MATLAB 同时导出 SVG。两种环境都按字符使用 Arial 和微软雅黑，并单独写图注。
-
-## 配色来源
-
-早期三套配色取自同题对照稿 D（tvhahn / matplotlib）、H（nature-figure）、A（cogsci-visualization）。本实现重新组织了配色及图注分工，独立运行，无需安装原技能。

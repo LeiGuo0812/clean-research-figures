@@ -36,10 +36,11 @@ def simulate():
 
 
 def render(out):
-    # Preserve this example's A theme and bind colors to modules across row orders.
-    theme = cf.style("neuro", neural_maps=True)
-    module_colors = {"visual": theme.c[0], "sensorimotor": theme.c[1],
-                     "default-mode": theme.c[2]}
+    # These simulated modules have their own mapping, independent of Yeo7.
+    theme = cf.style(neural_maps=True)
+    swatches = cf.neuro_category_palettes()["CR01"]["colors"]
+    module_colors = {"visual": swatches[5], "sensorimotor": swatches[1],
+                     "default-mode": swatches[3]}
     signals = simulate()
     corr = np.corrcoef(signals)
     norm = cf.signed_norm(corr, limit=1)
@@ -72,8 +73,8 @@ def render(out):
     cb.set_label("Pearson r")
     caption = (
         "Simulated signals. (A) Six standardized traces sampled once per second for "
-        "240 s and offset vertically for display. Paired colors mark visual (V1, MT), "
-        "sensorimotor (M1, S1) and default-mode (PCC, mPFC) examples. "
+        "240 s and offset vertically for display. CR01 colors identify visual (blue, V1 and MT), "
+        "sensorimotor (orange, M1 and S1) and default-mode (green, PCC and mPFC) examples. "
         "(B) Pearson correlations calculated from the six traces before display offsets. "
         "Blue indicates negative correlations, near-white indicates zero and red "
         "indicates positive correlations. "

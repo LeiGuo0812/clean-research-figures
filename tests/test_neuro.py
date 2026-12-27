@@ -32,14 +32,16 @@ class BrainPalettes(unittest.TestCase):
         self.assertEqual(cf.style(neural_maps=True).seq.name, "G04")
 
     def test_discrete_anchors_and_continuous_resolution(self):
-        self.assertEqual(list(cf.neuro_palettes()), "G03 G04 N03 G01 G02 G07 G08 SBP".split())
+        codes = cf.palette_codes("ns") + cf.palette_codes("nv")
+        self.assertEqual(list(cf.neuro_palettes()), [c for c in codes if c != "N10"])
         records = cf.neuro_palettes(include_variants=True)
-        self.assertEqual(set(records), set("N03 N10 G01 G02 G03 G04 G07 G08 SBP".split()))
+        self.assertEqual(tuple(records), codes)
         for code, row in records.items():
             with self.subTest(code=code):
                 colors = row["colors"]
                 expected = mpl.colors.to_rgba_array(colors)[:, :3] * 255
-                self.assertEqual(cf.neuro_cmap(code.lower()).N, 256 if code == "SBP" else 4096)
+                if code in "N03 N10 G01 G02 G03 G04 G07 G08 SBP".split():
+                    self.assertEqual(cf.neuro_cmap(code.lower()).N, 256 if code == "SBP" else 4096)
                 discrete = cf.neuro_cmap(code, discrete=True)
                 self.assertEqual(discrete.N, len(colors))
                 np.testing.assert_allclose(discrete(np.arange(discrete.N))[:, :3], expected / 255)
@@ -80,7 +82,7 @@ class BrainPalettes(unittest.TestCase):
             render = example["render"]
             regions, signals = example["REGIONS"], example["simulate"]()
             order = [4, 1, 3, 0, 5, 2]
-            colors = cf.style("A").c
+            colors = ["#007aff", "#ff9500", "#4cd964"]
             expected = [colors[i // 2] for i in order]
             reordered = tuple(regions[i] for i in order)
             with patch.dict(render.__globals__, REGIONS=reordered, simulate=lambda: signals[order]), \
@@ -98,15 +100,15 @@ class BrainPalettes(unittest.TestCase):
                 data = [0, 1] if kind == "seq" else [-1, 1]
                 self.assertEqual(cf.continuous_scale(kind, data)["cmap"].name, ordinary)
                 self.assertEqual(cf.continuous_scale(kind, data, theme=t)["cmap"].name, neural)
-            self.assertEqual(t.c, cf.style("D").c)
-            self.assertEqual(cf.style("A").seq.name, "Blues_light")
+            self.assertEqual(t.c, cf.style("B5").c)
+            self.assertEqual(cf.style("CR16", neural_maps=True).seq.name, "G04")
 
-    def test_builtin_atlas_k_palette_with_spare_colors(self):
+    def test_builtin_atlas_custom_palette_with_spare_colors(self):
         with self.assertRaises(ValueError):
-            cf.neuro_categories("MDTB10", palette="K44")
-        colors = cf.neuro_categories("MDTB10", palette="K44", cycle=True)
+            cf.neuro_categories("MDTB10", palette="CR28")
+        colors = cf.neuro_categories("MDTB10", palette="CR28", cycle=True)
         self.assertEqual(len(set(colors.values())), 10)
-        self.assertEqual(list(colors.values()), cf.neuro_category_palettes()["K44"]["colors"][:10])
+        self.assertEqual(list(colors.values()), cf.neuro_category_palettes()["CR28"]["colors"][:10])
 
     def test_simplebrainplot_numeric_limits(self):
         cm = cf.neuro_cmap("SBP")
@@ -153,9 +155,9 @@ class BrainPalettes(unittest.TestCase):
         self.assertEqual(list(inspect.signature(cf.neuro_cmap).parameters),
                          ["code", "discrete", "reverse"])
         with mpl.rc_context():
-            for code in ("neuro", *cf.PREFERRED_PALETTES):
+            for code in cf.CATEGORICAL_PALETTES:
                 with self.subTest(code=code):
-                    options = dict(neural_maps=(code != "neuro"))
+                    options = dict(neural_maps=True)
                     neural = cf.style(code, **options)
                     self.assertEqual(neural.div.name, "RdBu_r_light")
                     self.assertEqual(neural.div(.5), mpl.colormaps["RdBu_r"](.5))
@@ -193,7 +195,7 @@ class BrainPalettes(unittest.TestCase):
 
     def test_signed_scale_and_group_independence(self):
         with mpl.rc_context():
-            theme = cf.style("H", neural_maps=True)
+            theme = cf.style("B7", neural_maps=True)
             before = cf.group_styles(theme, ["Control", "Intervention"])
             norm = cf.signed_norm([-2, 0], [1, 3])
             ramp = cf.neuro_cmap("G08")

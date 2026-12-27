@@ -4,7 +4,9 @@ Use inside mpl.rc_context() to isolate typography and color changes.
 from pathlib import Path
 import colorsys
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from copy import deepcopy
+from functools import lru_cache
 import re
 import unicodedata
 import numpy as np
@@ -18,34 +20,124 @@ from cycler import cycler
 import cleanfig_layout as _layout
 from cleanfig_layout import LayoutError, movable
 
-PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
+PREFERRED_PALETTES = ("B5", "B7", "B11")
 PREFERRED_NEURO = ("G03", "G04")
-# Review order only. Category count and project mappings determine applicability.
-SELECTED_NEURO_CATEGORIES = ("K01", "K17", "K19", "K20", "K44")
+# Review lists are independent: membership in one scene grants no other use.
+_SCENES = json.loads(Path(__file__).with_name("palette_selection.json").read_text(encoding="utf-8"))
+
+
+def palette_codes(scene):
+    """Return ordered IDs: s/v (ordinary), ns/nv (brain), c/x (cycle/grid), g/n (groups/parcels)."""
+    if scene not in _SCENES:
+        raise ValueError("Choose a scene from " + ", ".join(_SCENES))
+    return tuple(_SCENES[scene])
+
+
+SELECTED_NEURO_CATEGORIES = palette_codes("n")
 PREFERRED_CONTINUOUS = {
     "seq": ("S01", "S03", "S06", "S08", "S13"),
     "div": ("V01", "V08", "V12"),
     "cyc": ("C01", "C05"),
     "bi": ("X04", "X05", "X06"),
 }
-_PALETTE_ALIASES = {"D": "contrast", "H": "soft", "A": "neuro"}
 
-def palettes():
-    """Return the optional paper-inspired families, indexed by P1–P6."""
+
+def coloristr_palettes():
+    """Only the reviewed discrete palettes, in their original coloristr ID order."""
     return json.loads(Path(__file__).with_name("palettes.json").read_text(encoding="utf-8"))
 
+
 def bio_palettes():
-    """The B1–B12 categorical families and their corresponding continuous scales."""
+    """B5, B7 and B11 with their optional legacy continuous scales."""
     return json.loads(Path(__file__).with_name("bio_palettes.json").read_text(encoding="utf-8"))
 
+
+def palettes():
+    """The complete set of ordinary categorical themes. Atlas palettes are separate."""
+    table = {**coloristr_palettes(), **bio_palettes()}
+    return {code: table[code] for code in palette_codes("g")}
+
+
+CATEGORICAL_PALETTES = palette_codes("g")
+
+
+def select_categorical(n, *, neural=False):
+    """First eligible complete palette. Only brain labels may cycle beyond capacity."""
+    if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)) or n < 1:
+        raise ValueError("Supply a positive integer category count.")
+    if not neural and n <= 2:
+        return PREFERRED_PALETTES[0]
+    table = neuro_category_palettes() if neural else palettes()
+    for code, row in table.items():
+        if len(row["colors"]) >= n:
+            return code
+    if neural:
+        return SELECTED_NEURO_CATEGORIES[0]
+    raise ValueError("Too many ordinary categories. Use facets or a fixed project mapping.")
+
+
+def _identify(code, catalog):
+    key = str(code).strip().casefold()
+    for name, record in catalog.items():
+        if key in (name.casefold(), record["name"].casefold()):
+            return name, record
+    raise ValueError(f"Unknown palette {code!r}. Choose from " + ", ".join(catalog))
+
+
+def _sample_swatches(colors, n):
+    if n is None:
+        return colors
+    if (isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer))
+            or not 0 <= n <= len(colors)):
+        raise ValueError(f"Choose an integer from 0 to {len(colors)} or a larger palette.")
+    # R rounds one-based positions to even on ties, before converting to Python indices.
+    positions = np.rint(np.linspace(1, len(colors), int(n))).astype(int) - 1
+    return tuple(colors[i] for i in positions)
+
+
+def coloristr_colors(code, n=None, *, reverse=False):
+    """Return original discrete colors, with optional R-compatible even sampling."""
+    if not isinstance(reverse, (bool, np.bool_)):
+        raise ValueError("reverse must be a boolean")
+    _, entry = _identify(code, coloristr_palettes())
+    colors = _sample_swatches(tuple(entry["colors"]), n)
+    return colors[::-1] if reverse else colors
+
+
+@lru_cache(maxsize=1)
+def _scale_registry():
+    """Build the common source table once. Public queries return independent copies."""
+    def read(name):
+        return json.loads(Path(__file__).with_name(name).read_text(encoding="utf-8"))
+
+    rows = read("continuous_palettes.json")
+    for code, row in read("coloristr_scales.json").items():
+        # Lock the reviewed R colorRampPalette(n=257) samples, not a new interpolation.
+        lut = row.pop("lut")
+        row.update(renderer="coloristr", display_colors=[
+            "#" + lut[i:i+6] for i in range(0, len(lut), 6)])
+        rows[code] = row
+    for code, rec in bio_palettes().items():
+        for suffix, family in (("S", "seq"), ("V", "div")):
+            rows[code + suffix] = dict(name=code + (" 配套顺序色" if suffix == "S" else " 配套发散色"),
+                                       kind=family, colors=rec[family], renderer="theme", theme=code)
+    neural = read("neuro_palettes.json")
+    for record in list(neural.values()):
+        neural.update(record.get("variants", {}))
+    for code, rec in neural.items():
+        rows[code] = dict(rec, kind="div" if code in ("G08", "SBP") else "seq", renderer="brain")
+    rd = _neural_display_map(mpl.colormaps["RdBu_r"])
+    rows["RDBU"] = dict(name="RdBu_r_light", kind="div", renderer="rd",
+                        colors=[mpl.colors.to_hex(c) for c in rd(np.arange(rd.N))])
+    return rows
+
+
 def neuro_palettes(*, include_variants=False):
-    """Source anchors for N/G and the full 256-color display table for SBP."""
-    catalog = json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
-    catalog = {**{k: catalog[k] for k in PREFERRED_NEURO}, **catalog}
-    if include_variants:
-        for record in list(catalog.values()):
-            catalog.update(record.get("variants", {}))
-    return catalog
+    """Only the approved brain scales. Include N10 explicitly to list the legacy variant."""
+    rows = _scale_registry()
+    return {code: deepcopy(rows[code]) for code in palette_codes("ns") + palette_codes("nv")
+            if include_variants or code != "N10"}
+
 
 def _lift_neuro_shadows(rgb):
     """Raise only L* below 52 in D65 CIELAB, preserving a* and b* in gamut."""
@@ -84,20 +176,34 @@ def neuro_cmap(code=PREFERRED_NEURO[0], *, discrete=False, reverse=False):
     Discrete keys keep their source colors. G03_r reverses the five-stop G03.
     Use signed_norm for signed contrasts with G08. Limits and roles stay fixed.
     """
-    catalog = neuro_palettes(include_variants=True)
     key = str(code).strip().upper()
     if key.endswith("_R"):
         key, reverse = key[:-2], True
     if key in ("SIMPLEBRAINPLOT", "PYSIMPLEBRAINPLOT"):
         key = "SBP"
-    if key not in catalog:
-        raise ValueError("Choose a brain palette from " + ", ".join(catalog))
-    colors = catalog[key]["colors"]
+    allowed = palette_codes("ns") + palette_codes("nv")
+    if key not in allowed:
+        raise ValueError("Choose a brain palette from " + ", ".join(allowed))
+    return _render_scale(key, discrete=discrete, reverse=reverse)
+
+
+def _render_scale(key, *, discrete=False, reverse=False):
+    spec = _scale_registry()[key]
+    colors = spec["colors"]
+    renderer = spec.get("renderer", "ordinary")
     if discrete:
-        cmap = ListedColormap(colors, name=key + "_discrete")
+        cmap = ListedColormap(list(colors), name=key + "_discrete")
+    elif renderer == "coloristr":
+        cmap = ListedColormap(list(spec["display_colors"]), name=key)
+    elif renderer == "rd":
+        cmap = _neural_display_map(mpl.colormaps["RdBu_r"])
+    elif renderer == "theme":
+        suffix = "_intensity" if spec["kind"] == "seq" else "_signed"
+        cmap = LinearSegmentedColormap.from_list(spec["theme"] + suffix, colors, 257)
+    elif renderer == "ordinary":
+        cmap = LinearSegmentedColormap.from_list(key, colors, 1 + 256 * (len(colors) - 1))
     elif key == "SBP":
-        # Keep the source float RGBA samples. The HEX table records the SVG fills.
-        spec = catalog[key]
+        # Keep the original floating-point RGBA values as in pySimpleBrainPlot.
         base = mpl.colormaps[spec["source_cmap"]]
         count = spec["samples"]
         rgba = base(np.linspace(*spec["cmap_range"], count))
@@ -111,7 +217,15 @@ def neuro_cmap(code=PREFERRED_NEURO[0], *, discrete=False, reverse=False):
         lut = np.column_stack([np.interp(x, stops, channel) for channel in rgb.T])
         lut = _lift_neuro_shadows(lut / 255) * 255
         cmap = ListedColormap(np.rint(lut) / 255, name=key)
-    return cmap.reversed() if reverse else cmap
+    return _reverse_scale(cmap) if reverse else cmap
+
+
+def _reverse_scale(cmap):
+    # Reverse the displayed samples. Reinterpolating a linear map can shift a byte.
+    if isinstance(cmap, LinearSegmentedColormap):
+        return ListedColormap(cmap(np.arange(cmap.N))[::-1], name=cmap.name + "_r").with_extremes(
+            bad=cmap.get_bad(), under=cmap.get_over(), over=cmap.get_under())
+    return cmap.reversed()
 
 
 def neuro_atlases():
@@ -121,7 +235,7 @@ def neuro_atlases():
 
 
 def neuro_category_palettes():
-    """Selected K swatches in original order. Unknown source opacity stays None."""
+    """Reviewed brain palettes and their fixed one-based Yeo7 assignments."""
     path = Path(__file__).with_name("neuro_category_palettes.json")
     entries = json.loads(path.read_text(encoding="utf-8"))
     return {code: entries[code] for code in SELECTED_NEURO_CATEGORIES}
@@ -149,14 +263,16 @@ _DK34_REVIEW_ORDER = (
 
 
 def neuro_group_colors(palette, labels, *, cycle=False):
-    """Bind the full ordered ID list once. With cycle=True, reuse exact K swatches."""
-    colors = _neuro_category_palette(palette)["colors"]
+    """Bind the full ordered ID list once. With cycle=True, reuse the original swatches."""
     if isinstance(labels, (str, bytes, set, frozenset)):
         raise ValueError("Supply an ordered sequence of group IDs")
     names = list(labels)
     if (not names or any(label is None or not str(label).strip() for label in names)
             or len(set(names)) != len(names)):
         raise ValueError("Supply nonempty, unique group IDs")
+    if str(palette).strip().lower() == "auto":
+        palette = select_categorical(len(names), neural=True)
+    colors = _neuro_category_palette(palette)["colors"]
     if len(names) > len(colors) and not cycle:
         raise ValueError(f"{palette} has {len(colors)} colors for {len(names)} groups. "
                          "Use cycle=True to reuse colors or choose a larger palette.")
@@ -164,27 +280,27 @@ def neuro_group_colors(palette, labels, *, cycle=False):
 
 
 def neuro_categories(atlas, labels=None, *, palette=None, cycle=False):
-    """Resolve labels using atlas colors or a selected K palette.
+    """Use native atlas colors or one of the reviewed brain palettes.
 
-    Opt in to cycling with a K palette. Build the full lookup before subsetting.
-    DK34 uses its reviewed order. Yeo7 keeps all reviewed assignments, including
-    the six assigned K20 colors. Only its unassigned slot can receive a repeat.
+    Yeo7 always keeps its reviewed network assignments. For other atlases,
+    opt in with cycle=True. Assign the full atlas before selecting a subset.
+    DK34 uses its reviewed order. Set palette="auto" to prioritize coloristr.
     """
     tables = neuro_atlases()
     if atlas not in tables:
         raise ValueError("Choose the matching atlas version from " + ", ".join(tables))
     colors = tables[atlas]["colors"]
+    if str(palette).strip().lower() == "auto":
+        palette = select_categorical(len(colors), neural=True)
     if cycle and palette is None:
-        raise ValueError("Choose a K palette to cycle. Omit cycle for atlas colors.")
+        raise ValueError("Choose a brain category palette to cycle. Omit cycle for atlas colors.")
     if palette is not None and atlas == "Yeo7":
         rec = _neuro_category_palette(palette)
-        colors = {label: None if index is None else rec["colors"][index-1]
+        colors = {label: rec["colors"][index-1]
                   for label, index in zip(colors, rec["yeo7_indices"], strict=True)}
-        if cycle and colors["Limbic"] is None:
-            colors["Limbic"] = rec["colors"][0]
     elif palette is not None:
         if not cycle:
-            raise ValueError("Use cycle=True to apply a K palette to this atlas.")
+            raise ValueError("Use cycle=True to apply a brain category palette to this atlas.")
         order = _DK34_REVIEW_ORDER if atlas == "DK34" else list(colors)
         assigned = neuro_group_colors(palette, order, cycle=True)
         colors = {name: assigned[name] for name in colors}
@@ -196,19 +312,16 @@ def neuro_categories(atlas, labels=None, *, palette=None, cycle=False):
     for label in labels:
         if label not in colors:
             raise ValueError(f"{label!r} is absent from {atlas}. Verify label names and version.")
-        if colors[label] is None:
-            raise ValueError(f"{palette} has no color for {label}. Use cycle=True to reuse "
-                             "the first color or choose a complete palette.")
         result[label] = colors[label]
     return result
 
 
 def continuous_palettes(*, preferred_only=False):
-    """Display colors, with source_colors retained for provenance when adjusted."""
-    table = json.loads(Path(__file__).with_name("continuous_palettes.json").read_text(encoding="utf-8"))
-    if preferred_only:
-        return {key: table[key] for keys in PREFERRED_CONTINUOUS.values() for key in keys}
-    return table
+    """Selected ordinary scales. The preferred subset retains the task defaults."""
+    codes = (tuple(k for group in PREFERRED_CONTINUOUS.values() for k in group)
+             if preferred_only else tuple(k for scene in ("s","v","c","x") for k in palette_codes(scene)))
+    rows = _scale_registry()
+    return {k: deepcopy(rows[k]) for k in codes}
 
 
 class _FiniteNorm(mpl.colors.Normalize):
@@ -232,30 +345,33 @@ class _PeriodicNorm(_FiniteNorm):
         return wrapped[()] if wrapped.ndim == 0 else wrapped
 
 
-def _record(code, kind):
+def _record(code, kind, *, neural=False):
     key = str(code).strip().upper()
     reverse = key.endswith("_R")
     key = key.removesuffix("_R")
-    entries = continuous_palettes()
-    if key not in entries or entries[key]["kind"] != kind:
-        choices = [k for k, v in entries.items() if v["kind"] == kind]
+    if key in ("SIMPLEBRAINPLOT", "PYSIMPLEBRAINPLOT"):
+        key = "SBP"
+    scenes = {"seq": "ns" if neural else "s", "div": "nv" if neural else "v",
+              "cyc": "c", "bi": "x"}
+    choices = palette_codes(scenes[kind])
+    if key not in choices:
         raise ValueError(f"{code} is incompatible with {kind}. Choose " + ", ".join(choices))
-    return key, entries[key]["colors"], reverse
+    return key, _scale_registry()[key]["colors"], reverse
 
 
-def _gradient(palette, family, reverse=False):
-    code, colors, suffix = _record(palette, family)
-    # Include every anchor exactly, including the central reference.
-    cmap = LinearSegmentedColormap.from_list(code, colors, N=1+256*(len(colors)-1))
-    return cmap.reversed() if suffix or reverse else cmap
+def _gradient(palette, family, reverse=False, *, neural=False):
+    code, _, suffix = _record(palette, family, neural=neural)
+    return _render_scale(code, reverse=suffix or reverse)
 
 
 def continuous_scale(kind, *fields, theme=None, palette=None, limits=None,
-                     center=None, period=None, origin=0., reverse=False, bad="#BFBFBF"):
+                     center=None, period=None, origin=0., reverse=False, bad="#BFBFBF", neural=None):
     """Return cmap and norm for ** expansion in Matplotlib plotting calls.
 
     Choose the scale from the variable definition. Supply all comparable fields
     together or pass fixed limits. For cyc, supply a period in the same units.
+    Use neural=True for the brain allowlist. A neural Theme also selects this
+    context, unless neural=False explicitly selects the ordinary scene.
     """
     families = {"seq":"seq", "log":"seq", "div":"div", "ratio":"div", "cyc":"cyc"}
     if kind not in families:
@@ -265,17 +381,23 @@ def continuous_scale(kind, *fields, theme=None, palette=None, limits=None,
         raise ValueError("Only div and ratio have a reference center")
     if kind != "cyc" and (period is not None or origin != 0):
         raise ValueError("Only cyc uses period or origin")
-    if palette is None and (theme is None or family == "cyc"):
-        palette = PREFERRED_CONTINUOUS[family][0]
+    if neural is None:
+        neural = isinstance(theme, Theme) and theme.neural_maps
+    if neural and family == "cyc":
+        raise ValueError("Cyclic palettes are a separate scene. Use neural=False for phase.")
+    if palette is None and (theme is None or family == "cyc"
+                            or (isinstance(theme, Theme) and theme.neural_maps != neural)):
+        palette = ({"seq": "G04", "div": "RDBU"}[family] if neural
+                   else PREFERRED_CONTINUOUS[family][0])
     if palette is not None:
-        cmap = _gradient(palette, family, reverse)
+        cmap = _gradient(palette, family, reverse, neural=neural)
     else:
         if not isinstance(theme, Theme):
             with mpl.rc_context():
-                theme = style(theme)
+                theme = style(theme, neural_maps=neural)
         cmap = getattr(theme, family)
         if reverse:
-            cmap = cmap.reversed()
+            cmap = _reverse_scale(cmap)
     cmap = cmap.with_extremes(bad=bad)
     log = kind in ("log","ratio")
     if kind == "cyc":
@@ -364,24 +486,15 @@ def label_ink(color, minimum=4.5):
     """Use the original swatch on white, or pure black for legibility."""
     return color if 1.05 / (.05 + luminance(color)) >= minimum else "#000000"
 
-def blind_eeg_colors(code="H"):
-    """Task 00 colors in condition order. Apply alpha to bands only. Lines are opaque."""
-    original = {
-        "D": ("#4575B4", "#D73027", "#4575B4", "#D73027", .23),
-        "H": ("#7884B4", "#A13D69", "#B4C0E4", "#F0C0CC", .61),
-    }
-    keys = ("standard", "target", "standard_band", "target_band", "alpha")
-    return dict(zip(keys, original[code.upper()]))
-
 def group_text(fig, theme):
     """Return (artist, suggested ink) pairs without changing colors or opacity."""
-    shades = {c.lower(): label_ink(c) for c in theme.c}
+    shades = {mpl.colors.to_hex(c): label_ink(c) for c in theme.c}
     suggestions = []
     for text in fig.findobj(Text):
         if not text.get_text() or not mpl.colors.is_color_like(text.get_color()):
             continue
         key = mpl.colors.to_hex(text.get_color())
-        if key in shades and text.get_fontsize() < 14 and shades[key].lower() != key:
+        if key in shades and text.get_fontsize() < 14 and mpl.colors.to_hex(shades[key]) != key:
             suggestions.append((text, shades[key]))
     return suggestions
 
@@ -397,54 +510,43 @@ class Theme:
     bg: str = "#ffffff"
     markers: tuple = ("o","s","^","D","v","P")
     lw: float = 1.38
+    auto_groups: bool = False
+    neural_maps: bool = False
 
-def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
-    """Select categories independently. theme_scales applies only to non-neural plots."""
-    name = _PALETTE_ALIASES.get(str(name).upper(), name)
-    colors = {
-        "contrast": ("#4575b4","#d73027","#555555","#1b9587","#c47e0b","#8856a7"),
-        "soft": ("#606798","#b83c72","#318980","#9165ab","#c38346","#495673"),
-        "neuro": ("#0072b2","#d55e00","#009e73","#925b90","#8c6108","#568696"),
-    }
-    option = None
-    if name not in colors:
-        catalog = palettes()
-        if Path(__file__).with_name("bio_palettes.json").is_file():
-            catalog.update(bio_palettes())
-        for code, item in catalog.items():
-            if str(name).upper() == code or name == item["name"]:
-                name, option = code, item
-                colors[code] = tuple(item["colors"])
-                break
-        else:
-            raise ValueError("Choose D (contrast), H (soft), A (neuro), P1–P6 or B1–B12. "
-                             "For N/G brain gradients use neuro_cmap(code).")
-    neural = neural_maps or name == "neuro"
-    if neural:
-        # G03 leads general surface previews. G04 is monotone for intensity.
-        seq = (_neural_display_map(mpl.colormaps["Blues"]) if name == "neuro"
-               else neuro_cmap(PREFERRED_NEURO[1]))
+_MARKERS = ("o", "s", "^", "D", "v", "P", "X", "<", ">", "h", "*", "p", "d", "H", "8", "x")
+
+
+def style(name=None, *, neural_maps=False, theme_scales=False, n_groups=None):
+    """Choose an approved group palette. Scalar maps have independent defaults."""
+    auto_groups = name is None and n_groups is None and not theme_scales
+    if name is None:
+        name = select_categorical(n_groups) if n_groups is not None else PREFERRED_PALETTES[0]
+    name, option = _identify(name, palettes())
+    if n_groups is not None and (isinstance(n_groups, (bool, np.bool_))
+            or not isinstance(n_groups, (int, np.integer)) or not 1 <= n_groups <= len(option["colors"])):
+        raise ValueError("Choose an integer group count within this palette's capacity.")
+    colors = tuple(option["colors"])
+    if neural_maps:
+        seq = neuro_cmap(PREFERRED_NEURO[1])
         div = _neural_display_map(mpl.colormaps["RdBu_r"])
-        custom_seq = True
     elif theme_scales:
-        ramp = option["seq"] if option else ("BuPu" if name=="soft" else "Blues")
-        custom_seq = isinstance(ramp, list)
-        seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
-               if custom_seq else mpl.colormaps[ramp])
-        stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
-                 else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
-        div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
+        if name not in PREFERRED_PALETTES:
+            raise ValueError("Only B5, B7 and B11 have legacy ramps. Omit theme_scales=True.")
+        seq = LinearSegmentedColormap.from_list(name+"_intensity", option["seq"], 257)
+        div = LinearSegmentedColormap.from_list(name+"_signed", option["div"], 257)
     else:
-        custom_seq = True
         seq = _gradient(PREFERRED_CONTINUOUS["seq"][0], "seq").with_extremes(bad="#BFBFBF")
         div = _gradient(PREFERRED_CONTINUOUS["div"][0], "div").with_extremes(bad="#BFBFBF")
-    t = Theme(name, colors[name], div, seq)
+    t = Theme(name, colors, div, seq, markers=_MARKERS[:len(colors)],
+              auto_groups=auto_groups, neural_maps=neural_maps)
+    # A bare Matplotlib axes should match the peer-category swatches for a declared count.
+    cycle = t.c
+    if n_groups is not None and n_groups >= 3:
+        cycle = _sample_swatches(t.c, n_groups) if name.startswith("CR") else t.c[:n_groups]
     # Keep implicit scalar layers in sync when switching back to a neural map.
-    default_map = seq.name
-    if custom_seq:
-        default_map = "cleanfig_" + seq.name
-        if default_map not in mpl.colormaps:
-            mpl.colormaps.register(seq, name=default_map)
+    default_map = "cleanfig_" + seq.name
+    if default_map not in mpl.colormaps:
+        mpl.colormaps.register(seq, name=default_map)
     mpl.rcParams["image.cmap"] = default_map
     installed = {f.name for f in font_manager.fontManager.ttflist}
     fonts = [s for s in ("Arial","Microsoft YaHei","Liberation Sans","Noto Sans CJK SC",
@@ -464,7 +566,7 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
         "xtick.major.width":.62, "ytick.major.width":.62,
         "axes.linewidth":.65,"axes.spines.top":False,"axes.spines.right":False,
         "axes.spines.left":True,"axes.spines.bottom":True,"axes.grid":False,
-        "axes.axisbelow":True,"axes.prop_cycle":cycler(color=t.c),
+        "axes.axisbelow":True,"axes.prop_cycle":cycler(color=cycle),
         "figure.facecolor":t.bg,"axes.facecolor":t.bg,"savefig.facecolor":t.bg,
         "lines.linewidth":t.lw,"lines.solid_capstyle":"round","legend.frameon":False,
         "legend.fontsize":7.35,"legend.handlelength":2.2,"legend.handletextpad":.55,
@@ -565,7 +667,10 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
 
     Pass one explicit reference and/or a focus label or sequence. Omitted
     roles stay unassigned when either keyword is supplied. Use focus=[] to
-    suppress inference for peer categories. No outcomes or row order are used.
+    suppress inference for peer categories. For three or more groups a default
+    theme selects a fitting CR palette. Pass an explicit palette or complete
+    project key to retain a fixed scheme. CR peers sample the entire palette
+    evenly as in coloristr. No outcomes or row order are used.
     For new comparisons, use the cooler swatch for the reference and the
     warmer one for the focus. A complete project color_map has priority.
     Map every group to a distinct, exact theme swatch. Restore opacity and
@@ -575,8 +680,14 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     if isinstance(groups,str):
         raise ValueError("Supply a sequence of unique group labels")
     names=list(groups)
+    if theme.auto_groups and len(names) >= 3 and color_map is None:
+        # Rebind locally without changing global style, continuous layers, or an explicit project key.
+        code = select_categorical(len(names))
+        colors = tuple(palettes()[code]["colors"])
+        theme = replace(theme, name=code, c=colors, markers=_MARKERS[:len(colors)], auto_groups=False)
     if not 1<=len(names)<=len(theme.c):
-        raise ValueError("Use one to six groups per key, or facet larger sets")
+        raise ValueError(f"{theme.name} supports 1 to {len(theme.c)} groups. "
+                         "Choose a larger palette or facet larger sets.")
     if not all(isinstance(s,str) and s.strip() for s in names) or len(set(names))!=len(names):
         raise ValueError("Group labels must be unique nonempty strings")
     if reference is None and focus is None:
@@ -610,8 +721,10 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
         result[name]=GroupStyle(role,color,label_ink(color,1.5),label_ink(color),
                                 marker,ls,lw)
     if reference is None and not active:
+        swatches = (_sample_swatches(theme.c, len(ordered))
+                    if theme.name.startswith("CR") else theme.c)
         for i,s in enumerate(ordered):
-            add(s,"other",theme.c[i],theme.markers[i],("-","--","-.",":")[i%4],theme.lw)
+            add(s,"other",swatches[i],theme.markers[i],("-","--","-.",":")[i%4],theme.lw)
         return {n:result[n] for n in names}
     if len(active)==len(names):
         raise ValueError("Select a subset to emphasize, or use focus=[] for peers")
@@ -623,8 +736,9 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
         pool.remove(extra)
     if reference is not None:
         add(reference,"reference",base,"o","--",theme.lw)
+    focus_marks = theme.markers[1:] + theme.markers[:1]
     for i,s in enumerate(active):
-        add(s,"focus",focus_colors[i],("s","^","D","v","P","o")[i],"-",theme.lw*1.22)
+        add(s,"focus",focus_colors[i],focus_marks[i],"-",theme.lw*1.22)
     if not active:
         pool.insert(0,main)
     if reference is None:

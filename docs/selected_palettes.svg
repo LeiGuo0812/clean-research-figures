@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="984" viewBox="0 0 1100 984" font-family="Arial, sans-serif" font-size="16">
+<title>Ordinary categorical palettes · 23 selections</title>
+<desc>Multiclass order, with each palette in its original swatch order.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-weight="bold" font-size="18">
+<text x="30" y="46">ID</text><text x="100" y="46">Name</text>
+<text x="349" y="46" text-anchor="end">Size</text>
+<text x="370" y="46">Original swatches</text></g>
+<path d="M30 63 H1070" stroke="black"/>
+<g transform="translate(0 78)">
+<text x="30" y="20" font-weight="bold">CR01</text>
+<text x="100" y="20">tidyplots.apple</text>
+<text x="349" y="20" text-anchor="end">7</text>
+<rect x="370" width="98" height="27" fill="#ff3b30"><title>CR01 · 1 · #ff3b30</title></rect>
+<rect x="470" width="99" height="27" fill="#ff9500"><title>CR01 · 2 · #ff9500</title></rect>
+<rect x="571" width="98" height="27" fill="#ffcc00"><title>CR01 · 3 · #ffcc00</title></rect>
+<rect x="671" width="98" height="27" fill="#4cd964"><title>CR01 · 4 · #4cd964</title></rect>
+<rect x="771" width="98" height="27" fill="#5ac8fa"><title>CR01 · 5 · #5ac8fa</title></rect>
+<rect x="871" width="99" height="27" fill="#007aff"><title>CR01 · 6 · #007aff</title></rect>
+<rect x="972" width="98" height="27" fill="#5856d6"><title>CR01 · 7 · #5856d6</title></rect>
+</g>
+<g transform="translate(0 116)">
+<text x="30" y="20" font-weight="bold">CR02</text>
+<text x="100" y="20">tidyplots.candy</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#9b5de5"><title>CR02 · 1 · #9b5de5</title></rect>
+<rect x="510" width="139" height="27" fill="#f15bb5"><title>CR02 · 2 · #f15bb5</title></rect>
+<rect x="651" width="138" height="27" fill="#fee440"><title>CR02 · 3 · #fee440</title></rect>
+<rect x="791" width="139" height="27" fill="#00bbf9"><title>CR02 · 4 · #00bbf9</title></rect>
+<rect x="932" width="138" height="27" fill="#00f5d4"><title>CR02 · 5 · #00f5d4</title></rect>
+</g>
+<g transform="translate(0 154)">
+<text x="30" y="20" font-weight="bold">CR03</text>
+<text x="100" y="20">tidyplots.friendly</text>
+<text x="349" y="20" text-anchor="end">6</text>
+<rect x="370" width="115" height="27" fill="#0072B2"><title>CR03 · 1 · #0072B2</title></rect>
+<rect x="487" width="115" height="27" fill="#56B4E9"><title>CR03 · 2 · #56B4E9</title></rect>
+<rect x="604" width="115" height="27" fill="#009E73"><title>CR03 · 3 · #009E73</title></rect>
+<rect x="721" width="115" height="27" fill="#F5C710"><title>CR03 · 4 · #F5C710</title></rect>
+<rect x="838" width="115" height="27" fill="#E69F00"><title>CR03 · 5 · #E69F00</title></rect>
+<rect x="955" width="115" height="27" fill="#D55E00"><title>CR03 · 6 · #D55E00</title></rect>
+</g>
+<g transform="translate(0 192)">
+<text x="30" y="20" font-weight="bold">CR04</text>
+<text x="100" y="20">tidyplots.friendly_long</text>
+<text x="349" y="20" text-anchor="end">7</text>
+<rect x="370" width="98" height="27" fill="#CC79A7"><title>CR04 · 1 · #CC79A7</title></rect>
+<rect x="470" width="99" height="27" fill="#0072B2"><title>CR04 · 2 · #0072B2</title></rect>
+<rect x="571" width="98" height="27" fill="#56B4E9"><title>CR04 · 3 · #56B4E9</title></rect>
+<rect x="671" width="98" height="27" fill="#009E73"><title>CR04 · 4 · #009E73</title></rect>
+<rect x="771" width="98" height="27" fill="#F5C710"><title>CR04 · 5 · #F5C710</title></rect>
+<rect x="871" width="99" height="27" fill="#E69F00"><title>CR04 · 6 · #E69F00</title></rect>
+<rect x="972" width="98" height="27" fill="#D55E00"><title>CR04 · 7 · #D55E00</title></rect>
+</g>
+<g transform="translate(0 230)">
+<text x="30" y="20" font-weight="bold">CR05</text>
+<text x="100" y="20">tidyplots.ibm</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#5B8DFE"><title>CR05 · 1 · #5B8DFE</title></rect>
+<rect x="510" width="139" height="27" fill="#725DEE"><title>CR05 · 2 · #725DEE</title></rect>
+<rect x="651" width="138" height="27" fill="#DD227D"><title>CR05 · 3 · #DD227D</title></rect>
+<rect x="791" width="139" height="27" fill="#FE5F00"><title>CR05 · 4 · #FE5F00</title></rect>
+<rect x="932" width="138" height="27" fill="#FFB109"><title>CR05 · 5 · #FFB109</title></rect>
+</g>
+<g transform="translate(0 268)">
+<text x="30" y="20" font-weight="bold">CR06</text>
+<text x="100" y="20">tidyplots.metro</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#4DACD6"><title>CR06 · 1 · #4DACD6</title></rect>
+<rect x="510" width="139" height="27" fill="#4FAE62"><title>CR06 · 2 · #4FAE62</title></rect>
+<rect x="651" width="138" height="27" fill="#F6C54D"><title>CR06 · 3 · #F6C54D</title></rect>
+<rect x="791" width="139" height="27" fill="#E37D46"><title>CR06 · 4 · #E37D46</title></rect>
+<rect x="932" width="138" height="27" fill="#C02D45"><title>CR06 · 5 · #C02D45</title></rect>
+</g>
+<g transform="translate(0 306)">
+<text x="30" y="20" font-weight="bold">CR07</text>
+<text x="100" y="20">tidyplots.okabeito</text>
+<text x="349" y="20" text-anchor="end">7</text>
+<rect x="370" width="98" height="27" fill="#E69F00"><title>CR07 · 1 · #E69F00</title></rect>
+<rect x="470" width="99" height="27" fill="#56B4E9"><title>CR07 · 2 · #56B4E9</title></rect>
+<rect x="571" width="98" height="27" fill="#009E73"><title>CR07 · 3 · #009E73</title></rect>
+<rect x="671" width="98" height="27" fill="#F0E442"><title>CR07 · 4 · #F0E442</title></rect>
+<rect x="771" width="98" height="27" fill="#0072B2"><title>CR07 · 5 · #0072B2</title></rect>
+<rect x="871" width="99" height="27" fill="#D55E00"><title>CR07 · 6 · #D55E00</title></rect>
+<rect x="972" width="98" height="27" fill="#CC79A7"><title>CR07 · 7 · #CC79A7</title></rect>
+</g>
+<g transform="translate(0 344)">
+<text x="30" y="20" font-weight="bold">CR08</text>
+<text x="100" y="20">tidyplots.seaside</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#8ecae6"><title>CR08 · 1 · #8ecae6</title></rect>
+<rect x="510" width="139" height="27" fill="#219ebc"><title>CR08 · 2 · #219ebc</title></rect>
+<rect x="651" width="138" height="27" fill="#023047"><title>CR08 · 3 · #023047</title></rect>
+<rect x="791" width="139" height="27" fill="#ffb703"><title>CR08 · 4 · #ffb703</title></rect>
+<rect x="932" width="138" height="27" fill="#fb8500"><title>CR08 · 5 · #fb8500</title></rect>
+</g>
+<g transform="translate(0 382)">
+<text x="30" y="20" font-weight="bold">CR10</text>
+<text x="100" y="20">lovelyplots.colors5_light</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#264653"><title>CR10 · 1 · #264653</title></rect>
+<rect x="510" width="139" height="27" fill="#2A9D8F"><title>CR10 · 2 · #2A9D8F</title></rect>
+<rect x="651" width="138" height="27" fill="#E9C46A"><title>CR10 · 3 · #E9C46A</title></rect>
+<rect x="791" width="139" height="27" fill="#F4A261"><title>CR10 · 4 · #F4A261</title></rect>
+<rect x="932" width="138" height="27" fill="#E76F51"><title>CR10 · 5 · #E76F51</title></rect>
+</g>
+<g transform="translate(0 420)">
+<text x="30" y="20" font-weight="bold">CR12</text>
+<text x="100" y="20">lovelyplots.colorsblind10</text>
+<text x="349" y="20" text-anchor="end">10</text>
+<rect x="370" width="68" height="27" fill="#364B9A"><title>CR12 · 1 · #364B9A</title></rect>
+<rect x="440" width="68" height="27" fill="#E8EFF6"><title>CR12 · 2 · #E8EFF6</title></rect>
+<rect x="510" width="69" height="27" fill="#6EA5CD"><title>CR12 · 3 · #6EA5CD</title></rect>
+<rect x="581" width="68" height="27" fill="#97CAE1"><title>CR12 · 4 · #97CAE1</title></rect>
+<rect x="651" width="68" height="27" fill="#C2E4EE"><title>CR12 · 5 · #C2E4EE</title></rect>
+<rect x="721" width="68" height="27" fill="#EAECCC"><title>CR12 · 6 · #EAECCC</title></rect>
+<rect x="791" width="68" height="27" fill="#FEDA8A"><title>CR12 · 7 · #FEDA8A</title></rect>
+<rect x="861" width="69" height="27" fill="#FDB366"><title>CR12 · 8 · #FDB366</title></rect>
+<rect x="932" width="68" height="27" fill="#F67E4B"><title>CR12 · 9 · #F67E4B</title></rect>
+<rect x="1002" width="68" height="27" fill="#DD3C2D"><title>CR12 · 10 · #DD3C2D</title></rect>
+</g>
+<g transform="translate(0 458)">
+<text x="30" y="20" font-weight="bold">CR14</text>
+<text x="100" y="20">nature.breeze</text>
+<text x="349" y="20" text-anchor="end">4</text>
+<rect x="370" width="174" height="27" fill="#E9212C"><title>CR14 · 1 · #E9212C</title></rect>
+<rect x="546" width="173" height="27" fill="#01844F"><title>CR14 · 2 · #01844F</title></rect>
+<rect x="721" width="173" height="27" fill="#7195C5"><title>CR14 · 3 · #7195C5</title></rect>
+<rect x="896" width="174" height="27" fill="#414986"><title>CR14 · 4 · #414986</title></rect>
+</g>
+<g transform="translate(0 496)">
+<text x="30" y="20" font-weight="bold">CR16</text>
+<text x="100" y="20">nature.vivid</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#198E5C"><title>CR16 · 1 · #198E5C</title></rect>
+<rect x="510" width="139" height="27" fill="#5C8DC7"><title>CR16 · 2 · #5C8DC7</title></rect>
+<rect x="651" width="138" height="27" fill="#EF7F29"><title>CR16 · 3 · #EF7F29</title></rect>
+<rect x="791" width="139" height="27" fill="#A64294"><title>CR16 · 4 · #A64294</title></rect>
+<rect x="932" width="138" height="27" fill="#EC050E"><title>CR16 · 5 · #EC050E</title></rect>
+</g>
+<g transform="translate(0 534)">
+<text x="30" y="20" font-weight="bold">CR22</text>
+<text x="100" y="20">science.swallow</text>
+<text x="349" y="20" text-anchor="end">4</text>
+<rect x="370" width="174" height="27" fill="#B43665"><title>CR22 · 1 · #B43665</title></rect>
+<rect x="546" width="173" height="27" fill="#E58027"><title>CR22 · 2 · #E58027</title></rect>
+<rect x="721" width="173" height="27" fill="#EFB421"><title>CR22 · 3 · #EFB421</title></rect>
+<rect x="896" width="174" height="27" fill="#6FA6CF"><title>CR22 · 4 · #6FA6CF</title></rect>
+</g>
+<g transform="translate(0 572)">
+<text x="30" y="20" font-weight="bold">CR24</text>
+<text x="100" y="20">sxs.vintage</text>
+<text x="349" y="20" text-anchor="end">5</text>
+<rect x="370" width="138" height="27" fill="#5D8CC2"><title>CR24 · 1 · #5D8CC2</title></rect>
+<rect x="510" width="139" height="27" fill="#F1BC3A"><title>CR24 · 2 · #F1BC3A</title></rect>
+<rect x="651" width="138" height="27" fill="#E7673A"><title>CR24 · 3 · #E7673A</title></rect>
+<rect x="791" width="139" height="27" fill="#50A07D"><title>CR24 · 4 · #50A07D</title></rect>
+<rect x="932" width="138" height="27" fill="#0D294E"><title>CR24 · 5 · #0D294E</title></rect>
+</g>
+<g transform="translate(0 610)">
+<text x="30" y="20" font-weight="bold">CR27</text>
+<text x="100" y="20">akun.ukiyo</text>
+<text x="349" y="20" text-anchor="end">10</text>
+<rect x="370" width="68" height="27" fill="#1F466F"><title>CR27 · 1 · #1F466F</title></rect>
+<rect x="440" width="68" height="27" fill="#386795"><title>CR27 · 2 · #386795</title></rect>
+<rect x="510" width="69" height="27" fill="#528FAC"><title>CR27 · 3 · #528FAC</title></rect>
+<rect x="581" width="68" height="27" fill="#73BCD5"><title>CR27 · 4 · #73BCD5</title></rect>
+<rect x="651" width="68" height="27" fill="#ABDCE0"><title>CR27 · 5 · #ABDCE0</title></rect>
+<rect x="721" width="68" height="27" fill="#FEE6B5"><title>CR27 · 6 · #FEE6B5</title></rect>
+<rect x="791" width="68" height="27" fill="#FFD06E"><title>CR27 · 7 · #FFD06E</title></rect>
+<rect x="861" width="69" height="27" fill="#F8AA59"><title>CR27 · 8 · #F8AA59</title></rect>
+<rect x="932" width="68" height="27" fill="#EF8A46"><title>CR27 · 9 · #EF8A46</title></rect>
+<rect x="1002" width="68" height="27" fill="#E86254"><title>CR27 · 10 · #E86254</title></rect>
+</g>
+<g transform="translate(0 648)">
+<text x="30" y="20" font-weight="bold">CR28</text>
+<text x="100" y="20">xhs.sunset</text>
+<text x="349" y="20" text-anchor="end">15</text>
+<rect x="370" width="45" height="27" fill="#4D6097"><title>CR28 · 1 · #4D6097</title></rect>
+<rect x="417" width="45" height="27" fill="#5F6FA7"><title>CR28 · 2 · #5F6FA7</title></rect>
+<rect x="464" width="44" height="27" fill="#767FB5"><title>CR28 · 3 · #767FB5</title></rect>
+<rect x="510" width="45" height="27" fill="#9594C4"><title>CR28 · 4 · #9594C4</title></rect>
+<rect x="557" width="45" height="27" fill="#B7A5CD"><title>CR28 · 5 · #B7A5CD</title></rect>
+<rect x="604" width="45" height="27" fill="#DAB4CC"><title>CR28 · 6 · #DAB4CC</title></rect>
+<rect x="651" width="45" height="27" fill="#F0C5C3"><title>CR28 · 7 · #F0C5C3</title></rect>
+<rect x="698" width="44" height="27" fill="#FBCEA0"><title>CR28 · 8 · #FBCEA0</title></rect>
+<rect x="744" width="45" height="27" fill="#F1AE89"><title>CR28 · 9 · #F1AE89</title></rect>
+<rect x="791" width="45" height="27" fill="#F09771"><title>CR28 · 10 · #F09771</title></rect>
+<rect x="838" width="45" height="27" fill="#E3825C"><title>CR28 · 11 · #E3825C</title></rect>
+<rect x="885" width="45" height="27" fill="#D46C49"><title>CR28 · 12 · #D46C49</title></rect>
+<rect x="932" width="44" height="27" fill="#C55635"><title>CR28 · 13 · #C55635</title></rect>
+<rect x="978" width="45" height="27" fill="#B44021"><title>CR28 · 14 · #B44021</title></rect>
+<rect x="1025" width="45" height="27" fill="#AF3D21"><title>CR28 · 15 · #AF3D21</title></rect>
+</g>
+<g transform="translate(0 686)">
+<text x="30" y="20" font-weight="bold">CR29</text>
+<text x="100" y="20">xhs.maritime</text>
+<text x="349" y="20" text-anchor="end">4</text>
+<rect x="370" width="174" height="27" fill="#2AA7DE"><title>CR29 · 1 · #2AA7DE</title></rect>
+<rect x="546" width="173" height="27" fill="#25377F"><title>CR29 · 2 · #25377F</title></rect>
+<rect x="721" width="173" height="27" fill="#CA0E12"><title>CR29 · 3 · #CA0E12</title></rect>
+<rect x="896" width="174" height="27" fill="#F6BD21"><title>CR29 · 4 · #F6BD21</title></rect>
+</g>
+<g transform="translate(0 724)">
+<text x="30" y="20" font-weight="bold">CR30</text>
+<text x="100" y="20">xhs.ocean</text>
+<text x="349" y="20" text-anchor="end">8</text>
+<rect x="370" width="86" height="27" fill="#BFDFD2"><title>CR30 · 1 · #BFDFD2</title></rect>
+<rect x="458" width="86" height="27" fill="#51999F"><title>CR30 · 2 · #51999F</title></rect>
+<rect x="546" width="85" height="27" fill="#4198AC"><title>CR30 · 3 · #4198AC</title></rect>
+<rect x="633" width="86" height="27" fill="#7BC0CD"><title>CR30 · 4 · #7BC0CD</title></rect>
+<rect x="721" width="86" height="27" fill="#DBCB92"><title>CR30 · 5 · #DBCB92</title></rect>
+<rect x="809" width="85" height="27" fill="#ECB66C"><title>CR30 · 6 · #ECB66C</title></rect>
+<rect x="896" width="86" height="27" fill="#EA9E58"><title>CR30 · 7 · #EA9E58</title></rect>
+<rect x="984" width="86" height="27" fill="#ED8D5A"><title>CR30 · 8 · #ED8D5A</title></rect>
+</g>
+<g transform="translate(0 762)">
+<text x="30" y="20" font-weight="bold">CR34</text>
+<text x="100" y="20">ggthemes.Jewel_Bright</text>
+<text x="349" y="20" text-anchor="end">9</text>
+<rect x="370" width="76" height="27" fill="#EB1E2CFF"><title>CR34 · 1 · #EB1E2CFF</title></rect>
+<rect x="448" width="76" height="27" fill="#FD6F30FF"><title>CR34 · 2 · #FD6F30FF</title></rect>
+<rect x="526" width="76" height="27" fill="#F9A729FF"><title>CR34 · 3 · #F9A729FF</title></rect>
+<rect x="604" width="76" height="27" fill="#F9D23CFF"><title>CR34 · 4 · #F9D23CFF</title></rect>
+<rect x="682" width="76" height="27" fill="#5FBB68FF"><title>CR34 · 5 · #5FBB68FF</title></rect>
+<rect x="760" width="76" height="27" fill="#64CDCCFF"><title>CR34 · 6 · #64CDCCFF</title></rect>
+<rect x="838" width="76" height="27" fill="#91DCEAFF"><title>CR34 · 7 · #91DCEAFF</title></rect>
+<rect x="916" width="76" height="27" fill="#A4A4D5FF"><title>CR34 · 8 · #A4A4D5FF</title></rect>
+<rect x="994" width="76" height="27" fill="#BBC9E5FF"><title>CR34 · 9 · #BBC9E5FF</title></rect>
+</g>
+<g transform="translate(0 800)">
+<text x="30" y="20" font-weight="bold">CR35</text>
+<text x="100" y="20">ggthemes.Zissou1Continuous</text>
+<text x="349" y="20" text-anchor="end">11</text>
+<rect x="370" width="62" height="27" fill="#3A9AB2FF"><title>CR35 · 1 · #3A9AB2FF</title></rect>
+<rect x="434" width="62" height="27" fill="#6FB2C1FF"><title>CR35 · 2 · #6FB2C1FF</title></rect>
+<rect x="498" width="61" height="27" fill="#91BAB6FF"><title>CR35 · 3 · #91BAB6FF</title></rect>
+<rect x="561" width="62" height="27" fill="#A5C2A3FF"><title>CR35 · 4 · #A5C2A3FF</title></rect>
+<rect x="625" width="62" height="27" fill="#BDC881FF"><title>CR35 · 5 · #BDC881FF</title></rect>
+<rect x="689" width="62" height="27" fill="#DCCB4EFF"><title>CR35 · 6 · #DCCB4EFF</title></rect>
+<rect x="753" width="62" height="27" fill="#E3B710FF"><title>CR35 · 7 · #E3B710FF</title></rect>
+<rect x="817" width="62" height="27" fill="#E79805FF"><title>CR35 · 8 · #E79805FF</title></rect>
+<rect x="881" width="61" height="27" fill="#EC7A05FF"><title>CR35 · 9 · #EC7A05FF</title></rect>
+<rect x="944" width="62" height="27" fill="#EF5703FF"><title>CR35 · 10 · #EF5703FF</title></rect>
+<rect x="1008" width="62" height="27" fill="#F11B00FF"><title>CR35 · 11 · #F11B00FF</title></rect>
+</g>
+<g transform="translate(0 838)">
+<text x="30" y="20" font-weight="bold">B5</text>
+<text x="100" y="20">jco-sun</text>
+<text x="349" y="20" text-anchor="end">6</text>
+<rect x="370" width="115" height="27" fill="#0073C2"><title>B5 · 1 · #0073C2</title></rect>
+<rect x="487" width="115" height="27" fill="#EFC000"><title>B5 · 2 · #EFC000</title></rect>
+<rect x="604" width="115" height="27" fill="#CD534C"><title>B5 · 3 · #CD534C</title></rect>
+<rect x="721" width="115" height="27" fill="#7AA6DC"><title>B5 · 4 · #7AA6DC</title></rect>
+<rect x="838" width="115" height="27" fill="#003C67"><title>B5 · 5 · #003C67</title></rect>
+<rect x="955" width="115" height="27" fill="#868686"><title>B5 · 6 · #868686</title></rect>
+</g>
+<g transform="translate(0 876)">
+<text x="30" y="20" font-weight="bold">B7</text>
+<text x="100" y="20">breast-atlas</text>
+<text x="349" y="20" text-anchor="end">6</text>
+<rect x="370" width="115" height="27" fill="#00B0F0"><title>B7 · 1 · #00B0F0</title></rect>
+<rect x="487" width="115" height="27" fill="#B10DA1"><title>B7 · 2 · #B10DA1</title></rect>
+<rect x="604" width="115" height="27" fill="#FFC000"><title>B7 · 3 · #FFC000</title></rect>
+<rect x="721" width="115" height="27" fill="#00B050"><title>B7 · 4 · #00B050</title></rect>
+<rect x="838" width="115" height="27" fill="#F8A19F"><title>B7 · 5 · #F8A19F</title></rect>
+<rect x="955" width="115" height="27" fill="#C00000"><title>B7 · 6 · #C00000</title></rect>
+</g>
+<g transform="translate(0 914)">
+<text x="30" y="20" font-weight="bold">B11</text>
+<text x="100" y="20">pan-immune</text>
+<text x="349" y="20" text-anchor="end">6</text>
+<rect x="370" width="115" height="27" fill="#191970"><title>B11 · 1 · #191970</title></rect>
+<rect x="487" width="115" height="27" fill="#FF69B4"><title>B11 · 2 · #FF69B4</title></rect>
+<rect x="604" width="115" height="27" fill="#FFD700"><title>B11 · 3 · #FFD700</title></rect>
+<rect x="721" width="115" height="27" fill="#1E90FF"><title>B11 · 4 · #1E90FF</title></rect>
+<rect x="838" width="115" height="27" fill="#9ACD32"><title>B11 · 5 · #9ACD32</title></rect>
+<rect x="955" width="115" height="27" fill="#FF8C00"><title>B11 · 6 · #FF8C00</title></rect>
+</g>
+</svg>

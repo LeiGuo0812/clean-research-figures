@@ -4,9 +4,9 @@
 
 用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留图内标注与组色，另附独立图注。
 
-<img src="docs/study_D.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
+<img src="docs/study_B5.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
-模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_D.pdf) · [双栏 SVG](docs/study_D.svg) · [单栏 SVG](docs/study_D_85mm.svg) · [图注](docs/study_D.md)
+模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
 
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
@@ -33,7 +33,7 @@ https://github.com/LeiGuo0812/clean-research-figures/tree/main/skills/clean-rese
 ```text
 请用 $clean-research-figures 绘制随访图。
 文件 visits.csv 包含 id、arm、week、score 四列。
-A 组为对照，B 组为干预。以第 0 周为个人基线，使用 D 配色。
+A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色。
 左图画各周平均变化曲线。
 右图画第 12 周相对基线的个体变化分布。
 按 180 mm 宽排版，检查字号、图例遮挡和文字越界。
@@ -51,11 +51,11 @@ python -m pip install -r requirements.txt
 python examples/study.py
 ```
 
-在 `outputs/` 查看 `study_D` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 H 配色可运行 `python examples/study.py --palette H`。
+在 `outputs/` 查看 `study_B5` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 B7 配色可运行 `python examples/study.py --palette B7`。
 
 ## 按成稿宽度排版
 
-把首页的 [183 mm 双栏图](docs/study_D.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_D_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
+把首页的 [183 mm 双栏图](docs/study_B5.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_B5_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
 
 ```bash
 python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
@@ -70,12 +70,15 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 
 ## 配色速查
 
+[八类入选清单与调用方法](skills/clean-research-figures/references/selection.md) · [全部数值色阶](docs/scale_catalog.svg) · [全部普通分类](docs/selected_palettes.svg)
+
 | 绘图任务 | 默认选择 | 看图 |
 | --- | --- | --- |
-| [组别比较](skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | D → H → B2 → B5 → B7 → B11 | [六套对照](docs/palettes.png) |
+| [双组比较](skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | B5 → B7 → B11 | [三套对照](docs/palettes.png) |
+| [普通多分类](skills/clean-research-figures/references/implementation.md#可选配色) | 优先用 coloristr。3–7 类 CR01，8–10 类 CR12，11–15 类 CR28 | [全部 23 套](docs/selected_palettes.svg) |
 | [普通连续变量](skills/clean-research-figures/references/continuous.md) | 强度 S01，差值与比值 V01，周期 C01，双变量 X04（3×3） | [13 套首选](docs/continuous_palettes.png) |
-| [连续脑图](skills/clean-research-figures/references/neuro.md#脑图色阶) | 预览 G03，单向强度 G04，差值用零中心蓝白红 | [脑表面对照](docs/brain_maps.png) |
-| [脑区与网络分类](skills/clean-research-figures/references/atlas.md) | 标准图谱沿用原色，自选时按邻区辨识度选 K 色板 | [五套分类色](docs/neuro_categories.png) |
+| [连续脑图](skills/clean-research-figures/references/neuro.md#脑图色阶) | 预览 G03，单向强度 G04，差值用零中心 RDBU | [脑表面对照](docs/brain_maps.png) |
+| [脑区与网络分类](skills/clean-research-figures/references/atlas.md) | 标准图谱沿用原色。自选 13 套，优先 11 套 CR，其后为 K17、B5 | [七网络](docs/neuro_categories.png) · [多脑区](docs/neuro_parcels.png) |
 
 - **新图**　按研究设计指定参照和重点，干预偏暖、对照偏冷。
 - **重绘**　保留全部图内标注和已确认的组色映射。未经授权不改色值或透明度。调整时[记录前后色值、透明度和影响范围](skills/clean-research-figures/references/implementation.md#配色变更记录)。
@@ -84,4 +87,4 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 
 ## 来源与致谢
 
-D、H 配色和神经科学版式分别参考 [tvhahn/matplotlib-skill](https://github.com/tvhahn/matplotlib-skill)、[nature-figure](https://github.com/Yuan1z0825/nature-skills/tree/f8896bc3cd762aedb1cd5297174574ea9e36da18/skills/nature-figure) 和 [cogsci-visualization](https://github.com/NeuroAIHub/awesome_cognitive_and_neuroscience_skills/tree/7034c3549c9a9b2efd22839ed60f27986a8842f2/skills/cogsci-visualization)。详见[色板来源](skills/clean-research-figures/references/implementation.md#可选配色)、[ColorBrewer 许可](skills/clean-research-figures/references/ColorBrewer-LICENCE.txt)和[图谱署名](skills/clean-research-figures/references/atlas.md#来源与署名)。
+CR、CS、CD 系列来自 [coloristr](https://github.com/LeiGuo0812/coloristr/tree/7434e8839e6d9bdeef101425c502f6914961e6b9)（[MIT 许可](skills/clean-research-figures/references/coloristr-LICENSE.md)）。早期绘图设计参考 [tvhahn/matplotlib-skill](https://github.com/tvhahn/matplotlib-skill)、[nature-figure](https://github.com/Yuan1z0825/nature-skills/tree/f8896bc3cd762aedb1cd5297174574ea9e36da18/skills/nature-figure) 和 [cogsci-visualization](https://github.com/NeuroAIHub/awesome_cognitive_and_neuroscience_skills/tree/7034c3549c9a9b2efd22839ed60f27986a8842f2/skills/cogsci-visualization)。详见[色板来源](skills/clean-research-figures/references/implementation.md#可选配色)和[图谱署名](skills/clean-research-figures/references/atlas.md#来源与署名)。

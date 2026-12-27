@@ -1,4 +1,4 @@
-"""Compare unmodified K colors on DK34 and two Schaefer fsaverage5 parcellations."""
+"""Compare the reviewed palettes on DK34 and two Schaefer fsaverage5 parcellations."""
 
 import argparse
 import csv
@@ -47,11 +47,14 @@ def render(folder, out):
     cf.style()
     out.mkdir(exist_ok=True, parents=True)
     maps = list(load_maps(folder))
-    fig = plt.figure(figsize=(9, 9.6), facecolor="white")
+    palettes = cf.neuro_category_palettes()
+    row_height = 135
+    height = 36 + row_height * len(palettes)
+    fig = plt.figure(figsize=(9, height / 72), facecolor="white")
     for col, title in enumerate(["DK 34", "Schaefer 100", "Schaefer 400"]):
         fig.text(
             0.304 + 0.276 * col,
-            0.975,
+            1 - 17 / height,
             title,
             weight="bold",
             fontsize=12.2,
@@ -59,18 +62,20 @@ def render(folder, out):
             va="center",
         )
     rows = []
-    for i, (code, rec) in enumerate(cf.neuro_category_palettes().items()):
-        y = 0.865 - i * 0.19
-        cf.panel(fig, chr(65 + i), 0.016, y + 0.071, size=14)
-        fig.text(0.016, y + 0.008, code, fontsize=15, weight="bold")
+    for i, (code, rec) in enumerate(palettes.items()):
+        y = 1 - (32 + (i + 0.5) * row_height) / height
+        cf.panel(fig, chr(65 + i), 0.016, y + 54 / height, size=14)
+        fig.text(0.016, y + 8 / height, code, fontsize=15, weight="bold")
         colors = rec["colors"]
+        cols = (len(colors) + 1) // 2
+        stride = 0.138 / cols
         for j, c in enumerate(colors):
-            x = 0.016 + 0.022 * (j % 6)
+            x = 0.016 + stride * (j % cols)
             fig.add_artist(
                 Rectangle(
-                    (x, y - 0.023 - 0.021 * (j // 6)),
-                    0.020,
-                    0.019,
+                    (x, y - (15 + 16 * (j // cols)) / height),
+                    stride - 0.002,
+                    14 / height,
                     transform=fig.transFigure,
                     facecolor=c,
                     edgecolor="none",
@@ -85,11 +90,13 @@ def render(folder, out):
             for name in full:
                 color = mapping[name]
                 rows.append((code, atlas, name, colors.index(color) + 1, color))
-            ax = fig.add_axes([0.170 + 0.276 * col, y - 0.092, 0.268, 0.184])
+            h = (9 * 72 * 0.268) * (11 / 15) / height
+            ax = fig.add_axes([0.170 + 0.276 * col, y - h / 2, 0.268, h])
             ax.imshow(surface(view, mapping, visible), interpolation="none")
             ax.set_axis_off()
+    keys = ", ".join(f"({chr(65 + i)}) {code}" for i, code in enumerate(palettes))
     caption = (
-        "Rows A–E use K01, K17, K19, K20 and K44 on the left lateral fsaverage5 surface. "
+        f"Rows {keys} show the left lateral fsaverage5 surface. "
         "The color keys show every unshaded source swatch. Colors repeat across distinct "
         "parcels. Use parcel boundaries and the accompanying label table to identify regions. "
         "DK uses 34 cortical names shared across hemispheres. The Schaefer counts "

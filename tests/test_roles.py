@@ -6,6 +6,7 @@ skill's scripts directory to exercise that copy instead of the working tree.
 from dataclasses import replace
 from itertools import permutations
 import json
+import hashlib
 import os
 from pathlib import Path
 import sys
@@ -21,13 +22,13 @@ SCRIPTS = Path(os.environ.get("CLEANFIG_MODULE", ROOT / "skills/clean-research-f
 sys.path.insert(0, str(SCRIPTS))
 import cleanfig as cf
 
-PREFERRED = ("D", "H", "B2", "B5", "B7", "B11")
-ALIASES = {"D": "contrast", "H": "soft"}
+PREFERRED = ("B5", "B7", "B11")
+CHOSEN = (
+    "CR01", "CR02", "CR03", "CR04", "CR05", "CR06", "CR07", "CR08", "CR10", "CR12",
+    "CR14", "CR16", "CR22", "CR24", "CR27", "CR28", "CR29", "CR30", "CR34", "CR35",
+) + PREFERRED
 # Reviewed reference and focus values. These must hold even for a darker focus.
 REVIEWED = {
-    "D": ("#4575B4", "#D73027"),
-    "H": ("#606798", "#B83C72"),
-    "B2": ("#00A087", "#E64B35"),
     "B5": ("#0073C2", "#EFC000"),
     "B7": ("#00B0F0", "#B10DA1"),
     "B11": ("#191970", "#FF69B4"),
@@ -71,46 +72,78 @@ class GroupRoles(unittest.TestCase):
 
     def test_default_and_preferred(self):
         self.assertEqual(tuple(cf.PREFERRED_PALETTES), PREFERRED)
-        self.assertEqual(cf.style().name, "contrast")
-        self.assertEqual(cf.style().c, cf.style("D").c)
-        for code in PREFERRED:
-            self.assertEqual(cf.style(code).name, ALIASES.get(code, code))
+        self.assertEqual(cf.style().name, "B5")
+        self.assertEqual(tuple(cf.palettes()), CHOSEN)
+        self.assertEqual(tuple(cf.bio_palettes()), PREFERRED)
+        self.assertEqual(tuple(cf.coloristr_palettes()), CHOSEN[:-3])
+        self.assertEqual(cf.CATEGORICAL_PALETTES, CHOSEN)
+        self.assertEqual(cf.palette_codes("g"), CHOSEN)
 
-    def test_blind_selection_aliases(self):
-        groups = ["Control", "Intervention"]
-        for code, name in ALIASES.items():
-            for neural in (False, True):
-                original = cf.style(name, neural_maps=neural)
-                expected = cf.group_styles(original, groups)
-                for alias in (code, code.lower()):
-                    with self.subTest(alias=alias, neural_maps=neural):
-                        t = cf.style(alias, neural_maps=neural)
-                        self.assertEqual(t.name, name)
-                        self.assertEqual(t.c, original.c)
-                        self.assertEqual(cf.group_styles(t, groups), expected)
-                        for position in (0., .25, .5, .75, 1.):
-                            self.assertEqual(t.div(position), original.div(position))
-                            self.assertEqual(t.seq(position), original.seq(position))
+    def test_auto_groups_use_first_fitting_coloristr_palette(self):
+        theme = cf.style()
+        for n in range(1, 16):
+            with self.subTest(n=n):
+                code = "B5" if n <= 2 else "CR01" if n <= 7 else "CR12" if n <= 10 else "CR28"
+                names = [f"G{i:02d}" for i in range(n)]
+                self.assertEqual(cf.select_categorical(n), code)
+                self.assertEqual(cf.style(n_groups=n).name, code)
+                explicit = cf.style(code)
+                expected = cf.group_styles(explicit, names)
+                self.assertEqual(cf.group_styles(theme, names[::-1]), expected)
+                if n >= 3:
+                    roles = dict(reference=names[0], focus=names[1:3])
+                    self.assertEqual(cf.group_styles(theme, names, **roles),
+                                     cf.group_styles(explicit, names, **roles))
+        self.assertEqual(theme.name, "B5")
+        pair = cf.group_styles(theme, ["Intervention", "Control"])
+        self.assert_pair(pair["Control"], pair["Intervention"], "B5")
+
+    def test_auto_selection_respects_fixed_keys_and_explicit_themes(self):
+        theme = cf.style()
+        names = ["A", "B", "C"]
+        fixed = dict(zip(names, reversed(theme.c[:3])))
+        styles = cf.group_styles(theme, names, color_map=fixed)
+        self.assertEqual({k: v.color for k, v in styles.items()}, fixed)
+        for explicit in (cf.style("B5"), cf.style("jco-sun"), cf.style("B5", n_groups=3)):
+            assigned = cf.group_styles(explicit, names)
+            self.assertEqual(tuple(s.color for s in assigned.values()), theme.c[:3])
+        with self.assertRaises(ValueError):
+            cf.style("B5", n_groups=7)
+        for n in (0, -1, True, 2.5, "7", 16, 400):
+            with self.subTest(n=n), self.assertRaises(ValueError):
+                cf.select_categorical(n)
+            with self.subTest(n=n), self.assertRaises(ValueError):
+                cf.style(n_groups=n)
+        with self.assertRaises(ValueError):
+            cf.group_styles(theme, [f"G{i}" for i in range(16)])
+
+    def test_only_selected_codes_and_full_names(self):
+        for code, item in cf.palettes().items():
+            self.assertEqual(cf.style(code.lower()).name, code)
+            self.assertEqual(cf.style(item["name"]).name, code)
+            self.assertEqual(tuple(cf.style(code).c), tuple(item["colors"]))
+        retired = ["A", "D", "H", "neuro", "contrast", "soft", "K17", "K19",
+                   "nature.breeze_light", "nature.vivid_light", "loyel.fc", "nrc-jade",
+                   "cell.dopamine"]
+        retired += [f"CR{i:02d}" for i in range(1, 36) if f"CR{i:02d}" not in CHOSEN]
+        retired += [f"P{i}" for i in range(1, 7)]
+        retired += [f"B{i}" for i in range(1, 13) if f"B{i}" not in PREFERRED]
+        for code in retired:
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                cf.style(code)
+        self.assertFalse(hasattr(cf, "blind_eeg_colors"))
 
     def test_original_palettes_and_signed_fields(self):
-        # Original category order is independent of a particular contrast.
-        originals = {
-            "contrast": "#4575b4 #d73027 #555555 #1b9587 #c47e0b #8856a7".split(),
-            "soft": "#606798 #b83c72 #318980 #9165ab #c38346 #495673".split(),
-            "neuro": "#0072b2 #d55e00 #009e73 #925b90 #8c6108 #568696".split(),
-        }
-        for filename in ("palettes.json", "bio_palettes.json"):
-            for code, entry in json.loads((SCRIPTS / filename).read_text("utf-8")).items():
-                originals[code] = entry["colors"]
-        for k, colors in originals.items():
+        for k,item in cf.palettes().items():
+            colors = item["colors"]
             with self.subTest(palette=k):
                 t = cf.style(k, neural_maps=True)
                 self.assertEqual(tuple(t.c), tuple(colors))
-                if k in PREFERRED or k in ALIASES.values():
-                    cf.group_styles(t, ["Target", "Standard"])
+                cf.group_styles(t, ["Target", "Standard"])
                 self.assertEqual(tuple(t.c), tuple(colors))
                 self.assertEqual(cf.style(k).c, t.c)
                 self.assertEqual(t.div.name, "RdBu_r_light")
+                self.assertEqual(t.seq.name, "G04")
                 for position in (0., .25, .5, .75, 1.):
                     source = mpl.colormaps["RdBu_r"](position)
                     if cf.lightness(source) >= 52:
@@ -118,43 +151,91 @@ class GroupRoles(unittest.TestCase):
                     else:
                         self.assertGreater(cf.lightness(t.div(position)), cf.lightness(source))
 
-    def test_archived_category_swatches(self):
-        # Independent snapshots of the original 01–12 tasks and P/B color cards.
-        original = {
-            "D": "#4575B4 #D73027 #555555 #1B9587 #C47E0B #8856A7",
-            "H": "#606798 #B83C72 #318980 #9165AB #C38346 #495673",
-            "B2": "#00A087 #E64B35 #3C5488 #4DBBD5 #F39B7F #8491B4",
-            "B5": "#0073C2 #EFC000 #CD534C #7AA6DC #003C67 #868686",
-            "B7": "#00B0F0 #B10DA1 #FFC000 #00B050 #F8A19F #C00000",
-            "B11": "#191970 #FF69B4 #FFD700 #1E90FF #9ACD32 #FF8C00",
-            "A": "#0072B2 #D55E00 #009E73 #925B90 #8C6108 #568696",
-            "P1": "#28648C #C64E43 #626B80 #278476 #9160A1 #AE741F",
-            "P2": "#107A78 #AE386F #60659B #AC6B28 #4472A0 #676D75",
-            "P3": "#694D99 #BA5A18 #5B6974 #278378 #A03766 #3977AA",
-            "P4": "#145D65 #A37109 #C64F60 #4574AE #8361A0 #617160",
-            "P5": "#293F71 #1983A1 #A67212 #BA4953 #277865 #805490",
-            "P6": "#1B9E77 #D95F02 #7570B3 #E7298A #66A61E #E6AB02",
-            "B1": "#43B9F9 #FF7D7D #1FBF82 #A983F2 #FFB55C #262C6B",
-            "B3": "#75659D #DF9DB8 #97C9D3 #E3964E #3F8DC1 #4FA65B",
-            "B4": "#54B0E4 #F781BF #8DD3C7 #BC9DCC #FB9A99 #B2DF8A",
-            "B6": "#00BF7D #C680FC #00B0F6 #F8766D #E3964E #75659D",
-            "B8": "#AEC7E8 #FFBB78 #98DF8A #C5B0D5 #FF9896 #9EDAE5",
-            "B9": "#565DFD #FE664D #10686F #4FA9FF #FB34CD #66C102",
-            "B10": "#54278F #FE9929 #7BCCC4 #E7298A #B8E186 #B3CDE3",
-            "B12": "#455A99 #5CCCCC #CCB05C #3DCC7C #2E8599 #179968",
-        }
-        for code, colors in original.items():
-            self.assertEqual([c.upper() for c in cf.style(code).c], colors.split(), code)
+    def test_small_text_advice_preserves_eight_digit_hex(self):
+        for code in ("CR34", "CR35", "B5"):
+            theme = cf.style(code)
+            fig = plt.figure()
+            try:
+                labels = [fig.text(.1, .2, str(i), color=c, fontsize=8, alpha=.8)
+                          for i, c in enumerate(theme.c)]
+                expected = [(label, "#000000") for label, c in zip(labels, theme.c)
+                            if 1.05 / (.05 + luminance(c)) < 4.5]
+                self.assertTrue(expected)
+                self.assertEqual(cf.group_text(fig, theme), expected)
+                self.assertEqual(tuple(t.get_color() for t in labels), theme.c)
+                self.assertTrue(all(t.get_alpha() == .8 for t in labels))
+            finally:
+                plt.close(fig)
+
+    def test_approved_snapshot(self):
+        # Ordered source colors from the round-six catalog, including all alpha bytes.
+        snapshot = {k: {"name": v["name"], "colors": v["colors"]}
+                    for k,v in cf.palettes().items()}
+        raw = json.dumps(snapshot, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "1df806a6c5dd9cf2060d61ee592c903bca70eef05320fac088007ace44c061c5")
+        all_colors = [c for item in snapshot.values() for c in item["colors"]]
+        self.assertEqual((len(all_colors), sum(len(c)==9 for c in all_colors)), (155, 20))
+
+    def test_four_group_review_snapshot(self):
+        # Actual four-group samples in the round-six gallery's discrete_check.json.
+        samples = {}
+        names = ["A", "B", "C", "D"]
+        for code in CHOSEN:
+            styles = cf.group_styles(cf.style(code), names, focus=[])
+            samples[code] = [styles[name].color for name in names]
+        raw = json.dumps(samples, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "d88aa8525e882c4e8bb81c4411aeef854292e48ae485b4d08923a2f7c957e834")
+
+    def test_sampled_peer_inks_match_review_at_all_capacities(self):
+        for code in CHOSEN:
+            t = cf.style(code)
+            m = len(t.c)
+            for n in range(1, m+1):
+                names = [f"G{i:02d}" for i in range(n)]
+                if code.startswith("CR"):
+                    # R rounds one-based indices to even before indexing.
+                    ix = [round(1+i*(m-1)/max(1,n-1))-1 for i in range(n)]
+                    expected = tuple(t.c[i] for i in ix)
+                    self.assertEqual(cf.coloristr_colors(code,n), expected)
+                    self.assertEqual(cf.coloristr_colors(code,n,reverse=True), expected[::-1])
+                else:
+                    expected = t.c[:n]
+                forward = cf.group_styles(t,names,focus=[])
+                backward = cf.group_styles(t,names[::-1],focus=[])
+                self.assertEqual(forward, backward)
+                self.assertEqual(tuple(forward[g].color for g in names), expected)
+                self.assertEqual(len({x.marker for x in forward.values()}), n)
+                fixed = dict(zip(names, reversed(t.c)))
+                assigned = cf.group_styles(t,names,focus=[],color_map=fixed)
+                self.assertEqual({k:v.color for k,v in assigned.items()}, fixed)
+            with self.assertRaises(ValueError):
+                cf.group_styles(t,names+["overflow"],focus=[])
+
+    def test_coloristr_capacity_and_order(self):
+        self.assertEqual(cf.coloristr_colors("CR01",4),
+                         ("#ff3b30","#ffcc00","#5ac8fa","#5856d6"))
+        self.assertEqual(cf.coloristr_colors("akun.ukiyo",3),
+                         ("#1F466F","#FEE6B5","#E86254"))
+        self.assertEqual(cf.coloristr_colors("CR01",0), ())
+        for n in (-1,8,3.2,True,"2"):
+            with self.assertRaises(ValueError):
+                cf.coloristr_colors("CR01", n)
+        with self.assertRaises(ValueError):
+            cf.coloristr_colors("CR15")
+        with self.assertRaises(ValueError):
+            cf.style("CR01",theme_scales=True)
 
     def test_roles_permute_source_swatches_without_recoloring(self):
-        for code in (*PREFERRED, "neuro", *cf.palettes(), *cf.bio_palettes()):
+        for code in CHOSEN:
             with self.subTest(code=code):
                 theme = cf.style(code)
                 pair = cf.group_styles(theme, ["Control", "Intervention"])
                 self.assertCountEqual([s.color for s in pair.values()], theme.c[:2])
-                names = list("ABCDEF")
-                for k in range(6):
-                    styles = cf.group_styles(theme, names, reference="A", focus=names[1:1+k])
+                names = [f"G{i:02d}" for i in range(len(theme.c))]
+                for k in range(len(names)):
+                    styles = cf.group_styles(theme, names, reference=names[0], focus=names[1:1+k])
                     self.assertCountEqual([s.color for s in styles.values()], theme.c)
                     for s in styles.values():
                         self.assertIn(s.edge, (s.color, "#000000"))
@@ -175,15 +256,19 @@ class GroupRoles(unittest.TestCase):
                     self.assertEqual(t.c[:2], reversed_pair.c[:2][::-1])
 
     def test_all_bundled_pairs_preserve_the_warm_and_cool_assignments(self):
-        for code in ("D", "H", "A", *cf.palettes(), *cf.bio_palettes()):
+        for code in CHOSEN:
             t = cf.style(code)
             pair = cf.group_styles(t, ["干预组", "对照组"])
-            self.assertEqual((pair["对照组"].color, pair["干预组"].color), t.c[:2], code)
+            cool, warm = pair["对照组"].color, pair["干预组"].color
+            self.assertCountEqual([cool, warm], t.c[:2])
+            self.assertLessEqual(cf._relative_warmth(cool), cf._relative_warmth(warm))
+            if code in PREFERRED:
+                self.assertEqual((cool, warm), t.c[:2])
             self.assertEqual(cf.group_styles(t, ["干预组", "对照组"], focus=[])["干预组"].role, "other")
 
     def test_project_binding_takes_precedence(self):
-        t = cf.style("D")
-        fixed = {"Control": "#D73027", "Intervention": "#4575B4"}
+        t = cf.style("B5")
+        fixed = {"Control": "#EFC000", "Intervention": "#0073C2"}
         for order in permutations(fixed):
             styles = cf.group_styles(t, list(order), color_map=fixed)
             self.assertEqual({n: v.color.upper() for n, v in styles.items()}, fixed)
@@ -192,15 +277,6 @@ class GroupRoles(unittest.TestCase):
                     {**fixed, "Control": "#2E4E79"}]:
             with self.assertRaises(ValueError):
                 cf.group_styles(t, list(fixed), color_map=bad)
-        self.assertEqual(cf.style("A").c, cf.style("neuro").c)
-        self.assertEqual(cf.style("A").seq.name, "Blues_light")
-
-    def test_task_zero_is_independent(self):
-        self.assertEqual(list(cf.blind_eeg_colors("H").values()),
-                         ["#7884B4", "#A13D69", "#B4C0E4", "#F0C0CC", .61])
-        self.assertEqual(list(cf.blind_eeg_colors("D").values()),
-                         ["#4575B4", "#D73027", "#4575B4", "#D73027", .23])
-        self.assertEqual(cf.style("H").c[:2], ("#606798", "#b83c72"))
 
     def test_explicit_roles_for_intervention_and_sham(self):
         for code in PREFERRED:

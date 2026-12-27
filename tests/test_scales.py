@@ -32,9 +32,12 @@ class ContinuousScales(unittest.TestCase):
 
     def test_ordinary_low_lightness_limit(self):
         tables = cf.continuous_palettes()
-        self.assertEqual(len(tables), 46)
-        self.assertEqual(sum("source_colors" in row for row in tables.values()), 25)
-        for k, row in tables.items():
+        self.assertEqual(len(tables), 54)
+        self.assertEqual(sum("source_colors" in row for row in tables.values()), 15)
+        # This lightness rule was applied only to the original S/V/C/X collection.
+        native = {k: row for k, row in tables.items() if "renderer" not in row}
+        self.assertEqual(len(native), 31)
+        for k, row in native.items():
             with self.subTest(code=k):
                 if row["kind"] == "bi":
                     rgb = mpl.colors.to_rgba_array(np.array(row["colors"]).ravel())[:, :3]
@@ -54,7 +57,7 @@ class ContinuousScales(unittest.TestCase):
         all_maps = cf.continuous_palettes()
         wanted = "S01 S03 S06 S08 S13 V01 V08 V12 C01 C05 X04 X05 X06".split()
         self.assertEqual(list(chosen), wanted)
-        self.assertEqual(len(all_maps), 46)
+        self.assertEqual(len(all_maps), 54)
         for family, keys in cf.PREFERRED_CONTINUOUS.items():
             for code in keys:
                 self.assertEqual(chosen[code], all_maps[code])
@@ -117,7 +120,7 @@ class ContinuousScales(unittest.TestCase):
     def test_style_applies_to_scalar_artists_without_cmap(self):
         values = np.arange(6., dtype=float).reshape(2, 3)
         original = mpl.rcParams["image.cmap"]
-        for code in ("D", "H", "B2", "B5", "B7", "B11"):
+        for code in (*cf.PREFERRED_PALETTES, "CR28", "CR34"):
             with self.subTest(code=code), mpl.rc_context({"image.cmap": "viridis"}):
                 theme = cf.style(code)
                 fig, axes = plt.subplots(1, 3, figsize=(6, 2), dpi=90)
@@ -138,7 +141,7 @@ class ContinuousScales(unittest.TestCase):
             self.assertEqual(mpl.rcParams["image.cmap"], original)
 
     def test_explicit_palette_overrides_theme_without_changing_it(self):
-        theme = cf.style("B2")
+        theme = cf.style("CR12")
         before = mpl.rcParams["image.cmap"]
         sample = np.linspace(0., 1., 33)
         for kind, code in (("seq", "S01"), ("div", "V01"), ("cyc", "C01")):
@@ -256,7 +259,14 @@ class ContinuousScales(unittest.TestCase):
                 reverse = cf.continuous_scale(kind, [-1., 0., 1.], palette=code,
                                               reverse=True, **extra)
                 colors = record["colors"]
-                endpoints = [to_rgba(colors[0]), to_rgba(colors[-1])]
+                # The approved N/G gradients use display samples after the existing
+                # shadow adjustment. Their discrete anchors keep the original HEX.
+                displayed = {
+                    "G04": ("#fcf5bb", "#984e67"), "N03": ("#f8b57b", "#63396e"),
+                    "G01": ("#fcf6f1", "#712f93"), "G02": ("#fcf6fb", "#40597a"),
+                    "G07": ("#ffc228", "#8b339d"), "G08": ("#ffc125", "#8b329d"),
+                }
+                endpoints = [to_rgba(c) for c in displayed.get(code, (colors[0], colors[-1]))]
                 np.testing.assert_allclose(forward["cmap"]([0., 1.]), endpoints, atol=1/255)
                 if kind == "cyc":
                     np.testing.assert_allclose(endpoints[0], endpoints[1])
@@ -268,7 +278,7 @@ class ContinuousScales(unittest.TestCase):
 
     def test_incompatible_palettes(self):
         for kind, code in (("seq", "V01"), ("div", "S01"), ("ratio", "C01"),
-                           ("log", "V01"), ("cyc", "X01"), ("seq", "unknown")):
+                           ("log", "V01"), ("cyc", "X05"), ("seq", "unknown")):
             extra = dict(period=360) if kind == "cyc" else {}
             with self.subTest(kind=kind, code=code), self.assertRaises(ValueError):
                 cf.continuous_scale(kind, [.5, 1., 2.], palette=code, **extra)
@@ -291,24 +301,24 @@ class ContinuousScales(unittest.TestCase):
                 np.testing.assert_allclose(corners, [grid[0, 0], grid[-1, -1]], atol=1/255)
 
     def test_bivariate_missing_and_invalid(self):
-        grid = cf.continuous_palettes()["X01"]["colors"]
+        grid = cf.continuous_palettes()["X05"]["colors"]
         xe, ye = np.arange(len(grid[0]) + 1.), np.arange(len(grid) + 1.)
         x = np.ma.array([.5, np.nan, .5], mask=[False, False, True])
         y = np.array([np.nan, .5, .5])
-        rgba = cf.bivariate_colors(x, y, palette="X01", x_edges=xe, y_edges=ye, bad="#765432")
+        rgba = cf.bivariate_colors(x, y, palette="X05", x_edges=xe, y_edges=ye, bad="#765432")
         np.testing.assert_allclose(rgba, np.tile(to_rgba("#765432"), (3, 1)))
         for invalid in (xe[:-1], xe[::-1], np.zeros_like(xe)):
             with self.assertRaises(ValueError):
-                cf.bivariate_colors(x, y, palette="X01", x_edges=invalid, y_edges=ye)
+                cf.bivariate_colors(x, y, palette="X05", x_edges=invalid, y_edges=ye)
         with self.assertRaises(ValueError):
             cf.bivariate_colors(x, y, palette="S01", x_edges=xe, y_edges=ye)
 
     def test_bivariate_internal_edges_outliers_and_suffix(self):
-        grid = cf.continuous_palettes()["X01"]["colors"]
+        grid = cf.continuous_palettes()["X05"]["colors"]
         xe, ye = np.arange(len(grid[0])+1.), np.arange(len(grid)+1.)
         x = [np.nextafter(1., 0.), 1., -1., 1., xe[-1]+.5, 1.]
         y = [0., 1., 1., ye[-1]+.5, 1., -1.]
-        for code, table in [("X01", grid), ("X01_r", [row[::-1] for row in grid[::-1]])]:
+        for code, table in [("X05", grid), ("X05_r", [row[::-1] for row in grid[::-1]])]:
             rgba = cf.bivariate_colors(x, y, palette=code, x_edges=xe, y_edges=ye)
             expected = [table[0][0], table[1][1]] + ["#BFBFBF"]*4
             np.testing.assert_allclose(rgba, [to_rgba(c) for c in expected])

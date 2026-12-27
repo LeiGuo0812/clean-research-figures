@@ -1,57 +1,63 @@
 # 神经影像分类色
 
-## 五套入选分类色
+## 十三套入选分类色
 
-用于可自行配色的脑网络、模块与区域类别。先保留已有项目的颜色与透明度。新图按类别数和相邻区域的可辨性选择，表格按编号排列。所有色位沿用[原始 HEX、透明度记录和出处](../scripts/neuro_category_palettes.json)。这些论文提供了配色，七网络对应关系由试色图定义。引用脑图时另行注明实际图谱和版本。
+已有项目沿用已确认的颜色、透明度和标签映射。标准图谱默认使用[原始标签色表](#九套图谱原色)。需要给脑区、网络或模块自选色时，用下表 13 套，优先使用 coloristr 的 11 套 CR，之后依次是 K17、B5。普通分组按[八类配色规则](selection.md)另选。`cf.style(neural_maps=True)` 只设置脑图连续色阶，不给脑区分配类别色。
+
+用 `cf.palette_codes("n")` 查询下表顺序。指定编号时遵循该编号的映射。自动选色时，按完整类别数选择表中第一套容量足够的色板。1–7 类用 CR01，8–10 类用 CR12，11–15 类用 CR28。超过 15 类时自动选回 CR01，须显式允许循环。若相邻区域难以分辨，保留编号和边界，必要时在入选范围内另选整套配色。
 
 | 编号 | 配色 | 原色数 | 七网络对应原色位（从 1 计） | 取色来源 |
 |---|---|---:|---|---|
-| K01 | 雾靛、湖绿与珊瑚 | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | [Chen X 等（2025）](https://www.nature.com/articles/s41392-025-02446-x) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC12536040.1/PMC12536040.1.pdf#page=6) Fig. 3 · PDF p. 6 |
+| CR01 | tidyplots.apple | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | coloristr |
+| CR03 | tidyplots.friendly | 6 | 1 · 2 · 3 · 4 · 5 · 6 · 1 | coloristr |
+| CR04 | tidyplots.friendly_long | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | coloristr |
+| CR07 | tidyplots.okabeito | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | coloristr |
+| CR09 | tidyplots.plasma | 7 | 1 · 2 · 3 · 4 · 5 · 6 · 7 | coloristr |
+| CR12 | lovelyplots.colorsblind10 | 10 | 1 · 2 · 4 · 6 · 7 · 8 · 10 | coloristr |
+| CR23 | cell.dopamine | 10 | 1 · 2 · 4 · 6 · 7 · 8 · 10 | coloristr |
+| CR27 | akun.ukiyo | 10 | 1 · 2 · 4 · 6 · 7 · 8 · 10 | coloristr |
+| CR28 | xhs.sunset | 15 | 1 · 3 · 6 · 8 · 10 · 13 · 15 | coloristr |
+| CR31 | xhs.dawnbreaking | 10 | 1 · 2 · 4 · 6 · 7 · 8 · 10 | coloristr |
+| CR35 | ggthemes.Zissou1Continuous | 11 | 1 · 3 · 4 · 6 · 8 · 9 · 11 | coloristr |
 | K17 | 钴蓝、青绿与柠黄 | 8 | 1 · 2 · 3 · 5 · 6 · 7 · 8 | [Yang H 等（2026）](https://www.nature.com/articles/s41586-026-10271-7) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC13600939.1/PMC13600939.1.pdf#page=4) Fig. 2 · PDF p. 4 |
-| K19 | 翠绿、草莓与明黄 | 8 | 1 · 2 · 3 · 4 · 5 · 6 · 8 | [Wang ZA 等（2026）](https://www.nature.com/articles/s41593-025-02114-x) · [图源](https://pmc-oa-opendata.s3.amazonaws.com/PMC12779545.1/PMC12779545.1.pdf#page=3) Fig. 1 · PDF p. 3 |
-| K20 | 海松青、琥珀与覆盆子 | 6 | 1 · 2 · 3 · 4 · 缺 · 5 · 6 | [Cox 等（2024）](https://pubmed.ncbi.nlm.nih.gov/39146701/) · [图源](https://arxiv.org/pdf/2406.10395v3#page=5) Fig. 2 · PDF p.5 |
-| K44 | 群青、赤陶与葡萄紫 | 12 | 1 · 2 · 3 · 4 · 6 · 7 · 10 | [Zu S 等（2023）](https://www.nature.com/articles/s41586-023-06824-9) · [图源](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06824-9/MediaObjects/41586_2023_6824_Fig1_HTML.png) Fig. 1f |
+| B5 | 钴蓝与向日葵黄 | 6 | 1 · 2 · 3 · 4 · 5 · 6 · 1 | [ggsci · JCO](https://github.com/nanxstats/ggsci/blob/master/R/palettes.R#L59-L66) |
 
-七个位置固定为视觉、躯体运动、背侧注意、显著性／腹侧注意、边缘、控制、默认网络。K17、K19 和 K44 的七网络示例只使用部分原色。K01、K17、K19、K20 源自矢量图，原始 alpha 为 1。K44 记录图中可见 RGB，原图层透明度未知，保留 `null`，不推断、不叠加透明效果。
+七个位置依次对应视觉、躯体运动、背侧注意、显著性／腹侧注意、边缘、控制、默认网络。CR03 和 B5 各有 6 色，默认网络（7）与视觉网络（1）共用第 1 色。保留两者的名称、编号和分界。要求七个网络各自有独立颜色时，选用其余 11 套之一。Yeo7 按[确认的色位](../scripts/neuro_category_palettes.json)查色，绘制子集或指定 `cycle=True` 时也保持此映射，不能直接取前七色或按子集数量重新分色。
 
-**Yeo7 与 K20。** K20 只有六色，直接请求完整七网络会报错。复现试色图时只请求六个已分配网络，另用原图遮罩标记边缘网络（Limbic）。需要七个独立颜色时从另外四套选择。允许重复用色并明确启用 `cf.neuro_categories("Yeo7", palette="K20", cycle=True)` 时，边缘网络复用首色 `#073B4C`，其他六个色位不变。
+CR 系列来自 [coloristr](https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40)，保留原序、色值与透明度，包括 CR35 的八位 HEX（末两位 FF 表示完全不透明）。详见 [MIT 许可](coloristr-LICENSE.md)。K17 取自论文矢量图，原始 alpha 为 1。B5 来自 ggsci 的 Journal of Clinical Oncology 风格色板。引用脑图时同时注明实际使用的图谱和版本。
 
 ```python
 import cleanfig as cf
 
 library = cf.neuro_category_palettes()
-all_swatches = library["K44"]["colors"]  # 全部 12 色
-yeo = cf.neuro_categories("Yeo7", palette="K17")
-subset = cf.neuro_categories("Yeo7", ["Default", "Visual"], palette="K17")
-assert subset["Default"] == yeo["Default"]
-modules = cf.neuro_group_colors("K20", ["M1", "M2", "M3", "M4", "M5", "M6"])
-
-# 复现七网络试色图。灰色只标记未分配区域，不计入 K20 原色。
-names = list(cf.neuro_categories("Yeo7"))
-assigned = [name for name in names if name != "Limbic"]
-k20 = cf.neuro_categories("Yeo7", assigned, palette="K20")
-fills = ["#E1E5E9" if name == "Limbic" else k20[name] for name in names]
+assert cf.neuro_categories("Yeo7", palette="auto") == cf.neuro_categories("Yeo7", palette="CR01")
+yeo = cf.neuro_categories("Yeo7", palette="CR28")
+subset = cf.neuro_categories("Yeo7", ["Default", "Visual"], palette="CR28")
+assert subset["Default"] == yeo["Default"] == library["CR28"]["colors"][14]
+six = cf.neuro_categories("Yeo7", palette="CR03")
+assert six["Default"] == six["Visual"] == library["CR03"]["colors"][0]
+modules = cf.neuro_group_colors("auto", ["M1", "M2", "M3"])
 ```
 
 ## 多脑区循环补色
 
-新绘制的脑区或模块多于色板容量时，可以循环使用全部原色。例如 K44 有 12 色，第 13、25 个脑区复用第 1 色。仅重复取用，不插值、不调色、不增加透明效果。要求颜色唯一时，先核对完整类别数与可用原色数。
+脑区或模块数量超过色板容量时，可循环使用全部原色。例如 CR28 有 15 色，第 16、31 个脑区复用第 1 色。只重复取用，不插值、不调色、不改变透明度。要求颜色唯一时，先核对完整类别数与可用原色数。
 
 - 先核对图谱版本、标签 ID、侧别和背景。排除背景、内侧壁及缺失值。按全图谱稳定顺序建表并保存，左右半球、外侧和内侧、子图、筛选结果与图例均从同一表取色。已有项目保留原映射。
-- 内置图谱保留原色时，调用 `cf.neuro_categories` 并省略 `palette` 和 `cycle`。改用 K 色板时，Yeo7 保留上表固定色位。其余内置图谱即使颜色够用，也必须传 `cycle=True`，超出容量才实际重复。例如 MDTB10 用 K44 时十区仍各用一色。DK34 复用盲选的固定分区顺序，其他图谱按该版本完整标签表顺序取色。
+- 使用内置图谱原色时，调用 `cf.neuro_categories` 并省略 `palette` 和 `cycle`。自选时传 `palette="auto"` 或指定编号。Yeo7 始终保留上表固定色位。其余内置图谱即使颜色够用，也必须传 `cycle=True`，超出容量才实际重复。例如 MDTB10 自动选用 CR12，十区仍各用一色。DK34 复用盲选的固定分区顺序，其他图谱按该版本完整标签表顺序取色。
 - 外部图谱使用 `cf.neuro_group_colors` 和研究确定的完整有序 ID 表。默认严格模式要求颜色足够，允许循环时传 `cycle=True`。不要按当前数据出现顺序、子图可见面积或半球分别重排。需要区分同名左右脑区时，用带侧别的唯一 ID。
 - 保留脑区编号、标签和轮廓。按区域 ID 画边界，使相邻同色区仍可分辨。随图附标签与色位对照，注明颜色重复使用。同色本身不表示相同功能、网络或统计结果。若颜色编码网络身份，在网络层级建表，再按网络归属映射到脑区。
 
 ```python
 import cleanfig as cf
 
-dk = cf.neuro_categories("DK34", palette="K01", cycle=True)
-atlas100 = cf.neuro_categories("Schaefer100_7", palette="K44", cycle=True)
+dk = cf.neuro_categories("DK34", palette="auto", cycle=True)
+atlas100 = cf.neuro_categories("Schaefer100_7", palette="CR28", cycle=True)
 right = {label: color for label, color in atlas100.items() if "_RH_" in label}
 # 这里的 400 个 ID 仅示范调用。实际使用时换成完整图谱的标签字典顺序。
 ids = list(range(1, 401))
-parcels = cf.neuro_group_colors("K44", ids, cycle=True)
-assert parcels[1] == parcels[13] == parcels[25] == "#568BC9"
+parcels = cf.neuro_group_colors("CR28", ids, cycle=True)
+assert parcels[1] == parcels[16] == parcels[31] == "#4D6097"
 ```
 
 ## 九套图谱原色

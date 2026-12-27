@@ -1,25 +1,18 @@
 {
-  "K01": {
-    "title": "雾靛、湖绿与珊瑚",
-    "author": "Chen X",
-    "year": 2025,
-    "venue": "Signal Transduct Target Ther",
-    "paper": "Single-cell atlas of the esophageal squamous cell carcinoma immune ecosystem to predict immunotherapy response",
-    "article": "https://www.nature.com/articles/s41392-025-02446-x",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12536040.1/PMC12536040.1.pdf#page=6",
-    "figure": "Fig. 3 · PDF p. 6",
-    "method": "矢量取色",
+  "CR01": {
+    "title": "tidyplots.apple",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
     "colors": [
-      "#64769F",
-      "#A97DB0",
-      "#A7D8CB",
-      "#9DA6C1",
-      "#32B19D",
-      "#73C9DB",
-      "#EC6D5C"
+      "#ff3b30",
+      "#ff9500",
+      "#ffcc00",
+      "#4cd964",
+      "#5ac8fa",
+      "#007aff",
+      "#5856d6"
     ],
     "alpha": 1,
-    "note": "髓系细胞分群图例，按 cMo、ncMo、iMo、巨噬细胞、DC、pDC、其他排列。",
     "yeo7_indices": [
       1,
       2,
@@ -28,6 +21,269 @@
       5,
       6,
       7
+    ]
+  },
+  "CR03": {
+    "title": "tidyplots.friendly",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#0072B2",
+      "#56B4E9",
+      "#009E73",
+      "#F5C710",
+      "#E69F00",
+      "#D55E00"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1
+    ]
+  },
+  "CR04": {
+    "title": "tidyplots.friendly_long",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#CC79A7",
+      "#0072B2",
+      "#56B4E9",
+      "#009E73",
+      "#F5C710",
+      "#E69F00",
+      "#D55E00"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "CR07": {
+    "title": "tidyplots.okabeito",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#E69F00",
+      "#56B4E9",
+      "#009E73",
+      "#F0E442",
+      "#0072B2",
+      "#D55E00",
+      "#CC79A7"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "CR09": {
+    "title": "tidyplots.plasma",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#0D0887",
+      "#501F80",
+      "#92377A",
+      "#D25172",
+      "#DD8B57",
+      "#E7C33C",
+      "#F3FB40"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "CR12": {
+    "title": "lovelyplots.colorsblind10",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#364B9A",
+      "#E8EFF6",
+      "#6EA5CD",
+      "#97CAE1",
+      "#C2E4EE",
+      "#EAECCC",
+      "#FEDA8A",
+      "#FDB366",
+      "#F67E4B",
+      "#DD3C2D"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "CR23": {
+    "title": "cell.dopamine",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#D43E4F",
+      "#FC8D58",
+      "#FFF58D",
+      "#97D492",
+      "#3186BC",
+      "#FFDBA1",
+      "#F65A6F",
+      "#7D1D67",
+      "#089292",
+      "#58A35A"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "CR27": {
+    "title": "akun.ukiyo",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#1F466F",
+      "#386795",
+      "#528FAC",
+      "#73BCD5",
+      "#ABDCE0",
+      "#FEE6B5",
+      "#FFD06E",
+      "#F8AA59",
+      "#EF8A46",
+      "#E86254"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "CR28": {
+    "title": "xhs.sunset",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#4D6097",
+      "#5F6FA7",
+      "#767FB5",
+      "#9594C4",
+      "#B7A5CD",
+      "#DAB4CC",
+      "#F0C5C3",
+      "#FBCEA0",
+      "#F1AE89",
+      "#F09771",
+      "#E3825C",
+      "#D46C49",
+      "#C55635",
+      "#B44021",
+      "#AF3D21"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      3,
+      6,
+      8,
+      10,
+      13,
+      15
+    ]
+  },
+  "CR31": {
+    "title": "xhs.dawnbreaking",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#1E90FF",
+      "#3E9BFF",
+      "#5FA6FF",
+      "#80B1FF",
+      "#A1BCFF",
+      "#C2C7FF",
+      "#E3D2FF",
+      "#FFDDAA",
+      "#FFE877",
+      "#FFD700"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "CR35": {
+    "title": "ggthemes.Zissou1Continuous",
+    "source": "https://github.com/LeiGuo0812/coloristr/blob/7434e8839e6d9bdeef101425c502f6914961e6b9/R/palettes.R#L4-L40",
+    "method": "coloristr 原始分类色",
+    "colors": [
+      "#3A9AB2FF",
+      "#6FB2C1FF",
+      "#91BAB6FF",
+      "#A5C2A3FF",
+      "#BDC881FF",
+      "#DCCB4EFF",
+      "#E3B710FF",
+      "#E79805FF",
+      "#EC7A05FF",
+      "#EF5703FF",
+      "#F11B00FF"
+    ],
+    "alpha": 1,
+    "yeo7_indices": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      9,
+      11
     ]
   },
   "K17": {
@@ -62,28 +318,19 @@
       8
     ]
   },
-  "K19": {
-    "title": "翠绿、草莓与明黄",
-    "author": "Wang ZA",
-    "year": 2026,
-    "venue": "Nat Neurosci",
-    "paper": "Brain-wide analysis reveals movement encoding structured across and within brain areas",
-    "article": "https://www.nature.com/articles/s41593-025-02114-x",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779545.1/PMC12779545.1.pdf#page=3",
-    "figure": "Fig. 1 · PDF p. 3",
-    "method": "矢量取色",
+  "B5": {
+    "title": "钴蓝与向日葵黄",
+    "source": "https://github.com/nanxstats/ggsci/blob/master/R/palettes.R#L59-L66",
+    "method": "ggsci · Journal of Clinical Oncology 风格色板",
     "colors": [
-      "#5EBE81",
-      "#B4DBAE",
-      "#5FCCF2",
-      "#F06696",
-      "#BB5AA2",
-      "#FEBD19",
-      "#FEE124",
-      "#F9C3CF"
+      "#0073C2",
+      "#EFC000",
+      "#CD534C",
+      "#7AA6DC",
+      "#003C67",
+      "#868686"
     ],
     "alpha": 1,
-    "note": "神经活动示意网络的脑区节点填色，重复脑区色去重，未取连接边。",
     "yeo7_indices": [
       1,
       2,
@@ -91,73 +338,7 @@
       4,
       5,
       6,
-      8
-    ]
-  },
-  "K20": {
-    "title": "海松青、琥珀与覆盆子",
-    "author": "Cox",
-    "year": 2024,
-    "venue": "Medical Image Analysis",
-    "paper": "BrainSegFounder: Towards 3D foundation models for neuroimage segmentation",
-    "article": "https://pubmed.ncbi.nlm.nih.gov/39146701/",
-    "source": "https://arxiv.org/pdf/2406.10395v3#page=5",
-    "figure": "Fig. 2 · PDF p.5",
-    "method": "矢量取色",
-    "colors": [
-      "#073B4C",
-      "#118AB2",
-      "#06D6A0",
-      "#FFD166",
-      "#F78C6B",
-      "#EF476F"
-    ],
-    "alpha": 1.0,
-    "note": "作者稿 UK Biobank 招募年龄分类柱。按六个离散年龄组的填充色取值，未含灰色未知组。",
-    "yeo7_indices": [
-      1,
-      2,
-      3,
-      4,
-      null,
-      5,
-      6
-    ]
-  },
-  "K44": {
-    "title": "群青、赤陶与葡萄紫",
-    "author": "Zu S",
-    "year": 2023,
-    "venue": "Nature",
-    "paper": "Single-cell analysis of chromatin accessibility in the adult mouse brain",
-    "article": "https://www.nature.com/articles/s41586-023-06824-9",
-    "source": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-023-06824-9/MediaObjects/41586_2023_6824_Fig1_HTML.png",
-    "figure": "Fig. 1f",
-    "method": "图中取样",
-    "colors": [
-      "#568BC9",
-      "#DEB34B",
-      "#D52928",
-      "#D5868F",
-      "#3C6BB3",
-      "#84C347",
-      "#66458C",
-      "#F47E20",
-      "#A63994",
-      "#78CAE5",
-      "#7053A1",
-      "#9F4123"
-    ],
-    "alpha": null,
-    "note": "成年鼠脑染色质分区，取 Major region 十二种脑区图例。取自出版图例色块内部的可见 RGB，原绘图 alpha 未知。",
-    "yeo7_indices": [
-      1,
-      2,
-      3,
-      4,
-      6,
-      7,
-      10
+      1
     ]
   }
 }
