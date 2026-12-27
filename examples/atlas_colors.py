@@ -68,7 +68,8 @@ def render(out):
     for i, (atlas, table) in enumerate(tables.items()):
         letter = chr(65 + i)
         cf.panel(fig, letter, margin / width, 1 - (top + 1) / height, size=11)
-        cf.key_label(text(margin + 19, top + 8, atlas, 9.5, "left"))
+        header = cf.key_label(text(margin + 19, top + 8, atlas, 9.5, "left"))
+        cf.mark_label(header, "header")
         cols = COLUMNS[atlas]
         step = (width - margin - start) / cols
         for j, (label, color) in enumerate(table["colors"].items()):
@@ -83,7 +84,7 @@ def render(out):
             patch.set_gid(f"swatch-{atlas}-{j + 1}")
             fig.add_artist(patch)
             shown = display(atlas, label, j + 1)
-            text(x + step / 2, y + 23, shown, 8.2)
+            cf.mark_label(text(x + step / 2, y + 23, shown, 8.2), "key")
             rows.append((letter, atlas, j + 1, shown, label, color, table["article"],
                          table["source"], table.get("labels_source", table["source"])))
         top += row * (r + 1) + gap

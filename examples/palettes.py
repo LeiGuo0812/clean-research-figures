@@ -80,7 +80,7 @@ def render(out):
         ax.legend(loc="upper left", borderaxespad=.1, fontsize=7, labelspacing=.25)
         code = ax.text(.97, .945, f"Palette {palette}", fontsize=8, ha="right", va="top",
                        transform=ax.transAxes)
-        cf.key_label(code)
+        cf.mark_label(cf.key_label(code), "key")
     caption = (
         "Simulated data. (A–C) Palettes " + ", ".join(cf.PREFERRED_PALETTES) +
         ", respectively, applied to the same two groups of 48 participants each. "

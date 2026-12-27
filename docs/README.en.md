@@ -6,7 +6,7 @@ Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Py
 
 <img src="study_B5.png" width="650" alt="Four panels showing follow-up curves, individual changes, Pz event-related potentials and a forest plot of group differences">
 
-Simulated follow-up study with 48 participants per group. [Code](../examples/study.py) · [PDF](study_B5.pdf) · [Two-column SVG](study_B5.svg) · [Single-column SVG](study_B5_85mm.svg) · [Caption](study_B5.md)
+[Simulation code](../examples/study.py) · [PDF](study_B5.pdf) · [Two-column SVG](study_B5.svg) · [Single-column SVG](study_B5_85mm.svg) · [Caption](study_B5.md)
 
 <details>
 <summary>EEG scalp maps · Simulated P3 (300–500 ms)</summary>
@@ -39,6 +39,12 @@ Fit the figure to 180 mm. Check type size, legend placement and clipping.
 Check for missing baselines and visits. Show sample sizes by week.
 Include an English caption and reproducible code.
 ```
+
+## Labels and captions
+
+Use standalone capital panel letters. Keep axes, units, conditions, color and line keys, sample sizes, estimates and statistical annotations with the data. Put titles, sentences explaining the keys, methods and interpretation in a separate caption file. The assistant decides from context and retains uncertain labels without pausing export.
+
+A single figure gets a matching `.md` file. For a multipage PDF, collect captions in one file in figure order. Compare each assembled page with its original before delivery. See the [booklet checks](../skills/clean-research-figures/references/legend.md#图册交付).
 
 ## Reproduce the figure in Python
 

@@ -2,11 +2,11 @@
 
 [English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [示例图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
-用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留图内标注与组色，另附独立图注。
+用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留图内标注与组色，大写面板编号独立显示，说明性图注单独存文件。
 
 <img src="docs/study_B5.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
-模拟数据，每组 48 人。 [源码](examples/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
+[模拟数据与源码](examples/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
 
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
@@ -26,7 +26,7 @@
 https://github.com/LeiGuo0812/clean-research-figures/tree/main/skills/clean-research-figures
 ```
 
-也可将 [技能目录](skills/clean-research-figures) 整体复制到项目的 `.agents/skills/` 或个人的 `~/.agents/skills/`。安装后若未识别，重启 Codex。
+也可将 [技能目录](skills/clean-research-figures) 整体复制到项目的 `.agents/skills/` 或个人的 `~/.agents/skills/`。在另一台电脑更新时，替换整个技能目录，并检查项目目录是否还有旧副本。安装后若未识别，重启 Codex。
 
 **绘图**　把文件名、分组和时间点换成自己的研究设置。
 
@@ -37,8 +37,17 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色
 左图画各周平均变化曲线。
 右图画第 12 周相对基线的个体变化分布。
 按 180 mm 宽排版，检查字号、图例遮挡和文字越界。
-核对缺失基线和缺访，标明各时点人数，附英文图注和可复现代码。
+核对缺失基线和缺访，标明各时点人数。保留图内图例，英文图注单独存文件，附可复现代码。
 ```
+
+## 图内标注与图注
+
+| 保留在图内 | 写入独立图注 |
+|---|---|
+| A、B、C 编号，坐标轴与单位，必要的分组、条件和时间窗 | 图号、整图题名、研究背景和方法 |
+| 颜色与线型键、样本量、效应量、置信区间、统计标记 | 面板解释、结果解读、来源和补充说明 |
+
+解释点、线和颜色含义的完整句子放入图注文件。图中保留对应的符号和短标签。面板不另加标题。助手根据图元判断文字的用途，保留存疑标注并继续导出。单图默认另存同名 `.md`。多页图册只排图，按图号将全部说明性图注汇总到一个独立文件。合并后逐页核对。见[图册交付与检查](skills/clean-research-figures/references/legend.md#图册交付)。
 
 ## 用 Python 复现首页示例
 

@@ -123,8 +123,9 @@ def contrasts(ax, changes):
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0, pad=7)
     for x, label in [(-.10, "Week"), (1.40, "Estimate [95% CI]")]:
-        cf.key_label(ax.text(x, 1.04, label, transform=ax.transAxes,
-                             fontsize=7.3, ha="center", va="bottom"))
+        header = ax.text(x, 1.04, label, transform=ax.transAxes,
+                         fontsize=7.3, ha="center", va="bottom")
+        cf.mark_label(cf.key_label(header), "header")
     for i, d, m in zip(rows, delta, margin):
         ax.text(1.40, i, f"{d:.2f} [{d-m:.2f}, {d+m:.2f}]".replace("-", "−"),
                 transform=ax.get_yaxis_transform(), ha="center", va="center",

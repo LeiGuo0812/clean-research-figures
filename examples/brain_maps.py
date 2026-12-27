@@ -125,7 +125,8 @@ def render(out, *, reverse=False):
         y = .989 - row * .50
         cmap = cf.neuro_cmap(code, reverse=reverse)
         cf.panel(fig, chr(65 + i), x, y)
-        cf.key_label(fig.text(x + .224, y - .003, cmap.name, va="top", ha="right", fontsize=9))
+        key = fig.text(x + .224, y - .003, cmap.name, va="top", ha="right", fontsize=9)
+        cf.mark_label(cf.key_label(key), "key")
         ax = fig.add_axes([x, y - .389, .225, .336])
         ax.imshow(colorize(cmap, *projection), interpolation="antialiased")
         ax.set_axis_off()

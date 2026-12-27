@@ -19,6 +19,9 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeN
 from cycler import cycler
 import cleanfig_layout as _layout
 from cleanfig_layout import LayoutError, movable
+from cleanfig_text import (_caption, _containers, _note, _separate,
+                           mark_label, text_issues, write_captions)
+from cleanfig_book import check_book
 
 PREFERRED_PALETTES = ("B5", "B7", "B11")
 PREFERRED_NEURO = ("G03", "G04")
@@ -809,7 +812,7 @@ def typography(fig):
             key_label(text)
     return fig
 
-def _review(fig):
+def _review(fig, *, exporting=False):
     """Check tagged panel IDs and structural titles. Return a partial review list.
 
     Axis names, ticks, colorbar labels and panel letters require a separate check.
@@ -817,28 +820,29 @@ def _review(fig):
     """
     typography(fig)
     fig.canvas.draw()
-    panels=[a.get_text() for a in fig.texts if (a.get_gid() or "").startswith("clean-panel-")]
+    parts=list(_containers(fig))
+    panels=[a.get_text() for part in parts for a in part.texts if (a.get_gid() or "").startswith("clean-panel-")]
     if len(set(panels))!=len(panels):
         raise ValueError("Duplicated panel identifier")
-    title=getattr(fig,"_suptitle",None)
-    if title is not None and title.get_visible() and title.get_text().strip():
+    titles=[getattr(part,"_suptitle",None) for part in parts]
+    if not exporting and any(t is not None and t.get_visible() and t.get_text().strip() for t in titles):
         raise ValueError(
             "Keep all data and decoding text from the figure title verbatim near "
-            "the relevant marks. Move only a redundant heading off the canvas "
+            "the relevant marks. Move the heading off the canvas "
             "before clearing the title."
         )
-    review=[a.get_text() for a in fig.texts if a.get_visible() and a.get_text().strip()
+    review=[a.get_text() for part in parts for a in part.texts if a.get_visible() and a.get_text().strip()
             and not (a.get_gid() or "").startswith("clean-panel-")]
-    for key in fig.legends:
+    for key in (legend for part in parts for legend in part.legends):
         review.extend(a.get_text() for a in [key.get_title(), *key.get_texts()] if a.get_visible() and a.get_text().strip())
     for ax in _axes(fig):
         titles=[ax.get_title(loc=loc).strip() for loc in ("left","center","right")]
         if any(titles):
-            if getattr(ax,"_colorbar",None) is None:
+            if not exporting and getattr(ax,"_colorbar",None) is None:
                 raise ValueError(
                     "Preserve conditions, variables, times, electrodes, units and statistics "
                     "from axes titles verbatim on the plot with text() or annotate(). "
-                    "Remove only redundant panel names after checking the labels."
+                    "Keep panel names off the canvas after relocating their reading aids."
                 )
             review.extend(s for s in titles if s)
         review.extend(a.get_text() for a in ax.texts if a.get_visible() and a.get_text().strip())
@@ -869,8 +873,9 @@ def auto_layout(fig, *, width_mm=None, min_pt=None, grow=False, strict=True):
 def check(fig, *, strict=False, width_mm=None, min_pt=None):
     """Retain the legacy label list and also check the rendered geometry."""
     review = _review(fig)
-    report = _layout._measure(fig, width_mm=width_mm, min_pt=min_pt)[0]
+    report, _, renderer = _layout._measure(fig, width_mm=width_mm, min_pt=min_pt)
     _layout.notify(report, strict)
+    _note(text_issues(fig, _renderer=renderer))
     return review
 
 
@@ -878,20 +883,25 @@ def export(fig, base, caption, *, dpi=450, svg=True, layout="auto",
            width_mm=None, min_pt=None, grow=False):
     """Write PNG, PDF, editable-text SVG and a UTF-8 caption. Supply source code separately."""
     base=Path(base)
-    if not isinstance(caption,str) or not caption.strip():
-        raise ValueError("Supply a separate caption")
+    caption = _caption(caption)
     if base.suffix.lower() in {".png",".pdf",".svg",".md"}:
         base=base.with_suffix("")
+    with _separate(fig, caption) as separate:
+        return _write_figure(fig, base, separate, dpi, svg, layout, width_mm, min_pt, grow)
+
+
+def _write_figure(fig, base, caption, dpi, svg, layout, width_mm, min_pt, grow):
+    review = _review(fig, exporting=True)
     if layout == "auto":
-        report=auto_layout(fig, width_mm=width_mm, min_pt=min_pt, grow=grow)
-        _layout.notify(report, True)
-        review=_review(fig)
+        report = _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow, strict=True)
+        review = _review(fig, exporting=True)
     elif layout == "check":
         if width_mm is not None or grow:
             raise ValueError("Use automatic layout to change the requested dimensions.")
-        review=check(fig, strict=True, min_pt=min_pt)
+        report = _layout._measure(fig, min_pt=min_pt)[0]
     else:
         raise ValueError("Choose layout='auto' or 'check'.")
+    _layout.notify(report, True)
     base.parent.mkdir(parents=True,exist_ok=True)
     with mpl.rc_context({"svg.fonttype":"none", "svg.image_inline":True}):
         for ext in ("png","pdf")+(("svg",) if svg else ()):

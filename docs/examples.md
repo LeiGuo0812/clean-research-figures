@@ -2,9 +2,9 @@
 
 [中文首页](../README.md) · [English](README.en.md) · [Python 脚本 / Scripts](../examples/)
 
-点击预览看原图。统计观测和脑图数值为模拟数据，脑表面与分区来自公开模板和图谱。
+点击预览看原图。每幅图通过「独立图注」链接打开说明文件。统计观测和脑图数值为模拟数据，脑表面与分区来自公开模板和图谱。
 
-Select a preview for the full image. Measurements are simulated. Brain surfaces and labels come from published templates and atlases.
+Select a preview for the full image or open the separate caption file. Measurements are simulated. Brain surfaces and labels come from published templates and atlases.
 
 ## 配色总览 · Palette guides
 
@@ -32,11 +32,11 @@ python examples/atlas_colors.py
 
 | 预览 · Preview | 图件与源码 · Files |
 | --- | --- |
-| <a href="study_B5.png"><img src="study_B5.png" width="320" alt="随访与脑电"></a> | **随访与脑电 · Longitudinal study and ERP**<br>[study.py](../examples/study.py) · [PDF](study_B5.pdf) · [SVG](study_B5.svg) · [85 mm SVG](study_B5_85mm.svg) · [图注 / Caption](study_B5.md)<br>图 A 的末次均值保留一位小数，图 D 用未取整的均值计算差值。 |
-| <a href="palettes.png"><img src="palettes.png" width="320" alt="三套双组首选配色"></a> | **双组首选配色 · Two-group comparisons**<br>[palettes.py](../examples/palettes.py) · [PDF](palettes.pdf) · [SVG](palettes.svg) · [图注 / Caption](palettes.md)<br>[23 套分类原色 / All swatches · SVG](selected_palettes.svg) · [23 套角色映射 / Role assignments · CSV](role_assignments.csv) |
-| <a href="continuous.png"><img src="continuous.png" width="320" alt="强度、差值、周期和双变量"></a> | **连续变量 · Continuous scales**<br>[continuous.py](../examples/continuous.py) · [PDF](continuous.pdf) · [SVG](continuous.svg) · [图注 / Caption](continuous.md)<br>13 套首选 / Preferred scales · [PNG](continuous_palettes.png) · [SVG](continuous_palettes.svg)<br>[同图比较与文献 / Comparisons and sources · PDF](continuous_atlas.pdf) |
-| <a href="connectivity.png"><img src="connectivity.png" width="320" alt="信号与相关矩阵"></a> | **脑信号与相关矩阵 · Signals and correlations**<br>[connectivity.py](../examples/connectivity.py) · [PDF](connectivity.pdf) · [SVG](connectivity.svg) · [图注 / Caption](connectivity.md) |
-| <a href="atlas_colors.png"><img src="atlas_colors.png" width="320" alt="九套标准图谱色表"></a> | **九套图谱原色 · Original atlas colors**<br>[atlas_colors.py](../examples/atlas_colors.py) · [PDF](atlas_colors.pdf) · [SVG](atlas_colors.svg) · [图注 / Caption](atlas_colors.md)<br>[349 个标签 / Atlas labels · CSV](atlas_colors.csv) |
+| <a href="study_B5.png"><img src="study_B5.png" width="320" alt="随访与脑电"></a> | **随访与脑电 · Longitudinal study and ERP**<br>[study.py](../examples/study.py) · [PDF](study_B5.pdf) · [SVG](study_B5.svg) · [85 mm SVG](study_B5_85mm.svg) · [独立图注 / Caption](study_B5.md)<br>图 A 的末次均值保留一位小数，图 D 用未取整的均值计算差值。 |
+| <a href="palettes.png"><img src="palettes.png" width="320" alt="三套双组首选配色"></a> | **双组首选配色 · Two-group comparisons**<br>[palettes.py](../examples/palettes.py) · [PDF](palettes.pdf) · [SVG](palettes.svg) · [独立图注 / Caption](palettes.md)<br>[23 套分类原色 / All swatches · SVG](selected_palettes.svg) · [23 套角色映射 / Role assignments · CSV](role_assignments.csv) |
+| <a href="continuous.png"><img src="continuous.png" width="320" alt="强度、差值、周期和双变量"></a> | **连续变量 · Continuous scales**<br>[continuous.py](../examples/continuous.py) · [PDF](continuous.pdf) · [SVG](continuous.svg) · [独立图注 / Caption](continuous.md)<br>13 套首选 / Preferred scales · [PNG](continuous_palettes.png) · [SVG](continuous_palettes.svg)<br>[同图比较与文献 / Comparisons and sources · PDF](continuous_atlas.pdf) |
+| <a href="connectivity.png"><img src="connectivity.png" width="320" alt="信号与相关矩阵"></a> | **脑信号与相关矩阵 · Signals and correlations**<br>[connectivity.py](../examples/connectivity.py) · [PDF](connectivity.pdf) · [SVG](connectivity.svg) · [独立图注 / Caption](connectivity.md) |
+| <a href="atlas_colors.png"><img src="atlas_colors.png" width="320" alt="九套标准图谱色表"></a> | **九套图谱原色 · Original atlas colors**<br>[atlas_colors.py](../examples/atlas_colors.py) · [PDF](atlas_colors.pdf) · [SVG](atlas_colors.svg) · [独立图注 / Caption](atlas_colors.md)<br>[349 个标签 / Atlas labels · CSV](atlas_colors.csv) |
 
 使用相同模拟数据比较 23 套配色中的任意两套。色表保留原始顺序，CSV 按组列出干预与对照所用的原色位，编号从 1 开始。
 
@@ -51,11 +51,7 @@ python examples/study.py --palette CR01
 
 [![64 导联 P3 头皮地形图，标准刺激、目标刺激及配对差值共用色标](eeg_topomap.png)](eeg_topomap.png)
 
-64 名模拟参与者均接受两种刺激。图 A、B 分别显示标准和目标刺激后 300–500 ms 的平均电位，图 C 显示被试内差值（目标减标准）。三图共用 ±6 µV 色标，圈出 Pz。电极位置采用 BioSemi 64 模板。
-
-Simulated P3 window means for 64 paired participants, referenced to the 64-channel average. The panels show standard, target and target minus standard on one scale. The ring marks Pz.
-
-[eeg_topomap.py](../examples/eeg_topomap.py) · [PNG](eeg_topomap.png) · [PDF](eeg_topomap.pdf) · [SVG](eeg_topomap.svg) · [图注 / Caption](eeg_topomap.md) · [各电极均值 / Channel means · CSV](eeg_topomap.csv)
+[eeg_topomap.py](../examples/eeg_topomap.py) · [PNG](eeg_topomap.png) · [PDF](eeg_topomap.pdf) · [SVG](eeg_topomap.svg) · [独立图注 / Caption](eeg_topomap.md) · [各电极均值 / Channel means · CSV](eeg_topomap.csv)
 
 安装基础依赖后，另装 MNE 即可运行。无需下载脑电记录。<br>
 Install MNE alongside the base dependencies. No EEG recording is required.
@@ -69,10 +65,10 @@ python examples/eeg_topomap.py
 
 | 预览 · Preview | 图件与源码 · Files |
 | --- | --- |
-| <a href="brain_maps.png"><img src="brain_maps.png" width="320" alt="七套脑表面渐变"></a> | **七套连续色阶 · Brain gradients**<br>[brain_maps.py](../examples/brain_maps.py) · [PDF](brain_maps.pdf) · [SVG](brain_maps.svg) · [图注 / Caption](brain_maps.md) |
-| <a href="simplebrainplot.png"><img src="simplebrainplot.png" width="320" alt="SimpleBrainPlot 连续值"></a> | **脑区连续值 · SimpleBrainPlot**<br>[simplebrainplot.py](../examples/simplebrainplot.py) · [PDF](simplebrainplot.pdf) · [SVG](simplebrainplot.svg) · [图注 / Caption](simplebrainplot.md)<br>[数值与填色 / Values and fills · CSV](simplebrainplot.csv) · [原始色阶 / Source](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349) |
-| <a href="neuro_categories.png"><img src="neuro_categories.png" width="320" alt="十三套 Yeo 7 网络分类色"></a> | **七网络分类 · Yeo 7 networks**<br>[neuro_categories.py](../examples/neuro_categories.py) · [PDF](neuro_categories.pdf) · [SVG](neuro_categories.svg) · [图注 / Caption](neuro_categories.md)<br>[网络与色位 / Network assignments · CSV](neuro_categories.csv) · [固定映射 / Reviewed mappings](../skills/clean-research-figures/references/atlas.md#十三套入选分类色) |
-| <a href="neuro_parcels.png"><img src="neuro_parcels.png" width="320" alt="多脑区循环补色"></a> | **多脑区循环补色 · Repeated parcel colors**<br>[neuro_parcels.py](../examples/neuro_parcels.py) · [PDF](neuro_parcels.pdf) · [SVG](neuro_parcels.svg) · [图注 / Caption](neuro_parcels.md)<br>[脑区与色位 / Parcel assignments · CSV](neuro_parcels.csv) |
+| <a href="brain_maps.png"><img src="brain_maps.png" width="320" alt="七套脑表面渐变"></a> | **七套连续色阶 · Brain gradients**<br>[brain_maps.py](../examples/brain_maps.py) · [PDF](brain_maps.pdf) · [SVG](brain_maps.svg) · [独立图注 / Caption](brain_maps.md) |
+| <a href="simplebrainplot.png"><img src="simplebrainplot.png" width="320" alt="SimpleBrainPlot 连续值"></a> | **脑区连续值 · SimpleBrainPlot**<br>[simplebrainplot.py](../examples/simplebrainplot.py) · [PDF](simplebrainplot.pdf) · [SVG](simplebrainplot.svg) · [独立图注 / Caption](simplebrainplot.md)<br>[数值与填色 / Values and fills · CSV](simplebrainplot.csv) · [原始色阶 / Source](https://github.com/LeiGuo0812/pySimpleBrainPlot/blob/15861f485be1ada76a7b2d79eb5cde6817ade7aa/pySimpleBrainPlot/plotBrain.py#L338-L349) |
+| <a href="neuro_categories.png"><img src="neuro_categories.png" width="320" alt="十三套 Yeo 7 网络分类色"></a> | **七网络分类 · Yeo 7 networks**<br>[neuro_categories.py](../examples/neuro_categories.py) · [PDF](neuro_categories.pdf) · [SVG](neuro_categories.svg) · [独立图注 / Caption](neuro_categories.md)<br>[网络与色位 / Network assignments · CSV](neuro_categories.csv) · [固定映射 / Reviewed mappings](../skills/clean-research-figures/references/atlas.md#十三套入选分类色) |
+| <a href="neuro_parcels.png"><img src="neuro_parcels.png" width="320" alt="多脑区循环补色"></a> | **多脑区循环补色 · Repeated parcel colors**<br>[neuro_parcels.py](../examples/neuro_parcels.py) · [PDF](neuro_parcels.pdf) · [SVG](neuro_parcels.svg) · [独立图注 / Caption](neuro_parcels.md)<br>[脑区与色位 / Parcel assignments · CSV](neuro_parcels.csv) |
 
 **连续色阶 / Brain gradients**　无需准备标注文件。加 `--reverse` 可反向预览。<br>
 No annotation files are needed. Add `--reverse` to preview the reversed gradients.

@@ -52,7 +52,7 @@ def render(folder, out):
     height = 36 + row_height * len(palettes)
     fig = plt.figure(figsize=(9, height / 72), facecolor="white")
     for col, title in enumerate(["DK 34", "Schaefer 100", "Schaefer 400"]):
-        fig.text(
+        header = fig.text(
             0.304 + 0.276 * col,
             1 - 17 / height,
             title,
@@ -61,6 +61,7 @@ def render(folder, out):
             ha="center",
             va="center",
         )
+        cf.mark_label(header, "header")
     rows = []
     for i, (code, rec) in enumerate(palettes.items()):
         y = 1 - (32 + (i + 0.5) * row_height) / height

@@ -34,7 +34,8 @@ def render(annot, out):
     for i, (letter, label) in enumerate([("A", "Left lateral"), ("B", "Left medial")]):
         left = 0.015 + i * 0.50
         cf.panel(fig, letter, left, 0.979, size=12)
-        fig.text(left + 0.233, 0.95, label, ha="center", va="center", weight="bold", fontsize=11)
+        view_label = fig.text(left + 0.233, 0.95, label, ha="center", va="center", weight="bold", fontsize=11)
+        cf.mark_label(view_label, "location")
         view = project(ids, medial=bool(i), parcel_count=len(names))
         ax = fig.add_axes([left, 0.229, 0.47, 0.685])
         ax.imshow(surface(view, colors, names), interpolation="none")

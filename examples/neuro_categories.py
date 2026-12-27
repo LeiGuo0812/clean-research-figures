@@ -115,7 +115,7 @@ def render(out, views):
     fig = plt.figure(figsize=(width / 72, height / 72), facecolor="white")
 
     def text(x, y, value, size=10, *, ha="left", ink="black", weight="bold"):
-        fig.text(
+        return fig.text(
             x / width,
             1 - y / height,
             value,
@@ -138,9 +138,9 @@ def render(out, views):
             )
         )
 
-    text(126, 17, "Left lateral", 12, ha="center")
-    text(311, 17, "Left medial", 12, ha="center")
-    text(422, 17, "Yeo 7", 12)
+    cf.mark_label(text(126, 17, "Left lateral", 12, ha="center"), "location")
+    cf.mark_label(text(311, 17, "Left medial", 12, ha="center"), "location")
+    cf.mark_label(text(422, 17, "Yeo 7", 12), "header")
     for j, (x, label) in enumerate(zip((12, 92, 206, 348, 561, 642, 729), labels)):
         text(x, height - 19, f"{j + 1}  {label}", 9.8)
     for i, (key, rec) in enumerate(palettes.items()):
