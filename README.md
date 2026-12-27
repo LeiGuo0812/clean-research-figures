@@ -154,7 +154,7 @@ bar.set_label("Risk ratio")
 
 ![五套配色在同一左半球的外侧面、内侧面与原始色值对照](docs/neuro_categories.png)
 
-K20 的边缘网络（5*）未分配，灰色代表遮罩。完整七网络可以用其余四套。K44 保留图中采样的 12 个 RGB，原图层透明度未知。[固定色位和取色出处](skills/clean-research-figures/references/atlas.md) · [完整色值](skills/clean-research-figures/scripts/neuro_category_palettes.json) · [PDF](docs/neuro_categories.pdf) · [SVG](docs/neuro_categories.svg) · [图注](docs/neuro_categories.md)
+K20 的边缘网络（5*）未分配，灰色代表遮罩。需要七个独立颜色时可以用其余四套。K20 开启循环时，边缘网络可复用第一个颜色，其余六个网络保留原映射。K44 保留图中采样的 12 个 RGB，原图层透明度未知。[固定色位和取色出处](skills/clean-research-figures/references/atlas.md) · [完整色值](skills/clean-research-figures/scripts/neuro_category_palettes.json) · [PDF](docs/neuro_categories.pdf) · [SVG](docs/neuro_categories.svg) · [图注](docs/neuro_categories.md)
 
 ```python
 # 按入选图的固定色位复现七网络
@@ -169,6 +169,25 @@ modules = cf.neuro_group_colors("K20", ["M1", "M2", "M3", "M4", "M5", "M6"])
 python -m pip install nilearn numba
 python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot --out outputs
 ```
+
+### 多脑区循环补色
+
+几十或几百个脑区可按固定顺序重复使用整套 K 色板。K44 的第 13 个、25 个色位复用第 1 个原色。先为全图谱建表，按需取半球或区域子集。与上图相同，A–E 对应五套入选色板。分区轮廓来自标签 ID，同色的分区可以属于不同网络。
+
+![五套色板在 DK 34、Schaefer 100 与 Schaefer 400 上的循环示例](docs/neuro_parcels.png)
+
+```python
+# 内置分区表。DK34 沿用试色时的固定脑区顺序。
+dk = cf.neuro_categories("DK34", palette="K01", cycle=True)
+s100 = cf.neuro_categories("Schaefer100_7", palette="K44", cycle=True)
+# 外部图谱。full_ids 为完整有序 ID 列表，包含左右半球，不含背景和缺失。
+def assign_parcels(full_ids):
+    return cf.neuro_group_colors("K44", full_ids, cycle=True)
+```
+
+[标签与色位对照表](docs/neuro_parcels.csv) · [PDF](docs/neuro_parcels.pdf) · [SVG](docs/neuro_parcels.svg) · [图注](docs/neuro_parcels.md) · [示例源码](examples/neuro_parcels.py)
+
+示例展示左半球外侧面，Schaefer 的数量指双侧总数。在同一目录放入 fsaverage5 的 `lh.aparc.annot` 和 [Schaefer 100、400 的 7 网络版左右半球标注文件](https://github.com/ThomasYeoLab/CBIG/tree/10858c07f8c7de85343be5d8b5ab3fac05efaf61/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/FreeSurfer5.3/fsaverage5/label)，沿用上面的依赖，运行 `python examples/neuro_parcels.py --labels 路径 --out outputs`。400 分区示例读取外部标注，未新增内置标准色表。
 
 ### 九套图谱原色
 

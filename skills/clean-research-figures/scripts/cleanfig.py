@@ -122,8 +122,21 @@ def _neuro_category_palette(code):
     return palettes[key]
 
 
-def neuro_group_colors(palette, labels):
-    """Bind a declared, complete group order to unaltered K colors once per project."""
+# Fixed parcel order from the reviewed DK34 maps. Never sort a cropped view again.
+_DK34_REVIEW_ORDER = (
+    "superiorfrontal", "rostralmiddlefrontal", "precuneus", "superiortemporal", "postcentral",
+    "precentral", "middletemporal", "lateraloccipital", "inferiorparietal", "supramarginal",
+    "medialorbitofrontal", "paracentral", "inferiortemporal", "superiorparietal", "lingual",
+    "caudalmiddlefrontal", "fusiform", "posteriorcingulate", "lateralorbitofrontal", "cuneus",
+    "isthmuscingulate", "parsopercularis", "rostralanteriorcingulate", "insula",
+    "parahippocampal", "parstriangularis", "caudalanteriorcingulate", "entorhinal",
+    "pericalcarine", "bankssts", "parsorbitalis", "temporalpole", "frontalpole",
+    "transversetemporal",
+)
+
+
+def neuro_group_colors(palette, labels, *, cycle=False):
+    """Bind the full ordered ID list once. With cycle=True, reuse exact K swatches."""
     colors = _neuro_category_palette(palette)["colors"]
     if isinstance(labels, (str, bytes, set, frozenset)):
         raise ValueError("Supply an ordered sequence of group IDs")
@@ -131,28 +144,37 @@ def neuro_group_colors(palette, labels):
     if (not names or any(label is None or not str(label).strip() for label in names)
             or len(set(names)) != len(names)):
         raise ValueError("Supply nonempty, unique group IDs")
-    if len(names) > len(colors):
+    if len(names) > len(colors) and not cycle:
         raise ValueError(f"{palette} has {len(colors)} colors for {len(names)} groups. "
-                         "Choose a larger palette or use separate panels.")
-    return dict(zip(names, colors))
+                         "Use cycle=True to reuse colors or choose a larger palette.")
+    return {name: colors[i % len(colors)] for i, name in enumerate(names)}
 
 
-def neuro_categories(atlas, labels=None, *, palette=None):
-    """Return official label colors, or explicitly reproduce a selected Yeo7 preview.
+def neuro_categories(atlas, labels=None, *, palette=None, cycle=False):
+    """Resolve labels using atlas colors or a selected K palette.
 
-    Never shift later labels to fill an omitted network. K20 has no Limbic
-    assignment. Only request a subset excluding Limbic when it is actually absent.
+    Opt in to cycling with a K palette. Build the full lookup before subsetting.
+    DK34 uses its reviewed order. Yeo7 keeps all reviewed assignments, including
+    the six assigned K20 colors. Only its unassigned slot can receive a repeat.
     """
     tables = neuro_atlases()
     if atlas not in tables:
         raise ValueError("Choose the matching atlas version from " + ", ".join(tables))
     colors = tables[atlas]["colors"]
-    if palette is not None:
-        if atlas != "Yeo7":
-            raise ValueError("The selected network mapping is defined only for Yeo7")
+    if cycle and palette is None:
+        raise ValueError("Choose a K palette to cycle. Omit cycle for atlas colors.")
+    if palette is not None and atlas == "Yeo7":
         rec = _neuro_category_palette(palette)
         colors = {label: None if index is None else rec["colors"][index-1]
                   for label, index in zip(colors, rec["yeo7_indices"], strict=True)}
+        if cycle and colors["Limbic"] is None:
+            colors["Limbic"] = rec["colors"][0]
+    elif palette is not None:
+        if not cycle:
+            raise ValueError("Use cycle=True to apply a K palette to this atlas.")
+        order = _DK34_REVIEW_ORDER if atlas == "DK34" else list(colors)
+        assigned = neuro_group_colors(palette, order, cycle=True)
+        colors = {name: assigned[name] for name in colors}
     if labels is None:
         labels = list(colors)
     if isinstance(labels, str):
@@ -162,7 +184,8 @@ def neuro_categories(atlas, labels=None, *, palette=None):
         if label not in colors:
             raise ValueError(f"{label!r} is absent from {atlas}. Verify label names and version.")
         if colors[label] is None:
-            raise ValueError(f"{palette} has no color for {label}. Choose a complete palette.")
+            raise ValueError(f"{palette} has no color for {label}. Use cycle=True to reuse "
+                             "the first color or choose a complete palette.")
         result[label] = colors[label]
     return result
 

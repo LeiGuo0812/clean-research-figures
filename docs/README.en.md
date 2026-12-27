@@ -84,7 +84,7 @@ For new maps with a free choice of colors, select K01, K17, K19, K20 or K44 acco
 
 ![Five palettes on the same left hemisphere, with original swatches](neuro_categories.png)
 
-Use `cf.neuro_categories("Yeo7", palette="K44")` for the seven fixed assignments, or `cf.neuro_group_colors("K20", ["M1", "M2", "M3"])` to bind custom categories in a stable study-wide order. K20 has six colors. The gray mask at Limbic (5*) indicates an unassigned network. For a complete seven-network map, choose one of the other four palettes. K44 retains 12 sampled RGB values with unknown original layer opacity.
+Use `cf.neuro_categories("Yeo7", palette="K44")` for the seven fixed assignments, or `cf.neuro_group_colors("K20", ["M1", "M2", "M3"])` to bind custom categories in a stable study-wide order. K20 has six colors. The gray mask at Limbic (5*) indicates an unassigned network. For seven distinct colors, choose one of the other four palettes. With K20 and `cycle=True`, Limbic reuses the first color and the other six assignments stay fixed. K44 retains 12 sampled RGB values with unknown original layer opacity.
 
 [Source values and provenance](../skills/clean-research-figures/scripts/neuro_category_palettes.json) · [Example](../examples/neuro_categories.py) · [PDF](neuro_categories.pdf) · [SVG](neuro_categories.svg) · [Caption](neuro_categories.md)
 
@@ -93,6 +93,18 @@ To reproduce the comparison, install `nilearn` and `numba`, then supply the left
 ```bash
 python examples/neuro_categories.py --annot fsaverage5/label/lh.Yeo2011_7Networks_N1000.annot --out outputs
 ```
+
+### Reuse swatches for large parcellations
+
+Use `cf.neuro_categories("Schaefer100_7", palette="K44", cycle=True)` for a built-in atlas or `cf.neuro_group_colors("K44", full_ids, cycle=True)` for an external ordered list of valid parcel IDs. Bind the full list once before selecting views or hemispheres. DK34 retains the reviewed parcel order. All five palettes reuse exact swatches. Draw boundaries from parcel IDs and provide a label key because repeated colors can span different networks.
+
+![Five palettes on the left lateral surface for three atlas resolutions](neuro_parcels.png)
+
+[Label table](neuro_parcels.csv) · [PDF](neuro_parcels.pdf) · [SVG](neuro_parcels.svg) · [Caption](neuro_parcels.md) · [Example](../examples/neuro_parcels.py)
+
+Place fsaverage5 `lh.aparc.annot` and both hemispheres of the [Schaefer 100 and 400 annotations in 7-network order](https://github.com/ThomasYeoLab/CBIG/tree/10858c07f8c7de85343be5d8b5ab3fac05efaf61/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/FreeSurfer5.3/fsaverage5/label) in one directory. Run `python examples/neuro_parcels.py --labels path/to/labels --out outputs` with the dependencies above. The Schaefer counts include both hemispheres. The 400-parcel example reads external labels.
+
+### Original atlas colors
 
 Use `cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])` for an exact atlas label lookup. The [nine reference tables](../skills/clean-research-figures/references/atlas.md) include 349 labels. [Color key](atlas_colors.svg) · [Source table](atlas_colors.csv) · [Example](../examples/atlas_colors.py)
 

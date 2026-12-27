@@ -50,7 +50,7 @@ def winners(vertices, mesh, parent, nx, ny):
     return src
 
 
-def project(labels, medial=False):
+def project(labels, medial=False, *, parcel_count=None):
     surf = fetch_surf_fsaverage("fsaverage5")
     xyz, F = nib.load(surf.pial_left).agg_data()
     points, mesh, field = bm.subdivide(xyz.astype(float), F.astype(int), np.zeros(len(xyz)))
@@ -73,15 +73,17 @@ def project(labels, medial=False):
     depth, _, shade = raster(vertices, mesh, field, light, nx, ny)
     src = winners(vertices, mesh, F.astype(np.int64), nx, ny)
     assert np.array_equal(src < 0, depth == -1000)
-    values = labels[src].astype("uint8")
-    values[src < 0] = 8
+    values = labels[src].astype(np.int32)
+    values[src < 0] = 8 if parcel_count is None else parcel_count + 1
     delta = np.clip(nd.maximum_filter(depth, size=45) - depth, 0, 10.5)
     ambient = nd.gaussian_filter(np.clip(1 - delta / 10.5, 0, 1), sigma=9)
     illum = np.clip(0.655 + 0.285 * shade + 0.093 * ambient, 0, 1)
     edges = nd.maximum_filter(values, 3) != nd.minimum_filter(values, 3)
-    dist = nd.distance_transform_edt(~edges)
-    positions = nd.maximum_position(dist, labels=values, index=range(1, 8))
-    xy = np.array([(x / nx, y / ny, dist[y, x] / nx) for y, x in positions])
+    xy = None
+    if parcel_count is None:
+        dist = nd.distance_transform_edt(~edges)
+        positions = nd.maximum_position(dist, labels=values, index=range(1, 8))
+        xy = np.array([(x / nx, y / ny, dist[y, x] / nx) for y, x in positions])
     return {
         "values": values,
         "light": np.rint(illum * 255).astype("uint8"),
@@ -90,14 +92,16 @@ def project(labels, medial=False):
     }
 
 
-def surface(mp, mapping):
+def surface(mp, mapping, names=None):
     masked = "#E1E5E9"
-    colors = [masked] + [mapping.get(n, masked) for n in cf.neuro_categories("Yeo7")] + ["#FFFFFF"]
+    if names is None:
+        names = list(cf.neuro_categories("Yeo7"))
+    colors = [masked] + [mapping.get(n, masked) for n in names] + ["#FFFFFF"]
     lut = np.array([[int(c[i : i + 2], 16) for i in (1, 3, 5)] for c in colors], np.float32)
     pixels = lut[mp["values"]]
     pixels *= ((mp["light"] / 255 * 0.78 + 0.22)[..., None]).astype("float32")
     pixels[mp["edges"]] = pixels[mp["edges"]] * 0.52 + 255 * 0.48
-    pixels[mp["values"] == 8] = 255
+    pixels[mp["values"] == len(names) + 1] = 255
     return np.rint(pixels.reshape(660, 2, 900, 2, 3).mean((1, 3))).astype("uint8")
 
 

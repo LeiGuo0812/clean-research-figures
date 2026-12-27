@@ -84,6 +84,48 @@ class SelectedBrainColors(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cf.neuro_group_colors("K01", labels)
 
+    def test_large_custom_region_lists_cycle_only_original_swatches(self):
+        for code, raw in RAW.items():
+            palette = ["#" + s for s in raw.split()]
+            for n in (34, 100, 400):
+                ids = [f"region-{j}" for j in range(n, 0, -1)]
+                actual = cf.neuro_group_colors(code, ids, cycle=True)
+                self.assertEqual(list(actual), ids)
+                self.assertEqual(
+                    list(actual.values()), [palette[i % len(palette)] for i in range(n)]
+                )
+        with self.assertRaises(ValueError):
+            cf.neuro_group_colors("K01", ["a", "a"], cycle=True)
+
+    def test_atlas_subsets_do_not_restart_the_cycle(self):
+        for atlas in ("Schaefer100_7", "Schaefer100_17", "Yeo17", "NETTE32"):
+            original = cf.neuro_categories(atlas)
+            labels = list(original)
+            selected = [labels[-1], labels[len(labels) // 2], labels[1]]
+            full = cf.neuro_categories(atlas, palette="K44", cycle=True)
+            partial = cf.neuro_categories(atlas, selected, palette="K44", cycle=True)
+            self.assertEqual(list(partial), selected)
+            self.assertEqual(partial, {k: full[k] for k in selected})
+            for i, label in enumerate(labels):
+                self.assertEqual(full[label], "#" + RAW["K44"].split()[i % 12])
+            self.assertEqual(cf.neuro_categories(atlas), original)
+        for params in ({"cycle": True}, {"cycle": True, "palette": "K17", "labels": "unknown"}):
+            with self.assertRaises(ValueError):
+                cf.neuro_categories("DK34", **params)
+
+    def test_dk34_uses_the_reviewed_parcel_order(self):
+        labels = ["superiorfrontal", "rostralmiddlefrontal", "lateraloccipital", "bankssts"]
+        actual = cf.neuro_categories("DK34", labels, palette="K01", cycle=True)
+        self.assertEqual(list(actual.values()), ["#64769F", "#A97DB0", "#64769F", "#A97DB0"])
+
+    def test_yeo7_cycle_only_fills_the_unassigned_slot(self):
+        for code in RAW:
+            actual = cf.neuro_categories("Yeo7", palette=code, cycle=True)
+            self.assertEqual(list(actual), LABELS)
+            if code == "K20":
+                self.assertEqual(actual.pop("Limbic"), "#073B4C")
+            self.assertEqual(actual, cf.neuro_categories("Yeo7", list(actual), palette=code))
+
     def test_invalid_palettes_and_labels(self):
         for atlas, label, palette in [
             ("Yeo17", None, "K17"),
