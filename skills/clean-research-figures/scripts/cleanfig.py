@@ -294,14 +294,16 @@ def blind_eeg_colors(code="H"):
     return dict(zip(keys, original[code.upper()]))
 
 def group_text(fig, theme):
-    """Choose the original color or pure black for small labels. Keep all data marks."""
+    """Return (artist, suggested ink) pairs without changing colors or opacity."""
     shades = {c.lower(): label_ink(c) for c in theme.c}
+    suggestions = []
     for text in fig.findobj(Text):
         if not text.get_text() or not mpl.colors.is_color_like(text.get_color()):
             continue
         key = mpl.colors.to_hex(text.get_color())
-        if key in shades and text.get_fontsize()<14:
-            text.set_color(shades[key])
+        if key in shades and text.get_fontsize() < 14 and shades[key].lower() != key:
+            suggestions.append((text, shades[key]))
+    return suggestions
 
 @dataclass(frozen=True)
 class Theme:
@@ -581,14 +583,10 @@ def key_label(text):
     return text
 
 def typography(fig):
-    """Finalize axis, tick, legend and color-scale type after custom labels are set."""
-    black = "#000000"
+    """Apply type size and weight only. style() supplies black defaults for new figures."""
     for ax in _axes(fig):
         if not ax.axison or not ax.get_visible():
             continue
-        for spine in ax.spines.values():
-            spine.set_edgecolor(black)
-        ax.tick_params(which="both", color=black)
         for axis in (ax.xaxis, ax.yaxis):
             for text in (axis.label, axis.get_offset_text(), *axis.get_ticklabels(which="both")):
                 key_label(text)
@@ -599,19 +597,6 @@ def typography(fig):
     for key in fig.findobj(Legend):
         for text in [key.get_title(), *key.get_texts()]:
             key_label(text)
-    # Neutral text uses solid black. Preserve colored data keys, white reverse
-    # type and the intentionally lighter non-text marks (CI bands, grids).
-    for text in fig.findobj(Text):
-        color = text.get_color()
-        if not mpl.colors.is_color_like(color):
-            continue
-        r, g, b, alpha = mpl.colors.to_rgba(color)
-        neutral = (max(r,g,b)-min(r,g,b) < .035 or
-                   mpl.colors.to_hex(color) in ("#596570", "#222936", "#142332"))
-        if alpha and max(r,g,b) < .99 and neutral:
-            text.set_color(black)
-            if text.get_alpha() is not None:
-                text.set_alpha(1)
     return fig
 
 def check(fig):
@@ -658,6 +643,6 @@ def export(fig, base, caption, *, dpi=450, svg=True):
     base.parent.mkdir(parents=True,exist_ok=True)
     with mpl.rc_context({"svg.fonttype":"none", "svg.image_inline":True}):
         for ext in ("png","pdf")+(("svg",) if svg else ()):
-            fig.savefig(str(base)+"."+ext, format=ext, dpi=dpi, facecolor="white",transparent=False)
+            fig.savefig(str(base)+"."+ext, format=ext, dpi=dpi, facecolor="auto", edgecolor="auto", transparent=False)
     Path(str(base)+".md").write_text(caption.strip()+"\n",encoding="utf-8")
     return review
