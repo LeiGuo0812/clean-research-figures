@@ -41,7 +41,7 @@
 N/G 连续色阶先按原始 sRGB 锚点等距线性插值至 4096 个样点，再按 D65 白点计算 CIELAB 明度 L*。令 `d = max(52 − L*, 0)`，对明度增加 `0.52 × d² / (d + 5)`，保持 a*、b*，转回 sRGB 后量化至 8 位，按需倒序。JSON 中的锚点用于离散分级、插值和文献溯源。连续绘图时始终使用完成明度变换的色阶。N/G 系列跨语言可直接导出 `cf.neuro_cmap("N03")(np.arange(4096), bytes=True)[:, :3]`。
 
 - 有符号差值默认负蓝正红。指定 G08 时用 `cmap=cf.neuro_cmap("G08")` 和 `norm=cf.signed_norm(field1, field2)`，共用对称色限。G08 反向后负紫、零白、正黄，图注同步说明。用于有实际中点的其他指标时，显式设置该中点。白色有数值含义，缺失值用掩膜或另设颜色。
-- 需要原始分级时用 `cf.neuro_cmap("G07", discrete=True)`，配合实际分箱边界和 `BoundaryNorm`。按编号要求渐变时保持默认连续形式。无序标签用离散类别键，组别的亮暗规则不改变数值场方向。
+- 需要原始分级时用 `cf.neuro_cmap("G07", discrete=True)`，配合实际分箱边界和 `BoundaryNorm`。按编号要求渐变时保持默认连续形式。无序标签用离散类别键。
 
 ### SimpleBrainPlot 脑区连续色
 
