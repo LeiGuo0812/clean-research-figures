@@ -25,6 +25,8 @@ D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 �
 
 ## 兼容旧图的配色
 
+普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场继续使用 `neural_maps=True`。
+
 | 方案 | 类别 1 | 类别 2 | 类别 3 | 有符号连续场 | 非负强度 |
 |---|---|---|---|---|---|
 | contrast | #4575B4 | #D73027 | #555555 | #235896 → #FAFAFA → #BC2523 | Blues |
@@ -73,7 +75,7 @@ P6 的六个分类色取自 [ColorBrewer Dark2](https://colorbrewer2.org/?n=6&sc
 
 ## Python
 
-依赖 Matplotlib 3.7+ 和 NumPy。把本 skill 的 scripts 加到绘图项目导入路径，或随复现代码附上同一目录内的 cleanfig.py、palettes.json、bio_palettes.json 和 neuro_palettes.json。下例假定已提供名为 df 的表格及核对后的 caption。
+依赖 Matplotlib 3.7+ 和 NumPy。把本 skill 的 scripts 加到绘图项目导入路径，或随复现代码附上同一目录内的 cleanfig.py、palettes.json、bio_palettes.json、neuro_palettes.json 和 continuous_palettes.json。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
 
 ```python
 import matplotlib as mpl

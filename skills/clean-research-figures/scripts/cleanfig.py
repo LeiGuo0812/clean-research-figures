@@ -16,6 +16,12 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeN
 from cycler import cycler
 
 PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
+PREFERRED_CONTINUOUS = {
+    "seq": ("S01", "S03", "S06", "S08", "S13"),
+    "div": ("V01", "V08", "V12"),
+    "cyc": ("C01", "C05"),
+    "bi": ("X04", "X05", "X06"),
+}
 _PALETTE_ALIASES = {"D": "contrast", "H": "soft"}
 
 def palettes():
@@ -59,6 +65,163 @@ def neuro_cmap(code, *, discrete=False, reverse=False):
         cmap = ListedColormap(np.rint(lut) / 255, name=key)
     return cmap.reversed() if reverse else cmap
 
+def continuous_palettes(*, preferred_only=False):
+    """List all published scales, or the selected subset in presentation order."""
+    table = json.loads(Path(__file__).with_name("continuous_palettes.json").read_text(encoding="utf-8"))
+    if preferred_only:
+        return {key: table[key] for keys in PREFERRED_CONTINUOUS.values() for key in keys}
+    return table
+
+
+class _FiniteNorm(mpl.colors.Normalize):
+    """Keep original masks and nonfinite values missing even on direct mapping."""
+    @staticmethod
+    def process_value(value):
+        data, scalar = mpl.colors.Normalize.process_value(value)
+        return np.ma.masked_invalid(data, copy=False), scalar
+
+
+class _FiniteDivergingNorm(TwoSlopeNorm, _FiniteNorm):
+    """Apply the same missing-value handling before interpolating each side."""
+
+
+class _PeriodicNorm(_FiniteNorm):
+    """Wrap a periodic variable, keeping both endpoints available to a colorbar."""
+    def __call__(self, value, clip=None):
+        t = super().__call__(value, clip=False)
+        with np.errstate(invalid="ignore"):
+            wrapped = np.ma.where(t == 1, 1., t % 1.)
+        return wrapped[()] if wrapped.ndim == 0 else wrapped
+
+
+def _record(code, kind):
+    key = str(code).strip().upper()
+    reverse = key.endswith("_R")
+    key = key.removesuffix("_R")
+    entries = continuous_palettes()
+    if key not in entries or entries[key]["kind"] != kind:
+        choices = [k for k, v in entries.items() if v["kind"] == kind]
+        raise ValueError(f"{code} is incompatible with {kind}. Choose " + ", ".join(choices))
+    return key, entries[key]["colors"], reverse
+
+
+def _gradient(palette, family, reverse=False):
+    code, colors, suffix = _record(palette, family)
+    # Include every anchor exactly, including the central reference.
+    cmap = LinearSegmentedColormap.from_list(code, colors, N=1+256*(len(colors)-1))
+    return cmap.reversed() if suffix or reverse else cmap
+
+
+def continuous_scale(kind, *fields, theme=None, palette=None, limits=None,
+                     center=None, period=None, origin=0., reverse=False, bad="#BFBFBF"):
+    """Return cmap and norm for ** expansion in Matplotlib plotting calls.
+
+    Choose the scale from the variable definition. Supply all comparable fields
+    together or pass fixed limits. For cyc, supply a period in the same units.
+    """
+    families = {"seq":"seq", "log":"seq", "div":"div", "ratio":"div", "cyc":"cyc"}
+    if kind not in families:
+        raise ValueError("Choose seq, log, div, ratio or cyc. Use bivariate_colors for two variables.")
+    family = families[kind]
+    if family != "div" and center is not None:
+        raise ValueError("Only div and ratio have a reference center")
+    if kind != "cyc" and (period is not None or origin != 0):
+        raise ValueError("Only cyc uses period or origin")
+    if palette is None and (theme is None or family == "cyc"):
+        palette = PREFERRED_CONTINUOUS[family][0]
+    if palette is not None:
+        cmap = _gradient(palette, family, reverse)
+    else:
+        if not isinstance(theme, Theme):
+            with mpl.rc_context():
+                theme = style(theme)
+        cmap = getattr(theme, family)
+        if reverse:
+            cmap = cmap.reversed()
+    cmap = cmap.with_extremes(bad=bad)
+    log = kind in ("log","ratio")
+    if kind == "cyc":
+        if limits is not None or period is None or not np.isfinite([period, origin]).all() or period <= 0:
+            raise ValueError("Set a finite origin and positive period for one cycle, omitting limits")
+        norm = _PeriodicNorm(vmin=origin, vmax=origin + period)
+        return dict(cmap=cmap, norm=norm)
+
+    lo, hi = np.inf, -np.inf
+    for field in fields:
+        data = np.ma.masked_invalid(np.ma.asarray(field, dtype=float)).compressed()
+        if data.size:
+            lo, hi = min(lo, data.min()), max(hi, data.max())
+    if log and lo <= 0:
+        raise ValueError("Logarithms and raw ratios require positive data")
+    if kind == "div":
+        center = 0. if center is None else float(center)
+    if kind == "ratio":
+        center = 1. if center is None else float(center)
+        if center <= 0:
+            raise ValueError("The reference ratio must be positive")
+    if center is not None and not np.isfinite(center):
+        raise ValueError("The reference must be finite")
+    if limits is not None:
+        lo, hi = map(float, limits)
+    elif not np.isfinite([lo,hi]).all():
+        raise ValueError("Supply a finite field or limits")
+    elif kind == "div":
+        span = max(abs(lo-center), abs(hi-center))
+        lo, hi = center-span, center+span
+    elif kind == "ratio":
+        span = max(center/lo, hi/center)
+        lo, hi = center/span, center*span
+    if not np.isfinite([lo,hi]).all() or hi <= lo or (log and lo <= 0):
+        raise ValueError("Choose finite increasing limits, positive for log scales. Constant data need fixed limits.")
+    if kind == "ratio" and not np.isclose(np.log(center)-np.log(lo), np.log(hi)-np.log(center)):
+        raise ValueError("Ratio limits must be reciprocal about the reference, e.g. (0.25, 4)")
+    if kind == "div":
+        if not lo < center < hi:
+            raise ValueError("Diverging limits must straddle the reference")
+        norm = _FiniteDivergingNorm(vmin=lo, vcenter=center, vmax=hi)
+    elif log:
+        norm = mpl.colors.LogNorm(vmin=lo, vmax=hi)
+    else:
+        norm = _FiniteNorm(vmin=lo, vmax=hi)
+    return dict(cmap=cmap, norm=norm)
+
+
+def bivariate_colors(x, y, *, palette=None, x_edges, y_edges, reverse_x=False,
+                     reverse_y=False, bad="#BFBFBF"):
+    """Return RGBA values from the published matrix, rows y and columns x.
+
+    Bins include the left edge and exclude the right, except for the last bin.
+    Missing, masked or out-of-range pairs get the bad color.
+    With no explicit palette, use the first selected matrix fitting both axes.
+    """
+    if palette is None:
+        table = continuous_palettes(preferred_only=True)
+        for code in PREFERRED_CONTINUOUS["bi"]:
+            rows, cols = np.shape(table[code]["colors"])
+            if np.shape(x_edges) == (cols+1,) and np.shape(y_edges) == (rows+1,):
+                palette = code
+                break
+        else:
+            raise ValueError("Choose 3x3, 4x4 or 5x5 bins, with one more edge than bins on each axis.")
+    _, colors, both = _record(palette, "bi")
+    grid = np.asarray([mpl.colors.to_rgba_array(row) for row in colors])
+    if reverse_x or both:
+        grid = grid[:, ::-1]
+    if reverse_y or both:
+        grid = grid[::-1]
+
+    def bins(vals, edges, size):
+        v = np.ma.asarray(vals, dtype=float).filled(np.nan)
+        b = np.asarray(edges, dtype=float)
+        if b.shape != (size+1,) or not np.isfinite(b).all() or np.any(np.diff(b) <= 0):
+            raise ValueError(f"Expected {size+1} finite, strictly increasing bin edges")
+        valid = np.isfinite(v) & (v >= b[0]) & (v <= b[-1])
+        return np.searchsorted(b[1:-1], v, side="right"), valid
+    ix, vx = bins(x, x_edges, grid.shape[1])
+    iy, vy = bins(y, y_edges, grid.shape[0])
+    return np.where((vx & vy)[...,None], grid[iy,ix], mpl.colors.to_rgba(bad))
+
+
 def label_ink(color, minimum=4.5):
     """Use a darker shade for small category text on white, retaining the mark's hue."""
     rgb = np.array(mpl.colors.to_rgb(color))
@@ -92,8 +255,8 @@ class Theme:
     markers: tuple = ("o","s","^","D","v","P")
     lw: float = 1.38
 
-def style(name=PREFERRED_PALETTES[0], *, neural_maps=False):
-    """Select a raw palette. Bind comparisons with group_styles, never by plot order."""
+def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
+    """Select categories separately from numeric maps. Use theme_scales for legacy ramps."""
     name = _PALETTE_ALIASES.get(str(name).upper(), name)
     colors = {
         "contrast": ("#4575b4","#d73027","#555555","#1b9587","#b07812","#8856a7"),
@@ -113,15 +276,29 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False):
         else:
             raise ValueError("Choose D (contrast), H (soft), neuro, P1–P6 or B1–B12. "
                              "For N/G brain gradients use neuro_cmap(code).")
-    div = mpl.colormaps["RdBu_r"]
-    if not neural_maps and name != "neuro":
-        stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
-                 else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
-        div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
-    ramp = option["seq"] if option else ("BuPu" if name=="soft" else "Blues")
-    seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
-           if isinstance(ramp,list) else mpl.colormaps[ramp])
+    neural = neural_maps or name == "neuro"
+    if neural or theme_scales:
+        ramp = option["seq"] if option else ("BuPu" if name=="soft" else "Blues")
+        custom_seq = isinstance(ramp, list)
+        seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
+               if custom_seq else mpl.colormaps[ramp])
+        div = mpl.colormaps["RdBu_r"]
+        if not neural:
+            stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
+                     else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
+            div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
+    else:
+        custom_seq = True
+        seq = _gradient(PREFERRED_CONTINUOUS["seq"][0], "seq").with_extremes(bad="#BFBFBF")
+        div = _gradient(PREFERRED_CONTINUOUS["div"][0], "div").with_extremes(bad="#BFBFBF")
     t = Theme(name, colors[name], div, seq)
+    # Keep implicit scalar layers in sync when switching back to a neural map.
+    default_map = seq.name
+    if custom_seq:
+        default_map = "cleanfig_" + seq.name
+        if default_map not in mpl.colormaps:
+            mpl.colormaps.register(seq, name=default_map)
+    mpl.rcParams["image.cmap"] = default_map
     installed = {f.name for f in font_manager.fontManager.ttflist}
     fonts = [s for s in ("Arial","Microsoft YaHei","Liberation Sans","Noto Sans CJK SC",
                          "Source Han Sans SC","PingFang SC","DejaVu Sans") if s in installed]

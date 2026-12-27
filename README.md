@@ -2,7 +2,7 @@
 
 用 Codex 制作论文组图，或在 Python 里直接调用 Matplotlib 绘图工具。按研究设计固定组别颜色，保留图内数值、统计标注和色标，把解释文字放进独立图注。
 
-[安装 Skill](#安装-skill) · [运行示例](#运行示例) · [六套配色](#六套配色) · [神经影像与脑电](#神经影像与脑电) · [English](docs/README.en.md)
+[安装 Skill](#安装-skill) · [运行示例](#运行示例) · [六套配色](#六套配色) · [普通连续变量](#普通连续变量) · [神经影像与脑电](#神经影像与脑电) · [English](docs/README.en.md)
 
 ![模拟纵向研究，包含随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图](docs/study_D.png)
 
@@ -40,7 +40,7 @@ A 面板画相对个人基线的变化，B 面板画末次随访的个体分布�
 
 ## 运行示例
 
-建议使用 Python 3.10 或更高版本。在已激活的 Python 环境中运行以下命令。三个脚本只依赖 NumPy 和 Matplotlib，使用固定随机种子，无需网络、GPU 或 Codex。
+建议使用 Python 3.10 或更高版本。在已激活的 Python 环境中运行以下命令。四个脚本只依赖 NumPy 和 Matplotlib，使用固定随机种子，无需网络、GPU 或 Codex。
 
 ```bash
 git clone https://github.com/LeiGuo0812/clean-research-figures.git
@@ -50,6 +50,7 @@ python examples/study.py
 python examples/study.py --palette H
 python examples/palettes.py
 python examples/connectivity.py
+python examples/continuous.py
 ```
 
 默认输出到 `outputs/`。用 `--out 路径` 更改目录。每个示例生成同名的 450 dpi PNG、矢量 PDF 和 UTF-8 Markdown 图注。
@@ -58,6 +59,7 @@ python examples/connectivity.py
 |---|---|---|
 | [study.py](examples/study.py) | `study_D` 或 `study_H` | `simulate()` 生成两组个体数据，`contrasts()` 计算逐时点差值 |
 | [palettes.py](examples/palettes.py) | `palettes` | 从同目录导入 `study.py`，复用同一批观测和坐标范围 |
+| [continuous.py](examples/continuous.py) | `continuous` | 用四种数值映射比较强度、相对参照的变化、周期和双变量 |
 | [connectivity.py](examples/connectivity.py) | `connectivity` | `simulate()` 生成六条时间序列，`render()` 计算相关并共用色阶 |
 
 示例中的置信区间使用逐时点正态近似。换成真实数据时，应根据抽样单位、配对关系、缺失机制及预先确定的模型选择估计量和区间方法。
@@ -105,6 +107,32 @@ plt.close(fig)
 ```
 
 只有 A/B 代码时显式指定角色。存在多个重点组时可传 `focus=["B", "C"]`。平级类别用 `focus=[]`。每个颜色键支持一至六个组，更多组别可按研究问题分面。
+
+## 普通连续变量
+
+分类主题与连续色阶独立。调用 `cf.style()` 后，单向强度默认使用 S01。差值、原始比值和相位需按变量含义设置参照点或周期。
+
+| 数值含义 | 默认 | 备选 |
+|---|---|---|
+| 单向强度、概率、对数浓度 | S01 | S03、S06、S08、S13 |
+| 差值、相关系数、原始比值 | V01 | V08、V12 |
+| 相位、时刻、朝向 | C01 | C05 |
+| 双变量 | X04（3×3） | X05（5×5）、X06（4×4），按分箱数自动匹配 |
+
+![连续变量四种典型用法，全部使用模拟数据](docs/continuous.png)
+
+[示例源码](examples/continuous.py) · [PDF](docs/continuous.pdf) · [图注](docs/continuous.md) · [13 套首选色总览](docs/continuous_palettes.png) · [同图对照及文献来源](docs/continuous_atlas.pdf)
+
+下例让 0.5 和 2 到参照值 1 的距离相等。
+
+```python
+scale = cf.continuous_scale("ratio", limits=(0.25, 4))
+im = ax.imshow(risk_ratio, **scale)
+bar = fig.colorbar(im, ax=ax, ticks=[0.25, 0.5, 1, 2, 4], format="%g")
+bar.set_label("Risk ratio")
+```
+
+用 `cf.continuous_palettes(preferred_only=True)` 查看 13 套首选色。完整目录仍保留 46 套色阶，反向加 `_r`。其中 34 套为原图近似取样。旧图需要主题自带的色阶时用 `cf.style('H', theme_scales=True)`。详见[适用范围与调用示例](skills/clean-research-figures/references/continuous.md)和[色值与出处](skills/clean-research-figures/scripts/continuous_palettes.json)。
 
 ## 神经影像与脑电
 

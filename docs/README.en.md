@@ -27,7 +27,7 @@ export PNG and PDF, and include the plotting code.
 
 ## Reproduce the examples
 
-Use Python 3.10 or later in an activated environment. The three scripts below need only Matplotlib and NumPy. They run headlessly and generate their own inputs.
+Use Python 3.10 or later in an activated environment. The four scripts below need only Matplotlib and NumPy. They run headlessly and generate their own inputs.
 
 ```bash
 git clone https://github.com/LeiGuo0812/clean-research-figures.git
@@ -36,6 +36,7 @@ python -m pip install -r requirements.txt
 python examples/study.py --palette D
 python examples/palettes.py
 python examples/connectivity.py
+python examples/continuous.py
 python -m unittest discover -s tests -v
 ```
 
@@ -55,6 +56,16 @@ styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
 [Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
 
 ## Separate categories from numeric scales
+
+Ordinary plots use S01 for intensities (alternatives S03, S06, S08, S13), V01 for contrasts and ratios (V08, V12) and C01 for cycles (C05). The bivariate helper matches the supplied bin edges to X04 (3×3), X06 (4×4) or X05 (5×5). The categorical theme remains independent. To reproduce the theme’s original gradients, use `cf.style("H", theme_scales=True)`.
+
+![Sequential, diverging, cyclic and bivariate maps using synthetic data](continuous.png)
+
+[Example](../examples/continuous.py) · [PDF](continuous.pdf) · [Caption](continuous.md) · [Selected palettes](continuous_palettes.png) · [Comparison atlas with paper links](continuous_atlas.pdf)
+
+`cf.style()` sets S01 for ordinary scalar artists. Choose a transformation explicitly for contrasts, raw ratios and periodic variables. For example, `cf.continuous_scale("ratio", limits=(0.25, 4))` places 0.5 and 2 at equal distances from 1. Pass the resulting dictionary to the plotting function with `**scale`.
+
+Use `cf.continuous_palettes(preferred_only=True)` for the 13 preferred maps. The [full catalogue](../skills/clean-research-figures/scripts/continuous_palettes.json) includes 17 sequential, 14 diverging, 9 cyclic and 6 bivariate palettes. Of these, 34 are approximations sampled from published images. Append `_r` to reverse the colors while keeping the data and reference fixed. See the [usage examples](../skills/clean-research-figures/references/continuous.md).
 
 ![Six simulated traces and their Pearson correlations](connectivity.png)
 
