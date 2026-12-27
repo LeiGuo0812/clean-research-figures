@@ -20,7 +20,7 @@ from cycler import cycler
 import cleanfig_layout as _layout
 from cleanfig_layout import LayoutError, movable
 from cleanfig_text import (_caption, _containers, _note, _separate,
-                           mark_label, text_issues, write_captions)
+                           mark_label, panel_note, text_inventory, text_issues, write_captions)
 from cleanfig_book import check_book
 
 PREFERRED_PALETTES = ("B5", "B7", "B11")

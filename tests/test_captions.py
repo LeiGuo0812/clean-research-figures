@@ -143,6 +143,143 @@ class CaptionTests(unittest.TestCase):
         self.assertTrue(label.get_visible())
         self.assertFalse(self.base.with_suffix(".md").exists())
 
+    def test_standalone_numeric_summaries_move_and_reference_line_survives(self):
+        notes = ["训练集 80 人，测试集 40 人", "虚线为 AUC = 0.50", "两组整体检验P = 0.031",
+                 "交互 p < 0.01", "距随访中位数为 8 个月", "OR = 1 表示无关联",
+                 "暴露量 每翻倍", "每增加 1 个标准差 · 调整差值", "Interaction P = 0.03"]
+        artists = [self.fig.text(.14, .94, s, va="top", color="#631d7b", alpha=.72) for s in notes]
+        line = self.ax.axhline(.5, ls="--")
+        cf.export(self.fig, self.base, "（A）模拟结果。（B）另一次实验。", dpi=80)
+        words = svg_text(self.base)
+        a, b = self.base.with_suffix(".md").read_text("utf8").split("（B）")
+        for item in artists:
+            s = item.get_text()
+            self.assertNotIn(s, words)
+            self.assertIn(s, a)
+            self.assertNotIn(s, b)
+            self.assertTrue(item.get_visible())
+            self.assertEqual((item.get_color(), item.get_alpha()), ("#631d7b", .72))
+        self.assertTrue(line.get_visible())
+        self.assertIn("stroke-dasharray", self.base.with_suffix(".svg").read_text("utf8"))
+
+    def test_keep_readouts_in_columns_at_points_and_next_to_keys(self):
+        header = self.fig.text(.15, .94, "每翻倍的 OR（对数坐标）", va="top")
+        scale = self.fig.text(.58, .94, "q（对数轴，虚线为 0.05）", va="top")
+        key = cf.mark_label(self.fig.text(.15, .82, "交互 P = 0.031"), "statistic")
+        cell = self.ax.text(1.01, .4, "交互 P=.03", transform=self.ax.transAxes, size=7)
+        point = self.ax.annotate("整体检验 P=.12", (.32, .69))
+        cf.export(self.fig, self.base, "（A）模拟数据。", dpi=80)
+        for t in (header, scale, key, cell, point):
+            self.assertIn(t.get_text(), svg_text(self.base))
+
+    def test_split_notes_go_to_their_panel_even_if_another_has_the_same_text(self):
+        cf.panel(self.fig, "B", .53, .95)
+        items = ["两次测量均达标", "48 人，56 段", "P = 0.04"]
+        for s in items:
+            cf.panel_note(self.fig.text(.64, .94, s), panel="b")
+        auto = self.fig.text(.65, .91, "虚线为 0.50", va="top")
+        cf.export(self.fig, self.base, "（A）48 人，56 段。（B）P = 0.041。（C）其他。", dpi=80)
+        a, rest = self.base.with_suffix(".md").read_text("utf8").split("（B）")
+        b, c = rest.split("（C）")
+        self.assertIn(items[1], a)
+        self.assertIn("P = 0.041", b)
+        self.assertIn("P = 0.04 ", b)
+        for s in items + [auto.get_text()]:
+            self.assertNotIn(s, svg_text(self.base))
+            self.assertIn(s, b)
+            self.assertNotIn(s, c)
+
+    def test_single_caption_and_distinct_numerical_tokens(self):
+        original = "Interaction P = 0.04"
+        tag = cf.panel_note(self.fig.text(.82, .85, original), "A")
+        cf.export(self.fig, self.base, original, dpi=80)
+        self.assertEqual(self.base.with_suffix(".md").read_text("utf8").strip(), original)
+        cf.export(self.fig, self.base, "(A) Interaction P = 0.04e-3.", dpi=80)
+        self.assertEqual(self.base.with_suffix(".md").read_text("utf8").count(original), 2)
+        self.assertTrue(tag.get_visible())
+
+    def test_latest_role_wins_and_does_not_affect_new_labels(self):
+        t = self.fig.text(.18, .94, "Reference line marks 0.5", va="top")
+        cf.panel_note(t, "A")
+        cf.mark_label(t, "key")
+        self.assertNotIn(t, dict(cf.text_issues(self.fig)))
+        cf.panel_note(t, "A")
+        self.assertIn(t, dict(cf.text_issues(self.fig)))
+        t.set_text("n = 72")
+        cf.export(self.fig, self.base, "(A) Simulated data.", dpi=80)
+        self.assertIn(t.get_text(), svg_text(self.base))
+
+    def test_protect_native_labels_letters_and_arrows(self):
+        for t in [self.fig.texts[0], self.ax.xaxis.label, self.fig.supxlabel("Group"),
+                  self.ax.annotate("p = .04", (.5, .5)), self.ax.set_title("Measure")]:
+            with self.assertRaises(ValueError):
+                cf.panel_note(t, "A")
+        with self.assertRaises(ValueError):
+            cf.panel_note(self.fig.text(.2, .15, "Trial"), "AX")
+
+    def test_panel_note_restored_after_failed_save(self):
+        t = cf.panel_note(self.fig.text(.12, .89, "40 participants"), "A")
+        with patch.object(self.fig, "savefig", side_effect=OSError("write failed")):
+            with self.assertRaises(OSError):
+                cf.export(self.fig, self.base, "Simulated data.", dpi=80)
+        self.assertTrue(t.get_visible())
+        self.assertFalse(self.base.with_suffix(".md").exists())
+
+    def test_do_not_absorb_mixed_readouts_into_panel_notes(self):
+        mixed = self.fig.text(.15, .92, "Pz · 300–500 ms | Interaction P = .03")
+        cf.export(self.fig, self.base, "(A) Synthetic data.", dpi=80)
+        self.assertIn(mixed.get_text(), svg_text(self.base))
+
+    def test_deduplication_respects_measure_names(self):
+        for s in ("n = 42", "P = 0.04"):
+            cf.panel_note(self.fig.text(.15, .92, s), "A")
+        cf.export(self.fig, self.base, "(A) Mean = 42. AP = 0.04.", dpi=80)
+        actual = self.base.with_suffix(".md").read_text("utf8")
+        self.assertIn(" n = 42", actual)
+        self.assertIn(" P = 0.04", actual)
+
+    def test_inventory_includes_unflagged_short_values_and_tracks_changes(self):
+        title = self.ax.set_title("Accuracy")
+        n = self.fig.text(.87, .95, "42")
+        effect = self.ax.text(.2, .8, "p = .03")
+        hidden = self.fig.text(.5, .2, "Unused", visible=False)
+        self.assertNotIn(n, dict(cf.text_issues(self.fig)))
+        items = dict(cf.text_inventory(self.fig))
+        self.assertEqual(items[self.fig.texts[0]], "panel")
+        self.assertEqual(items[title], "title")
+        self.assertEqual(items[n], "review")
+        self.assertNotIn(hidden, items)
+        cf.panel_note(n, "A")
+        cf.mark_label(effect, "statistic")
+        items = dict(cf.text_inventory(self.fig))
+        self.assertEqual(items[n], "caption:A")
+        self.assertEqual(items[effect], "label:statistic")
+        effect.set_text("Other")
+        self.assertEqual(dict(cf.text_inventory(self.fig))[effect], "review")
+
+    def test_same_strings_different_targets_in_eight_panels(self):
+        fig = plt.figure(figsize=(9, 8))
+        self.addCleanup(plt.close, fig)
+        pairs = ["n = 84", "Week 12", "OR = 1", "P < .01",
+                 "300–500 ms", "MNI z = +12 mm", "2-back", "42 人"]
+        for i, s in enumerate(pairs):
+            x, y = .03 + .5 * (i % 2), .97 - .24 * (i // 2)
+            letter = chr(65 + i)
+            cf.panel(fig, letter, x, y)
+            ax = fig.add_axes([x + .08, y - .17, .31, .13])
+            ax.set_axis_off()
+            ax.scatter([.1], [.5], transform=ax.transAxes)
+            # A labeled mark in one panel, an independent summary in another.
+            cf.mark_label(ax.text(.2, .5, s, transform=ax.transAxes), "measure")
+            cf.panel_note(fig.text(x + .12, y, pairs[i - 1]), letter)
+        caption = " ".join(f"({c}) Simulated." for c in "ABCDEFGH")
+        cf.export(fig, self.base, caption, dpi=72)
+        words = svg_text(self.base)
+        md = self.base.with_suffix(".md").read_text("utf8")
+        for i, s in enumerate(pairs):
+            self.assertEqual(words.count(s), 1)
+            self.assertIn(f"({chr(65 + i)}) Simulated. {pairs[i - 1]}", md)
+
     def test_separate_captions_with_inline_references(self):
         path = self.base.with_suffix(".md")
         cf.write_captions(path, [("Figure 1", "## A Accuracy\nThe bars show means."),

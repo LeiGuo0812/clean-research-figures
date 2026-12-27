@@ -2,7 +2,7 @@
 
 [English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [示例图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
-用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留图内标注与组色，大写面板编号独立显示，说明性图注单独存文件。
+用 Codex 或 Python 绘制统计图、脑电图和神经影像组图。按成稿宽度排版，检查字号、遮挡和越界，保留逐项标注与组色，大写面板编号独立显示，说明性图注单独存文件。
 
 <img src="docs/study_B5.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
@@ -45,9 +45,10 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色
 | 保留在图内 | 写入独立图注 |
 |---|---|
 | A、B、C 编号，坐标轴与单位，必要的分组、条件和时间窗 | 图号、整图题名、研究背景和方法 |
-| 颜色与线型键、样本量、效应量、置信区间、统计标记 | 面板解释、结果解读、来源和补充说明 |
+| 颜色与线型键、各组人数、逐行估计值和置信区间、括号旁的 P 值 | 整体样本概况、训练与测试规模、整体或交互检验摘要 |
+| 参考线、轴上刻度、各列的单位 | 参考线含义、单独列出的模型尺度与比较方向 |
 
-解释点、线和颜色含义的完整句子放入图注文件。图中保留对应的符号和短标签。面板不另加标题。助手根据图元判断文字的用途，保留存疑标注并继续导出。单图默认另存同名 `.md`。多页图册只排图，按图号将全部说明性图注汇总到一个独立文件。合并后逐页核对。见[图册交付与检查](skills/clean-research-figures/references/legend.md#图册交付)。
+试着遮住这行字。若读者会认错组别、读不出某个点的数值或弄不清一列的单位，保留它。若它只概括整幅面板，即使只有一个统计量，也写进对应图注。新图不加独立标题。重绘时，助手自行核对并保留存疑的原标注，继续导出。单图默认另存同名 `.md`。多页图册只排图，按图号将全部说明性图注汇总到一个独立文件。合并后逐页核对。见[图册交付与检查](skills/clean-research-figures/references/legend.md#图册交付)。
 
 ## 用 Python 复现首页示例
 
@@ -90,7 +91,7 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 | [脑区与网络分类](skills/clean-research-figures/references/atlas.md) | 标准图谱沿用原色。自选 13 套，优先 11 套 CR，其后为 K17、B5 | [七网络](docs/neuro_categories.png) · [多脑区](docs/neuro_parcels.png) |
 
 - **新图**　按研究设计指定参照和重点，干预偏暖、对照偏冷。
-- **重绘**　保留全部图内标注和已确认的组色映射。未经授权不改色值或透明度。调整时[记录前后色值、透明度和影响范围](skills/clean-research-figures/references/implementation.md#配色变更记录)。
+- **重绘**　保留全部读图标注和已确认的组色映射。未经授权不改色值或透明度。调整时[记录前后色值、透明度和影响范围](skills/clean-research-figures/references/implementation.md#配色变更记录)。
 
 [图内标注与图注](skills/clean-research-figures/references/legend.md) · [字体与导出](skills/clean-research-figures/references/implementation.md#字体与字号) · [脑电与时频](skills/clean-research-figures/references/neuro.md#eegerp-与时频) · [Python 调用示例](skills/clean-research-figures/references/implementation.md#python)
 

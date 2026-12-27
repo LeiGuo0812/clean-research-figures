@@ -42,7 +42,7 @@ Include an English caption and reproducible code.
 
 ## Labels and captions
 
-Use standalone capital panel letters. Keep axes, units, conditions, color and line keys, sample sizes, estimates and statistical annotations with the data. Put titles, sentences explaining the keys, methods and interpretation in a separate caption file. The assistant decides from context and retains uncertain labels without pausing export.
+Use standalone capital panel letters. Keep axes, units, conditions, color and line keys, group counts, estimates and individual test labels with the data. Move panel-wide notes to the matching caption, including sample totals, overall tests, interaction summaries, reference-line explanations and model scaling. Keep titles, methods and interpretation in that separate file as well. The assistant decides from context and retains uncertain labels without pausing export.
 
 A single figure gets a matching `.md` file. For a multipage PDF, collect captions in one file in figure order. Compare each assembled page with its original before delivery. See the [booklet checks](../skills/clean-research-figures/references/legend.md#图册交付).
 
