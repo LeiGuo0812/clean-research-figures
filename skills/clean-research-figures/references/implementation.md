@@ -8,9 +8,9 @@ D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 �
 
 | 首选 | 参照组 · 深色 | 重点组 · 亮色 | 第三组示例 | 处理方式 |
 |---|---|---|---|---|
-| D | #2E4E79 深蓝 | #D73027 红 | #555555 | 保留 contrast 的红色，加深参照蓝 |
-| H | #404465 深靛蓝 | #B83C72 玫红 | #318980 | 保留 soft 的玫红，加深参照靛蓝 |
-| B2 | #006656 深青绿 | #E64B35 朱红 | #3C5488 | 原青绿 #00A087 比原朱红略亮，仅在角色映射中加深参照色 |
+| D | #D73027 红 | #4575B4 蓝 | #555555 | 两色明度接近，用线型和点形强调 |
+| H | #606798 靛蓝 | #B83C72 玫红 | #318980 | 两色明度接近，保留原顺序 |
+| B2 | #E64B35 朱红 | #00A087 青绿 | #3C5488 | 青绿色明度略高，用于重点 |
 | B5 | #0073C2 钴蓝 | #EFC000 金黄 | #CD534C | 为黄线与点添加深色细边 |
 | B7 | #B10DA1 洋红 | #00B0F0 亮青 | #00B050 | 交换原色板头两色的角色 |
 | B11 | #191970 午夜蓝 | #FF69B4 亮粉 | #1E90FF | 保留原配色前两色 |
@@ -21,11 +21,24 @@ D 适合经典统计图和临床研究，H 适合柔和的多面板组图，B2 �
 
 优先用稳定的原始 ID 绑定配色。若只有显示标签，自动识别支持末尾的样本量和含义一致的中英双语组名，如“患者组 Patients (n = 36)”与“健康对照 (HC) [N=41]”。组名存在冲突或带有剂量等额外限定时，先核对分组，再显式指定。
 
-主题的 .c 始终保留原始六色，便于复刻旧图或绘制平级类别。角色配色使用命名映射。可用 cf.lightness(color) 比较 CIE L*，程序将重点比参照高约 15 个单位作为白底设计下限。这个取值是本次实现的可读性目标。多组时还要借助点形、线型和直接标注区分。在有明确颜色约束时优先保留指定色，通过形状与线宽强调，并告诉用户是否无法同时满足亮暗关系。原始类别色不用于替换数值色标。
+**原色锁定。** 双组新图按 `theme.c` 前两色的 CIE L* 分配角色，D、B2、B7 交换原顺序，H、B5、B11 保持原顺序。D 和 H 的明度差约为 0.72 和 0.25，用实线方点、虚线圆点及直接标注区分。多重点也只从六个原色中选取，不设强制明度差。浅色小字可用纯黑，极浅线条可加纯黑细边，不改变线和点的主色。图谱色另按[固定标签](atlas.md)匹配。
+
+**复现旧图。** 已有映射优先。按原组名固定颜色，角色仅影响点形和线型。原图若有透明带，沿用原透明度。未传映射时，平级类别按标准化组名稳定排序。
+
+```python
+t = cf.style("D")
+groups = ["Control", "Intervention"]
+styles = cf.group_styles(t, groups, color_map=dict(zip(groups, t.c)))
+cells = ["B", "CD4 T", "CD8 T", "NK", "Mono", "DC"]
+t = cf.style("B2")
+cell_styles = cf.group_styles(t, cells, focus=[], color_map=dict(zip(cells, t.c)))
+```
+
+第 01–12 题 D 的六色为 #4575B4、#D73027、#555555、#1B9587、#C47E0B、#8856A7，H 为 #606798、#B83C72、#318980、#9165AB、#C38346、#495673。第 00 题 H 波形使用 #7884B4 和 #A13D69，置信带为 #B4C0E4 和 #F0C0CC，alpha 为 0.61。第 00 题 D 线色与各自置信带同色，alpha 为 0.23。`cf.blind_eeg_colors("H")` 或 `cf.blind_eeg_colors("D")` 返回该题的线色、带色和 alpha。
 
 ## 兼容旧图的配色
 
-普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。神经场使用 `neural_maps=True` 时，顺序色及蓝红发散色统一提亮深色端。`theme_scales` 仅影响普通统计图。
+普通图的分组主题与[连续色阶](continuous.md)独立。默认采用 S01 和 V01。需要复现本节及下文 P、B 系列原配的顺序色和发散色时，使用 `cf.style(编号, theme_scales=True)` 并复用返回对象的 `.seq`、`.div`。普通分类主题启用 neural_maps=True 时首选 G04 强度色及零中心蓝红发散色。点名 A 或 neuro 时保留 A 的 Blues_light。`theme_scales` 仅影响普通统计图。
 
 | 方案 | 类别 1 | 类别 2 | 类别 3 | 有符号连续场 | 非负强度 |
 |---|---|---|---|---|---|
@@ -75,7 +88,7 @@ P6 的六个分类色取自 [ColorBrewer Dark2](https://colorbrewer2.org/?n=6&sc
 
 ## Python
 
-依赖 Matplotlib 3.7+ 和 NumPy。把本 skill 的 scripts 加到绘图项目导入路径，或随复现代码附上同一目录内的 cleanfig.py、palettes.json、bio_palettes.json、neuro_palettes.json 和 continuous_palettes.json。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
+依赖 Matplotlib 3.7+ 和 NumPy。把本 skill 的 scripts 加到绘图项目导入路径，或随复现代码附上同一目录内的 cleanfig.py、palettes.json、bio_palettes.json、neuro_palettes.json、neuro_atlases.json 和 continuous_palettes.json。非分类变量按[连续色阶规则](continuous.md)选色。下例假定已提供名为 df 的表格及核对后的 caption。
 
 ```python
 import matplotlib as mpl
@@ -117,13 +130,13 @@ for ax, field in zip((ax_a, ax_b), (delta_a, delta_b)):
 
 ## 字体与字号
 
-Arial 优先处理英文与数字，中文优先用 Microsoft YaHei。检查两种字体的粗体和常规体，缺字再使用支持该字符的后备字体。可编辑的 PDF 采用嵌字导出。普通数据文字与轴线使用 #000000。不要给中性文字设置透明度。
+Arial 优先处理英文与数字，中文优先用 Microsoft YaHei。检查两种字体的粗体和常规体，缺字再使用支持该字符的后备字体。默认导出 PNG、嵌字 PDF、保留文字节点的 SVG 和独立 Markdown 图注。SVG 在其他电脑上需要相应字体，表面或热图可内嵌位图。普通数据文字与轴线使用 #000000。不要给中性文字设置透明度。
 
 以原始字号创建图元。cf.check 和 cf.export 会调用 cf.typography(fig)，加粗坐标标签、刻度、色条标签和图例文字，字号按每个对象的起始值乘 1.1。独立调用 savefig 前先运行 cf.typography(fig)。手工绘制的列名或颜色键用 cf.key_label(text_object) 标记。上述函数对同一对象反复调用时不会累乘字号。手工设置的新基准字号要在第一次调用前指定。默认轴标题从 8.25 pt 调到 9.075 pt，默认刻度与图例条目从 7.35 pt 调到 8.085 pt，默认图例标题从 8 pt 调到 8.8 pt，编号从 10.5 pt 调到 11.55 pt。
 
 ## 其他工作流
 
-沿用项目的 R、MATLAB、矢量编辑或脑图工具。R 用手动颜色、形状和线型映射，theme_classic 配合无框图例，用 plot.tag 或 patchwork 的 plot_annotation(tag_levels="A") 标大写字母，导出 cairo_pdf 与 ragg 位图。对 axis.text、axis.title、legend.title、legend.text 设纯黑、bold 和各自原字号的 1.1 倍。MATLAB 用固定 ColorOrder、手动标记、box off 和 tiledlayout，指定 XColor 与 YColor 为 [0 0 0]。按原值设置 FontWeight 和 FontSize，避免解释器自动倍率叠加。两种环境都按字符使用 Arial 和微软雅黑，并单独写图注。
+沿用项目的 R、MATLAB、矢量编辑或脑图工具。R 用手动颜色、形状和线型映射，theme_classic 配合无框图例，用 plot.tag 或 patchwork 的 plot_annotation(tag_levels="A") 标大写字母，导出 cairo_pdf、svglite 和 ragg 位图。对 axis.text、axis.title、legend.title、legend.text 设纯黑、bold 和各自原字号的 1.1 倍。MATLAB 用固定 ColorOrder、手动标记、box off 和 tiledlayout，指定 XColor 与 YColor 为 [0 0 0]。按原值设置 FontWeight 和 FontSize，避免解释器自动倍率叠加。MATLAB 同时导出 SVG。两种环境都按字符使用 Arial 和微软雅黑，并单独写图注。
 
 ## 配色来源
 

@@ -14,8 +14,25 @@ import cleanfig as cf
 
 
 class BrainPalettes(unittest.TestCase):
+    def test_atlas_labels_are_fixed(self):
+        expected = dict(Yeo7=7, Yeo17=17, DU15=15, Schaefer100_7=100, Schaefer100_17=100,
+                        DK34=34, SUIT34=34, MDTB10=10, NETTE32=32)
+        self.assertEqual({k: len(cf.neuro_categories(k)) for k in cf.neuro_atlases()}, expected)
+        labels = ["Default", "Visual", "Control"]
+        self.assertEqual(list(cf.neuro_categories("Yeo7", labels).values()),
+                         ["#CD3E4E", "#781286", "#E69422"])
+        for name in expected:
+            colors = cf.neuro_categories(name)
+            self.assertEqual(cf.neuro_categories(name, reversed(colors)), colors)
+            self.assertTrue(all(mpl.colors.is_color_like(c) for c in colors.values()))
+        for name, label in [("Yeo17", "Default"), ("DU15", "16"), ("unknown", "Visual")]:
+            with self.assertRaises(ValueError):
+                cf.neuro_categories(name, [label])
+        self.assertEqual(cf.neuro_cmap().name, "G03")
+        self.assertEqual(cf.style(neural_maps=True).seq.name, "G04")
+
     def test_discrete_anchors_and_continuous_resolution(self):
-        self.assertEqual(list(cf.neuro_palettes()), "N03 G01 G02 G03 G04 G07 G08".split())
+        self.assertEqual(list(cf.neuro_palettes()), "G03 G04 N03 G01 G02 G07 G08".split())
         records = cf.neuro_palettes(include_variants=True)
         self.assertEqual(set(records), set("N03 N10 G01 G02 G03 G04 G07 G08".split()))
         for code, row in records.items():

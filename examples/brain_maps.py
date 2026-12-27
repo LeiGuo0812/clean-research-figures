@@ -116,7 +116,8 @@ def render(out, *, reverse=False):
     cf.style(neural_maps=True)
     projection = simulate()
     fig = plt.figure(figsize=(8.8, 4.32))
-    codes = list(cf.neuro_palettes())
+    # Preserve existing A–G labels when the recommendation order changes.
+    codes = ["N03", "G01", "G02", "G03", "G04", "G07", "G08"]
     for i, code in enumerate(codes):
         row, col = divmod(i, 4)
         offset = (4 - min(4, len(codes) - 4*row)) / 2

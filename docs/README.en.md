@@ -22,7 +22,7 @@ For manual installation, copy the entire `skills/clean-research-figures` directo
 Use $clean-research-figures to draw changes from baseline in my visits table.
 A is the control and B is the intervention. Use palette H and show group sizes.
 Preserve the original time windows and units. Write a separate English caption,
-export PNG and PDF, and include the plotting code.
+export PNG, PDF and SVG, and include the plotting code.
 ```
 
 ## Reproduce the examples
@@ -40,7 +40,7 @@ python examples/continuous.py
 python -m unittest discover -s tests -v
 ```
 
-Each script writes a 450 dpi PNG, a vector PDF and a Markdown caption to `outputs/`. Use `--out` to set the destination. The study illustrates pointwise normal-approximation intervals. For real data, use the estimands and interval methods specified for your design.
+Each script writes a 450 dpi PNG, a PDF, an editable-text SVG and a Markdown caption to `outputs/`. Use `--out` to set the destination. The study illustrates pointwise normal-approximation intervals. For real data, use the estimands and interval methods specified for your design.
 
 ## Keep the same group mapping across panels
 
@@ -55,7 +55,12 @@ styles = cf.group_styles(theme, ["A", "B"], reference="A", focus="B")
 
 [Comparison code](../examples/palettes.py) · [PDF](palettes.pdf) · [Caption](palettes.md) · [Palette sources and usage](../skills/clean-research-figures/references/implementation.md)
 
+Roles only permute the original colors. D, B2 and B7 swap the first two swatches for new two-arm comparisons. H, B5 and B11 retain their order. Keep the original project mapping with `color_map={"Control": "#4575B4", "Intervention": "#D73027"}` for D. The initial EEG comparison has a separate `cf.blind_eeg_colors("H")` preset. Preserve all annotations, including statistical labels, brain labels, keys and units. SVG keeps editable text. Dense images and surface layers can be embedded rasters.
+
 ## Separate categories from numeric scales
+
+For ordinary continuous data, 25 of 46 palettes have lighter shadows, including S03, S06, S08, S13, C05, X04 and X06 in the preferred set. Their original anchors remain in the provenance metadata.
+
 
 Ordinary plots use S01 for intensities (alternatives S03, S06, S08, S13), V01 for contrasts and ratios (V08, V12) and C01 for cycles (C05). The bivariate helper matches the supplied bin edges to X04 (3×3), X06 (4×4) or X05 (5×5). The categorical theme remains independent. To reproduce the theme’s original gradients, use `cf.style("H", theme_scales=True)`.
 
@@ -73,13 +78,17 @@ Signal colors encode categories. Matrix colors encode correlations on a common s
 
 [Source](../examples/connectivity.py) · [PDF](connectivity.pdf) · [Caption](connectivity.md)
 
+Use `cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])` for an exact atlas label lookup. The [nine reference tables](../skills/clean-research-figures/references/atlas.md) include 349 labels. [Color key](atlas_colors.svg) · [Source table](atlas_colors.csv) · [Example](../examples/atlas_colors.py)
+
+The default preview uses G03. For one-direction neural intensity choose G04 via `cf.style(neural_maps=True).seq`. Explicit A or neuro themes preserve Blues_light. Keep zero-centered scales for signed effects.
+
 The seven [brain palette families](../skills/clean-research-figures/scripts/neuro_palettes.json) are N03, G01, G02, G03, G04, G07 and G08. Use `cf.neuro_cmap("G03_r")` or `cf.neuro_cmap("G03", reverse=True)` to reverse the gradient. Add `discrete=True` for discrete swatches. N10 is grouped with G03. Its original two colors remain available through `cf.neuro_cmap("N10")` and `cf.neuro_palettes(include_variants=True)["N10"]`. Reversing a signed G08 contrast swaps yellow and purple while keeping zero white with `cf.signed_norm`.
 
 All continuous neural maps lighten dark tones below CIELAB L* 52 before surface shading. G03, N10, the white reference on G08 and the discrete swatches retain their colors.
 
 ![Seven gradients on the same simulated left cortical surface](brain_maps.png)
 
-The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors.
+The optional [surface example](../examples/brain_maps.py) uses Nilearn’s fsaverage5 surface, with all seven panels scaled from 0 to 1. White on G08 corresponds to 0.5 in this illustration. Install Nilearn with `python -m pip install nilearn` and run `python examples/brain_maps.py` for a 225 dpi PNG, a [PDF](brain_maps.pdf), an [SVG](brain_maps.svg) and a [caption](brain_maps.md). Add `--reverse` for a separate set of previews with reversed colors.
 
 The helper prefers Arial and Microsoft YaHei and can fall back to installed fonts such as Liberation Sans and Noto Sans CJK SC. Fonts are not bundled. Check label fit and glyph coverage on your machine. Keep uppercase panel letters, numerical results, units and color scales on the figure. Put panel descriptions in the caption.
 

@@ -1,0 +1,3937 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="828pt" height="698pt" viewBox="0 0 828 698" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-27T11:11:58.082692</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 698
+L 828 698
+L 828 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="swatch-Yeo7-1">
+   <path d="M 152 32
+L 244.428571 32
+L 244.428571 16
+L 152 16
+z
+" style="fill: #781286"/>
+  </g>
+  <g id="swatch-Yeo7-2">
+   <path d="M 246.428571 32
+L 338.857143 32
+L 338.857143 16
+L 246.428571 16
+z
+" style="fill: #4682b4"/>
+  </g>
+  <g id="swatch-Yeo7-3">
+   <path d="M 340.857143 32
+L 433.285714 32
+L 433.285714 16
+L 340.857143 16
+z
+" style="fill: #00760e"/>
+  </g>
+  <g id="swatch-Yeo7-4">
+   <path d="M 435.285714 32
+L 527.714286 32
+L 527.714286 16
+L 435.285714 16
+z
+" style="fill: #c43afa"/>
+  </g>
+  <g id="swatch-Yeo7-5">
+   <path d="M 529.714286 32
+L 622.142857 32
+L 622.142857 16
+L 529.714286 16
+z
+" style="fill: #dcf8a4"/>
+  </g>
+  <g id="swatch-Yeo7-6">
+   <path d="M 624.142857 32
+L 716.571429 32
+L 716.571429 16
+L 624.142857 16
+z
+" style="fill: #e69422"/>
+  </g>
+  <g id="swatch-Yeo7-7">
+   <path d="M 718.571429 32
+L 811 32
+L 811 16
+L 718.571429 16
+z
+" style="fill: #cd3e4e"/>
+  </g>
+  <g id="swatch-Yeo17-1">
+   <path d="M 152 74
+L 188.882353 74
+L 188.882353 58
+L 152 58
+z
+" style="fill: #781286"/>
+  </g>
+  <g id="swatch-Yeo17-2">
+   <path d="M 190.882353 74
+L 227.764706 74
+L 227.764706 58
+L 190.882353 58
+z
+" style="fill: #ff0000"/>
+  </g>
+  <g id="swatch-Yeo17-3">
+   <path d="M 229.764706 74
+L 266.647059 74
+L 266.647059 58
+L 229.764706 58
+z
+" style="fill: #4682b4"/>
+  </g>
+  <g id="swatch-Yeo17-4">
+   <path d="M 268.647059 74
+L 305.529412 74
+L 305.529412 58
+L 268.647059 58
+z
+" style="fill: #2acca4"/>
+  </g>
+  <g id="swatch-Yeo17-5">
+   <path d="M 307.529412 74
+L 344.411765 74
+L 344.411765 58
+L 307.529412 58
+z
+" style="fill: #4a9b3c"/>
+  </g>
+  <g id="swatch-Yeo17-6">
+   <path d="M 346.411765 74
+L 383.294118 74
+L 383.294118 58
+L 346.411765 58
+z
+" style="fill: #00760e"/>
+  </g>
+  <g id="swatch-Yeo17-7">
+   <path d="M 385.294118 74
+L 422.176471 74
+L 422.176471 58
+L 385.294118 58
+z
+" style="fill: #c43afa"/>
+  </g>
+  <g id="swatch-Yeo17-8">
+   <path d="M 424.176471 74
+L 461.058824 74
+L 461.058824 58
+L 424.176471 58
+z
+" style="fill: #ff98d5"/>
+  </g>
+  <g id="swatch-Yeo17-9">
+   <path d="M 463.058824 74
+L 499.941176 74
+L 499.941176 58
+L 463.058824 58
+z
+" style="fill: #dcf8a4"/>
+  </g>
+  <g id="swatch-Yeo17-10">
+   <path d="M 501.941176 74
+L 538.823529 74
+L 538.823529 58
+L 501.941176 58
+z
+" style="fill: #7a8732"/>
+  </g>
+  <g id="swatch-Yeo17-11">
+   <path d="M 540.823529 74
+L 577.705882 74
+L 577.705882 58
+L 540.823529 58
+z
+" style="fill: #778cb0"/>
+  </g>
+  <g id="swatch-Yeo17-12">
+   <path d="M 579.705882 74
+L 616.588235 74
+L 616.588235 58
+L 579.705882 58
+z
+" style="fill: #e69422"/>
+  </g>
+  <g id="swatch-Yeo17-13">
+   <path d="M 618.588235 74
+L 655.470588 74
+L 655.470588 58
+L 618.588235 58
+z
+" style="fill: #87324a"/>
+  </g>
+  <g id="swatch-Yeo17-14">
+   <path d="M 657.470588 74
+L 694.352941 74
+L 694.352941 58
+L 657.470588 58
+z
+" style="fill: #0c30ff"/>
+  </g>
+  <g id="swatch-Yeo17-15">
+   <path d="M 696.352941 74
+L 733.235294 74
+L 733.235294 58
+L 696.352941 58
+z
+" style="fill: #000082"/>
+  </g>
+  <g id="swatch-Yeo17-16">
+   <path d="M 735.235294 74
+L 772.117647 74
+L 772.117647 58
+L 735.235294 58
+z
+" style="fill: #ffff00"/>
+  </g>
+  <g id="swatch-Yeo17-17">
+   <path d="M 774.117647 74
+L 811 74
+L 811 58
+L 774.117647 58
+z
+" style="fill: #cd3e4e"/>
+  </g>
+  <g id="swatch-DU15-1">
+   <path d="M 152 116
+L 194.066667 116
+L 194.066667 100
+L 152 100
+z
+" style="fill: #aa467d"/>
+  </g>
+  <g id="swatch-DU15-2">
+   <path d="M 196.066667 116
+L 238.133333 116
+L 238.133333 100
+L 196.066667 100
+z
+" style="fill: #b859fb"/>
+  </g>
+  <g id="swatch-DU15-3">
+   <path d="M 240.133333 116
+L 282.2 116
+L 282.2 100
+L 240.133333 100
+z
+" style="fill: #cd3d4d"/>
+  </g>
+  <g id="swatch-DU15-4">
+   <path d="M 284.2 116
+L 326.266667 116
+L 326.266667 100
+L 284.2 100
+z
+" style="fill: #1bb3f2"/>
+  </g>
+  <g id="swatch-DU15-5">
+   <path d="M 328.266667 116
+L 370.333333 116
+L 370.333333 100
+L 328.266667 100
+z
+" style="fill: #e7d7a5"/>
+  </g>
+  <g id="swatch-DU15-6">
+   <path d="M 372.333333 116
+L 414.4 116
+L 414.4 100
+L 372.333333 100
+z
+" style="fill: #42e7ce"/>
+  </g>
+  <g id="swatch-DU15-7">
+   <path d="M 416.4 116
+L 458.466667 116
+L 458.466667 100
+L 416.4 100
+z
+" style="fill: #62ce3d"/>
+  </g>
+  <g id="swatch-DU15-8">
+   <path d="M 460.466667 116
+L 502.533333 116
+L 502.533333 100
+L 460.466667 100
+z
+" style="fill: #4991af"/>
+  </g>
+  <g id="swatch-DU15-9">
+   <path d="M 504.533333 116
+L 546.6 116
+L 546.6 100
+L 504.533333 100
+z
+" style="fill: #0b2fff"/>
+  </g>
+  <g id="swatch-DU15-10">
+   <path d="M 548.6 116
+L 590.666667 116
+L 590.666667 100
+L 548.6 100
+z
+" style="fill: #e4e400"/>
+  </g>
+  <g id="swatch-DU15-11">
+   <path d="M 592.666667 116
+L 634.733333 116
+L 634.733333 100
+L 592.666667 100
+z
+" style="fill: #f09321"/>
+  </g>
+  <g id="swatch-DU15-12">
+   <path d="M 636.733333 116
+L 678.8 116
+L 678.8 100
+L 636.733333 100
+z
+" style="fill: #0a7021"/>
+  </g>
+  <g id="swatch-DU15-13">
+   <path d="M 680.8 116
+L 722.866667 116
+L 722.866667 100
+L 680.8 100
+z
+" style="fill: #771185"/>
+  </g>
+  <g id="swatch-DU15-14">
+   <path d="M 724.866667 116
+L 766.933333 116
+L 766.933333 100
+L 724.866667 100
+z
+" style="fill: #febceb"/>
+  </g>
+  <g id="swatch-DU15-15">
+   <path d="M 768.933333 116
+L 811 116
+L 811 100
+L 768.933333 100
+z
+" style="fill: #643149"/>
+  </g>
+  <g id="swatch-Schaefer100_7-1">
+   <path d="M 152 158
+L 176.44 158
+L 176.44 142
+L 152 142
+z
+" style="fill: #781283"/>
+  </g>
+  <g id="swatch-Schaefer100_7-2">
+   <path d="M 178.44 158
+L 202.88 158
+L 202.88 142
+L 178.44 142
+z
+" style="fill: #781284"/>
+  </g>
+  <g id="swatch-Schaefer100_7-3">
+   <path d="M 204.88 158
+L 229.32 158
+L 229.32 142
+L 204.88 142
+z
+" style="fill: #781285"/>
+  </g>
+  <g id="swatch-Schaefer100_7-4">
+   <path d="M 231.32 158
+L 255.76 158
+L 255.76 142
+L 231.32 142
+z
+" style="fill: #781287"/>
+  </g>
+  <g id="swatch-Schaefer100_7-5">
+   <path d="M 257.76 158
+L 282.2 158
+L 282.2 142
+L 257.76 142
+z
+" style="fill: #781288"/>
+  </g>
+  <g id="swatch-Schaefer100_7-6">
+   <path d="M 284.2 158
+L 308.64 158
+L 308.64 142
+L 284.2 142
+z
+" style="fill: #781289"/>
+  </g>
+  <g id="swatch-Schaefer100_7-7">
+   <path d="M 310.64 158
+L 335.08 158
+L 335.08 142
+L 310.64 142
+z
+" style="fill: #78128a"/>
+  </g>
+  <g id="swatch-Schaefer100_7-8">
+   <path d="M 337.08 158
+L 361.52 158
+L 361.52 142
+L 337.08 142
+z
+" style="fill: #78128b"/>
+  </g>
+  <g id="swatch-Schaefer100_7-9">
+   <path d="M 363.52 158
+L 387.96 158
+L 387.96 142
+L 363.52 142
+z
+" style="fill: #78128c"/>
+  </g>
+  <g id="swatch-Schaefer100_7-10">
+   <path d="M 389.96 158
+L 414.4 158
+L 414.4 142
+L 389.96 142
+z
+" style="fill: #4682b3"/>
+  </g>
+  <g id="swatch-Schaefer100_7-11">
+   <path d="M 416.4 158
+L 440.84 158
+L 440.84 142
+L 416.4 142
+z
+" style="fill: #4682b5"/>
+  </g>
+  <g id="swatch-Schaefer100_7-12">
+   <path d="M 442.84 158
+L 467.28 158
+L 467.28 142
+L 442.84 142
+z
+" style="fill: #4682b6"/>
+  </g>
+  <g id="swatch-Schaefer100_7-13">
+   <path d="M 469.28 158
+L 493.72 158
+L 493.72 142
+L 469.28 142
+z
+" style="fill: #4682b7"/>
+  </g>
+  <g id="swatch-Schaefer100_7-14">
+   <path d="M 495.72 158
+L 520.16 158
+L 520.16 142
+L 495.72 142
+z
+" style="fill: #4682b8"/>
+  </g>
+  <g id="swatch-Schaefer100_7-15">
+   <path d="M 522.16 158
+L 546.6 158
+L 546.6 142
+L 522.16 142
+z
+" style="fill: #4682b9"/>
+  </g>
+  <g id="swatch-Schaefer100_7-16">
+   <path d="M 548.6 158
+L 573.04 158
+L 573.04 142
+L 548.6 142
+z
+" style="fill: #00760d"/>
+  </g>
+  <g id="swatch-Schaefer100_7-17">
+   <path d="M 575.04 158
+L 599.48 158
+L 599.48 142
+L 575.04 142
+z
+" style="fill: #00760f"/>
+  </g>
+  <g id="swatch-Schaefer100_7-18">
+   <path d="M 601.48 158
+L 625.92 158
+L 625.92 142
+L 601.48 142
+z
+" style="fill: #007610"/>
+  </g>
+  <g id="swatch-Schaefer100_7-19">
+   <path d="M 627.92 158
+L 652.36 158
+L 652.36 142
+L 627.92 142
+z
+" style="fill: #007611"/>
+  </g>
+  <g id="swatch-Schaefer100_7-20">
+   <path d="M 654.36 158
+L 678.8 158
+L 678.8 142
+L 654.36 142
+z
+" style="fill: #007612"/>
+  </g>
+  <g id="swatch-Schaefer100_7-21">
+   <path d="M 680.8 158
+L 705.24 158
+L 705.24 142
+L 680.8 142
+z
+" style="fill: #007613"/>
+  </g>
+  <g id="swatch-Schaefer100_7-22">
+   <path d="M 707.24 158
+L 731.68 158
+L 731.68 142
+L 707.24 142
+z
+" style="fill: #007614"/>
+  </g>
+  <g id="swatch-Schaefer100_7-23">
+   <path d="M 733.68 158
+L 758.12 158
+L 758.12 142
+L 733.68 142
+z
+" style="fill: #007615"/>
+  </g>
+  <g id="swatch-Schaefer100_7-24">
+   <path d="M 760.12 158
+L 784.56 158
+L 784.56 142
+L 760.12 142
+z
+" style="fill: #c43afb"/>
+  </g>
+  <g id="swatch-Schaefer100_7-25">
+   <path d="M 786.56 158
+L 811 158
+L 811 142
+L 786.56 142
+z
+" style="fill: #c43bfb"/>
+  </g>
+  <g id="swatch-Schaefer100_7-26">
+   <path d="M 152 191
+L 176.44 191
+L 176.44 175
+L 152 175
+z
+" style="fill: #c43bfc"/>
+  </g>
+  <g id="swatch-Schaefer100_7-27">
+   <path d="M 178.44 191
+L 202.88 191
+L 202.88 175
+L 178.44 175
+z
+" style="fill: #c43bfd"/>
+  </g>
+  <g id="swatch-Schaefer100_7-28">
+   <path d="M 204.88 191
+L 229.32 191
+L 229.32 175
+L 204.88 175
+z
+" style="fill: #c53afb"/>
+  </g>
+  <g id="swatch-Schaefer100_7-29">
+   <path d="M 231.32 191
+L 255.76 191
+L 255.76 175
+L 231.32 175
+z
+" style="fill: #c53afc"/>
+  </g>
+  <g id="swatch-Schaefer100_7-30">
+   <path d="M 257.76 191
+L 282.2 191
+L 282.2 175
+L 257.76 175
+z
+" style="fill: #c53afd"/>
+  </g>
+  <g id="swatch-Schaefer100_7-31">
+   <path d="M 284.2 191
+L 308.64 191
+L 308.64 175
+L 284.2 175
+z
+" style="fill: #dcf8a5"/>
+  </g>
+  <g id="swatch-Schaefer100_7-32">
+   <path d="M 310.64 191
+L 335.08 191
+L 335.08 175
+L 310.64 175
+z
+" style="fill: #dcf8a6"/>
+  </g>
+  <g id="swatch-Schaefer100_7-33">
+   <path d="M 337.08 191
+L 361.52 191
+L 361.52 175
+L 337.08 175
+z
+" style="fill: #dcf8a7"/>
+  </g>
+  <g id="swatch-Schaefer100_7-34">
+   <path d="M 363.52 191
+L 387.96 191
+L 387.96 175
+L 363.52 175
+z
+" style="fill: #e69423"/>
+  </g>
+  <g id="swatch-Schaefer100_7-35">
+   <path d="M 389.96 191
+L 414.4 191
+L 414.4 175
+L 389.96 175
+z
+" style="fill: #e69524"/>
+  </g>
+  <g id="swatch-Schaefer100_7-36">
+   <path d="M 416.4 191
+L 440.84 191
+L 440.84 175
+L 416.4 175
+z
+" style="fill: #e79523"/>
+  </g>
+  <g id="swatch-Schaefer100_7-37">
+   <path d="M 442.84 191
+L 467.28 191
+L 467.28 175
+L 442.84 175
+z
+" style="fill: #e79524"/>
+  </g>
+  <g id="swatch-Schaefer100_7-38">
+   <path d="M 469.28 191
+L 493.72 191
+L 493.72 175
+L 469.28 175
+z
+" style="fill: #cd3e50"/>
+  </g>
+  <g id="swatch-Schaefer100_7-39">
+   <path d="M 495.72 191
+L 520.16 191
+L 520.16 175
+L 495.72 175
+z
+" style="fill: #cd3e51"/>
+  </g>
+  <g id="swatch-Schaefer100_7-40">
+   <path d="M 522.16 191
+L 546.6 191
+L 546.6 175
+L 522.16 175
+z
+" style="fill: #cd3e52"/>
+  </g>
+  <g id="swatch-Schaefer100_7-41">
+   <path d="M 548.6 191
+L 573.04 191
+L 573.04 175
+L 548.6 175
+z
+" style="fill: #cd3e53"/>
+  </g>
+  <g id="swatch-Schaefer100_7-42">
+   <path d="M 575.04 191
+L 599.48 191
+L 599.48 175
+L 575.04 175
+z
+" style="fill: #cd3f4c"/>
+  </g>
+  <g id="swatch-Schaefer100_7-43">
+   <path d="M 601.48 191
+L 625.92 191
+L 625.92 175
+L 601.48 175
+z
+" style="fill: #cd3f4d"/>
+  </g>
+  <g id="swatch-Schaefer100_7-44">
+   <path d="M 627.92 191
+L 652.36 191
+L 652.36 175
+L 627.92 175
+z
+" style="fill: #cd3f4f"/>
+  </g>
+  <g id="swatch-Schaefer100_7-45">
+   <path d="M 654.36 191
+L 678.8 191
+L 678.8 175
+L 654.36 175
+z
+" style="fill: #cd3f50"/>
+  </g>
+  <g id="swatch-Schaefer100_7-46">
+   <path d="M 680.8 191
+L 705.24 191
+L 705.24 175
+L 680.8 175
+z
+" style="fill: #cd3f51"/>
+  </g>
+  <g id="swatch-Schaefer100_7-47">
+   <path d="M 707.24 191
+L 731.68 191
+L 731.68 175
+L 707.24 175
+z
+" style="fill: #cd3f52"/>
+  </g>
+  <g id="swatch-Schaefer100_7-48">
+   <path d="M 733.68 191
+L 758.12 191
+L 758.12 175
+L 733.68 175
+z
+" style="fill: #cd3f53"/>
+  </g>
+  <g id="swatch-Schaefer100_7-49">
+   <path d="M 760.12 191
+L 784.56 191
+L 784.56 175
+L 760.12 175
+z
+" style="fill: #cd3f54"/>
+  </g>
+  <g id="swatch-Schaefer100_7-50">
+   <path d="M 786.56 191
+L 811 191
+L 811 175
+L 786.56 175
+z
+" style="fill: #cd3f55"/>
+  </g>
+  <g id="swatch-Schaefer100_7-51">
+   <path d="M 152 224
+L 176.44 224
+L 176.44 208
+L 152 208
+z
+" style="fill: #7c1285"/>
+  </g>
+  <g id="swatch-Schaefer100_7-52">
+   <path d="M 178.44 224
+L 202.88 224
+L 202.88 208
+L 178.44 208
+z
+" style="fill: #7c1286"/>
+  </g>
+  <g id="swatch-Schaefer100_7-53">
+   <path d="M 204.88 224
+L 229.32 224
+L 229.32 208
+L 204.88 208
+z
+" style="fill: #7c1288"/>
+  </g>
+  <g id="swatch-Schaefer100_7-54">
+   <path d="M 231.32 224
+L 255.76 224
+L 255.76 208
+L 231.32 208
+z
+" style="fill: #7c1289"/>
+  </g>
+  <g id="swatch-Schaefer100_7-55">
+   <path d="M 257.76 224
+L 282.2 224
+L 282.2 208
+L 257.76 208
+z
+" style="fill: #7c128a"/>
+  </g>
+  <g id="swatch-Schaefer100_7-56">
+   <path d="M 284.2 224
+L 308.64 224
+L 308.64 208
+L 284.2 208
+z
+" style="fill: #7c128b"/>
+  </g>
+  <g id="swatch-Schaefer100_7-57">
+   <path d="M 310.64 224
+L 335.08 224
+L 335.08 208
+L 310.64 208
+z
+" style="fill: #7c128c"/>
+  </g>
+  <g id="swatch-Schaefer100_7-58">
+   <path d="M 337.08 224
+L 361.52 224
+L 361.52 208
+L 337.08 208
+z
+" style="fill: #7c128d"/>
+  </g>
+  <g id="swatch-Schaefer100_7-59">
+   <path d="M 363.52 224
+L 387.96 224
+L 387.96 208
+L 363.52 208
+z
+" style="fill: #4a82b3"/>
+  </g>
+  <g id="swatch-Schaefer100_7-60">
+   <path d="M 389.96 224
+L 414.4 224
+L 414.4 208
+L 389.96 208
+z
+" style="fill: #4a82b4"/>
+  </g>
+  <g id="swatch-Schaefer100_7-61">
+   <path d="M 416.4 224
+L 440.84 224
+L 440.84 208
+L 416.4 208
+z
+" style="fill: #4a82b6"/>
+  </g>
+  <g id="swatch-Schaefer100_7-62">
+   <path d="M 442.84 224
+L 467.28 224
+L 467.28 208
+L 442.84 208
+z
+" style="fill: #4a82b7"/>
+  </g>
+  <g id="swatch-Schaefer100_7-63">
+   <path d="M 469.28 224
+L 493.72 224
+L 493.72 208
+L 469.28 208
+z
+" style="fill: #4a82b8"/>
+  </g>
+  <g id="swatch-Schaefer100_7-64">
+   <path d="M 495.72 224
+L 520.16 224
+L 520.16 208
+L 495.72 208
+z
+" style="fill: #4a82b9"/>
+  </g>
+  <g id="swatch-Schaefer100_7-65">
+   <path d="M 522.16 224
+L 546.6 224
+L 546.6 208
+L 522.16 208
+z
+" style="fill: #4a82ba"/>
+  </g>
+  <g id="swatch-Schaefer100_7-66">
+   <path d="M 548.6 224
+L 573.04 224
+L 573.04 208
+L 548.6 208
+z
+" style="fill: #4a82bb"/>
+  </g>
+  <g id="swatch-Schaefer100_7-67">
+   <path d="M 575.04 224
+L 599.48 224
+L 599.48 208
+L 575.04 208
+z
+" style="fill: #04770e"/>
+  </g>
+  <g id="swatch-Schaefer100_7-68">
+   <path d="M 601.48 224
+L 625.92 224
+L 625.92 208
+L 601.48 208
+z
+" style="fill: #047710"/>
+  </g>
+  <g id="swatch-Schaefer100_7-69">
+   <path d="M 627.92 224
+L 652.36 224
+L 652.36 208
+L 627.92 208
+z
+" style="fill: #047711"/>
+  </g>
+  <g id="swatch-Schaefer100_7-70">
+   <path d="M 654.36 224
+L 678.8 224
+L 678.8 208
+L 654.36 208
+z
+" style="fill: #047712"/>
+  </g>
+  <g id="swatch-Schaefer100_7-71">
+   <path d="M 680.8 224
+L 705.24 224
+L 705.24 208
+L 680.8 208
+z
+" style="fill: #047713"/>
+  </g>
+  <g id="swatch-Schaefer100_7-72">
+   <path d="M 707.24 224
+L 731.68 224
+L 731.68 208
+L 707.24 208
+z
+" style="fill: #05760f"/>
+  </g>
+  <g id="swatch-Schaefer100_7-73">
+   <path d="M 733.68 224
+L 758.12 224
+L 758.12 208
+L 733.68 208
+z
+" style="fill: #057610"/>
+  </g>
+  <g id="swatch-Schaefer100_7-74">
+   <path d="M 760.12 224
+L 784.56 224
+L 784.56 208
+L 760.12 208
+z
+" style="fill: #c93afc"/>
+  </g>
+  <g id="swatch-Schaefer100_7-75">
+   <path d="M 786.56 224
+L 811 224
+L 811 208
+L 786.56 208
+z
+" style="fill: #c93afd"/>
+  </g>
+  <g id="swatch-Schaefer100_7-76">
+   <path d="M 152 257
+L 176.44 257
+L 176.44 241
+L 152 241
+z
+" style="fill: #c93bfc"/>
+  </g>
+  <g id="swatch-Schaefer100_7-77">
+   <path d="M 178.44 257
+L 202.88 257
+L 202.88 241
+L 178.44 241
+z
+" style="fill: #c839fa"/>
+  </g>
+  <g id="swatch-Schaefer100_7-78">
+   <path d="M 204.88 257
+L 229.32 257
+L 229.32 241
+L 204.88 241
+z
+" style="fill: #c839fb"/>
+  </g>
+  <g id="swatch-Schaefer100_7-79">
+   <path d="M 231.32 257
+L 255.76 257
+L 255.76 241
+L 231.32 241
+z
+" style="fill: #e0f9a5"/>
+  </g>
+  <g id="swatch-Schaefer100_7-80">
+   <path d="M 257.76 257
+L 282.2 257
+L 282.2 241
+L 257.76 241
+z
+" style="fill: #e0f9a6"/>
+  </g>
+  <g id="swatch-Schaefer100_7-81">
+   <path d="M 284.2 257
+L 308.64 257
+L 308.64 241
+L 284.2 241
+z
+" style="fill: #ea9323"/>
+  </g>
+  <g id="swatch-Schaefer100_7-82">
+   <path d="M 310.64 257
+L 335.08 257
+L 335.08 241
+L 310.64 241
+z
+" style="fill: #ea9324"/>
+  </g>
+  <g id="swatch-Schaefer100_7-83">
+   <path d="M 337.08 257
+L 361.52 257
+L 361.52 241
+L 337.08 241
+z
+" style="fill: #e99422"/>
+  </g>
+  <g id="swatch-Schaefer100_7-84">
+   <path d="M 363.52 257
+L 387.96 257
+L 387.96 241
+L 363.52 241
+z
+" style="fill: #e99423"/>
+  </g>
+  <g id="swatch-Schaefer100_7-85">
+   <path d="M 389.96 257
+L 414.4 257
+L 414.4 241
+L 389.96 241
+z
+" style="fill: #e99424"/>
+  </g>
+  <g id="swatch-Schaefer100_7-86">
+   <path d="M 416.4 257
+L 440.84 257
+L 440.84 241
+L 416.4 241
+z
+" style="fill: #e99425"/>
+  </g>
+  <g id="swatch-Schaefer100_7-87">
+   <path d="M 442.84 257
+L 467.28 257
+L 467.28 241
+L 442.84 241
+z
+" style="fill: #ea9425"/>
+  </g>
+  <g id="swatch-Schaefer100_7-88">
+   <path d="M 469.28 257
+L 493.72 257
+L 493.72 241
+L 469.28 241
+z
+" style="fill: #ea9426"/>
+  </g>
+  <g id="swatch-Schaefer100_7-89">
+   <path d="M 495.72 257
+L 520.16 257
+L 520.16 241
+L 495.72 241
+z
+" style="fill: #ea9427"/>
+  </g>
+  <g id="swatch-Schaefer100_7-90">
+   <path d="M 522.16 257
+L 546.6 257
+L 546.6 241
+L 522.16 241
+z
+" style="fill: #d13e4e"/>
+  </g>
+  <g id="swatch-Schaefer100_7-91">
+   <path d="M 548.6 257
+L 573.04 257
+L 573.04 241
+L 548.6 241
+z
+" style="fill: #d13d4f"/>
+  </g>
+  <g id="swatch-Schaefer100_7-92">
+   <path d="M 575.04 257
+L 599.48 257
+L 599.48 241
+L 575.04 241
+z
+" style="fill: #d13d50"/>
+  </g>
+  <g id="swatch-Schaefer100_7-93">
+   <path d="M 601.48 257
+L 625.92 257
+L 625.92 241
+L 601.48 241
+z
+" style="fill: #d13d51"/>
+  </g>
+  <g id="swatch-Schaefer100_7-94">
+   <path d="M 627.92 257
+L 652.36 257
+L 652.36 241
+L 627.92 241
+z
+" style="fill: #d13d4e"/>
+  </g>
+  <g id="swatch-Schaefer100_7-95">
+   <path d="M 654.36 257
+L 678.8 257
+L 678.8 241
+L 654.36 241
+z
+" style="fill: #d13d52"/>
+  </g>
+  <g id="swatch-Schaefer100_7-96">
+   <path d="M 680.8 257
+L 705.24 257
+L 705.24 241
+L 680.8 241
+z
+" style="fill: #d03e4f"/>
+  </g>
+  <g id="swatch-Schaefer100_7-97">
+   <path d="M 707.24 257
+L 731.68 257
+L 731.68 241
+L 707.24 241
+z
+" style="fill: #d03e50"/>
+  </g>
+  <g id="swatch-Schaefer100_7-98">
+   <path d="M 733.68 257
+L 758.12 257
+L 758.12 241
+L 733.68 241
+z
+" style="fill: #d03e51"/>
+  </g>
+  <g id="swatch-Schaefer100_7-99">
+   <path d="M 760.12 257
+L 784.56 257
+L 784.56 241
+L 760.12 241
+z
+" style="fill: #d03e4e"/>
+  </g>
+  <g id="swatch-Schaefer100_7-100">
+   <path d="M 786.56 257
+L 811 257
+L 811 241
+L 786.56 241
+z
+" style="fill: #d03e52"/>
+  </g>
+  <g id="swatch-Schaefer100_17-1">
+   <path d="M 152 299
+L 176.44 299
+L 176.44 283
+L 152 283
+z
+" style="fill: #781288"/>
+  </g>
+  <g id="swatch-Schaefer100_17-2">
+   <path d="M 178.44 299
+L 202.88 299
+L 202.88 283
+L 178.44 283
+z
+" style="fill: #781289"/>
+  </g>
+  <g id="swatch-Schaefer100_17-3">
+   <path d="M 204.88 299
+L 229.32 299
+L 229.32 283
+L 204.88 283
+z
+" style="fill: #78128a"/>
+  </g>
+  <g id="swatch-Schaefer100_17-4">
+   <path d="M 231.32 299
+L 255.76 299
+L 255.76 283
+L 231.32 283
+z
+" style="fill: #78128b"/>
+  </g>
+  <g id="swatch-Schaefer100_17-5">
+   <path d="M 257.76 299
+L 282.2 299
+L 282.2 283
+L 257.76 283
+z
+" style="fill: #ff0002"/>
+  </g>
+  <g id="swatch-Schaefer100_17-6">
+   <path d="M 284.2 299
+L 308.64 299
+L 308.64 283
+L 284.2 283
+z
+" style="fill: #ff0003"/>
+  </g>
+  <g id="swatch-Schaefer100_17-7">
+   <path d="M 310.64 299
+L 335.08 299
+L 335.08 283
+L 310.64 283
+z
+" style="fill: #ff0004"/>
+  </g>
+  <g id="swatch-Schaefer100_17-8">
+   <path d="M 337.08 299
+L 361.52 299
+L 361.52 283
+L 337.08 283
+z
+" style="fill: #4682b5"/>
+  </g>
+  <g id="swatch-Schaefer100_17-9">
+   <path d="M 363.52 299
+L 387.96 299
+L 387.96 283
+L 363.52 283
+z
+" style="fill: #4682b6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-10">
+   <path d="M 389.96 299
+L 414.4 299
+L 414.4 283
+L 389.96 283
+z
+" style="fill: #2bcca5"/>
+  </g>
+  <g id="swatch-Schaefer100_17-11">
+   <path d="M 416.4 299
+L 440.84 299
+L 440.84 283
+L 416.4 283
+z
+" style="fill: #2bcca6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-12">
+   <path d="M 442.84 299
+L 467.28 299
+L 467.28 283
+L 442.84 283
+z
+" style="fill: #2bcca7"/>
+  </g>
+  <g id="swatch-Schaefer100_17-13">
+   <path d="M 469.28 299
+L 493.72 299
+L 493.72 283
+L 469.28 283
+z
+" style="fill: #2bcca8"/>
+  </g>
+  <g id="swatch-Schaefer100_17-14">
+   <path d="M 495.72 299
+L 520.16 299
+L 520.16 283
+L 495.72 283
+z
+" style="fill: #4a9c3d"/>
+  </g>
+  <g id="swatch-Schaefer100_17-15">
+   <path d="M 522.16 299
+L 546.6 299
+L 546.6 283
+L 522.16 283
+z
+" style="fill: #4a9c3e"/>
+  </g>
+  <g id="swatch-Schaefer100_17-16">
+   <path d="M 548.6 299
+L 573.04 299
+L 573.04 283
+L 548.6 283
+z
+" style="fill: #4a9c3f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-17">
+   <path d="M 575.04 299
+L 599.48 299
+L 599.48 283
+L 575.04 283
+z
+" style="fill: #007610"/>
+  </g>
+  <g id="swatch-Schaefer100_17-18">
+   <path d="M 601.48 299
+L 625.92 299
+L 625.92 283
+L 601.48 283
+z
+" style="fill: #007611"/>
+  </g>
+  <g id="swatch-Schaefer100_17-19">
+   <path d="M 627.92 299
+L 652.36 299
+L 652.36 283
+L 627.92 283
+z
+" style="fill: #007612"/>
+  </g>
+  <g id="swatch-Schaefer100_17-20">
+   <path d="M 654.36 299
+L 678.8 299
+L 678.8 283
+L 654.36 283
+z
+" style="fill: #00770f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-21">
+   <path d="M 680.8 299
+L 705.24 299
+L 705.24 283
+L 680.8 283
+z
+" style="fill: #c43afb"/>
+  </g>
+  <g id="swatch-Schaefer100_17-22">
+   <path d="M 707.24 299
+L 731.68 299
+L 731.68 283
+L 707.24 283
+z
+" style="fill: #c43bfb"/>
+  </g>
+  <g id="swatch-Schaefer100_17-23">
+   <path d="M 733.68 299
+L 758.12 299
+L 758.12 283
+L 733.68 283
+z
+" style="fill: #c43bfc"/>
+  </g>
+  <g id="swatch-Schaefer100_17-24">
+   <path d="M 760.12 299
+L 784.56 299
+L 784.56 283
+L 760.12 283
+z
+" style="fill: #c43bfd"/>
+  </g>
+  <g id="swatch-Schaefer100_17-25">
+   <path d="M 786.56 299
+L 811 299
+L 811 283
+L 786.56 283
+z
+" style="fill: #c53afb"/>
+  </g>
+  <g id="swatch-Schaefer100_17-26">
+   <path d="M 152 332
+L 176.44 332
+L 176.44 316
+L 152 316
+z
+" style="fill: #ff99d6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-27">
+   <path d="M 178.44 332
+L 202.88 332
+L 202.88 316
+L 178.44 316
+z
+" style="fill: #ff97d6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-28">
+   <path d="M 204.88 332
+L 229.32 332
+L 229.32 316
+L 204.88 316
+z
+" style="fill: #7a8733"/>
+  </g>
+  <g id="swatch-Schaefer100_17-29">
+   <path d="M 231.32 332
+L 255.76 332
+L 255.76 316
+L 231.32 316
+z
+" style="fill: #dcf8a5"/>
+  </g>
+  <g id="swatch-Schaefer100_17-30">
+   <path d="M 257.76 332
+L 282.2 332
+L 282.2 316
+L 257.76 316
+z
+" style="fill: #dcf8a6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-31">
+   <path d="M 284.2 332
+L 308.64 332
+L 308.64 316
+L 284.2 316
+z
+" style="fill: #e69424"/>
+  </g>
+  <g id="swatch-Schaefer100_17-32">
+   <path d="M 310.64 332
+L 335.08 332
+L 335.08 316
+L 310.64 316
+z
+" style="fill: #e69524"/>
+  </g>
+  <g id="swatch-Schaefer100_17-33">
+   <path d="M 337.08 332
+L 361.52 332
+L 361.52 316
+L 337.08 316
+z
+" style="fill: #e69525"/>
+  </g>
+  <g id="swatch-Schaefer100_17-34">
+   <path d="M 363.52 332
+L 387.96 332
+L 387.96 316
+L 363.52 316
+z
+" style="fill: #88324b"/>
+  </g>
+  <g id="swatch-Schaefer100_17-35">
+   <path d="M 389.96 332
+L 414.4 332
+L 414.4 316
+L 389.96 316
+z
+" style="fill: #778cb1"/>
+  </g>
+  <g id="swatch-Schaefer100_17-36">
+   <path d="M 416.4 332
+L 440.84 332
+L 440.84 316
+L 416.4 316
+z
+" style="fill: #778cb2"/>
+  </g>
+  <g id="swatch-Schaefer100_17-37">
+   <path d="M 442.84 332
+L 467.28 332
+L 467.28 316
+L 442.84 316
+z
+" style="fill: #778cb3"/>
+  </g>
+  <g id="swatch-Schaefer100_17-38">
+   <path d="M 469.28 332
+L 493.72 332
+L 493.72 316
+L 469.28 316
+z
+" style="fill: #ffff02"/>
+  </g>
+  <g id="swatch-Schaefer100_17-39">
+   <path d="M 495.72 332
+L 520.16 332
+L 520.16 316
+L 495.72 316
+z
+" style="fill: #fffe01"/>
+  </g>
+  <g id="swatch-Schaefer100_17-40">
+   <path d="M 522.16 332
+L 546.6 332
+L 546.6 316
+L 522.16 316
+z
+" style="fill: #feff01"/>
+  </g>
+  <g id="swatch-Schaefer100_17-41">
+   <path d="M 548.6 332
+L 573.04 332
+L 573.04 316
+L 548.6 316
+z
+" style="fill: #cd3e4f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-42">
+   <path d="M 575.04 332
+L 599.48 332
+L 599.48 316
+L 575.04 316
+z
+" style="fill: #cd3e50"/>
+  </g>
+  <g id="swatch-Schaefer100_17-43">
+   <path d="M 601.48 332
+L 625.92 332
+L 625.92 316
+L 601.48 316
+z
+" style="fill: #cd3e51"/>
+  </g>
+  <g id="swatch-Schaefer100_17-44">
+   <path d="M 627.92 332
+L 652.36 332
+L 652.36 316
+L 627.92 316
+z
+" style="fill: #cd3f4f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-45">
+   <path d="M 654.36 332
+L 678.8 332
+L 678.8 316
+L 654.36 316
+z
+" style="fill: #cd3f50"/>
+  </g>
+  <g id="swatch-Schaefer100_17-46">
+   <path d="M 680.8 332
+L 705.24 332
+L 705.24 316
+L 680.8 316
+z
+" style="fill: #ce3e4f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-47">
+   <path d="M 707.24 332
+L 731.68 332
+L 731.68 316
+L 707.24 316
+z
+" style="fill: #ce3e50"/>
+  </g>
+  <g id="swatch-Schaefer100_17-48">
+   <path d="M 733.68 332
+L 758.12 332
+L 758.12 316
+L 733.68 316
+z
+" style="fill: #000084"/>
+  </g>
+  <g id="swatch-Schaefer100_17-49">
+   <path d="M 760.12 332
+L 784.56 332
+L 784.56 316
+L 760.12 316
+z
+" style="fill: #000183"/>
+  </g>
+  <g id="swatch-Schaefer100_17-50">
+   <path d="M 786.56 332
+L 811 332
+L 811 316
+L 786.56 316
+z
+" style="fill: #0929fa"/>
+  </g>
+  <g id="swatch-Schaefer100_17-51">
+   <path d="M 152 365
+L 176.44 365
+L 176.44 349
+L 152 349
+z
+" style="fill: #7c1388"/>
+  </g>
+  <g id="swatch-Schaefer100_17-52">
+   <path d="M 178.44 365
+L 202.88 365
+L 202.88 349
+L 178.44 349
+z
+" style="fill: #7c1389"/>
+  </g>
+  <g id="swatch-Schaefer100_17-53">
+   <path d="M 204.88 365
+L 229.32 365
+L 229.32 349
+L 204.88 349
+z
+" style="fill: #7c138a"/>
+  </g>
+  <g id="swatch-Schaefer100_17-54">
+   <path d="M 231.32 365
+L 255.76 365
+L 255.76 349
+L 231.32 349
+z
+" style="fill: #fa0002"/>
+  </g>
+  <g id="swatch-Schaefer100_17-55">
+   <path d="M 257.76 365
+L 282.2 365
+L 282.2 349
+L 257.76 349
+z
+" style="fill: #fa0003"/>
+  </g>
+  <g id="swatch-Schaefer100_17-56">
+   <path d="M 284.2 365
+L 308.64 365
+L 308.64 349
+L 284.2 349
+z
+" style="fill: #fa0004"/>
+  </g>
+  <g id="swatch-Schaefer100_17-57">
+   <path d="M 310.64 365
+L 335.08 365
+L 335.08 349
+L 310.64 349
+z
+" style="fill: #4a83b6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-58">
+   <path d="M 337.08 365
+L 361.52 365
+L 361.52 349
+L 337.08 349
+z
+" style="fill: #4a83b7"/>
+  </g>
+  <g id="swatch-Schaefer100_17-59">
+   <path d="M 363.52 365
+L 387.96 365
+L 387.96 349
+L 363.52 349
+z
+" style="fill: #4a83b8"/>
+  </g>
+  <g id="swatch-Schaefer100_17-60">
+   <path d="M 389.96 365
+L 414.4 365
+L 414.4 349
+L 389.96 349
+z
+" style="fill: #4a83b9"/>
+  </g>
+  <g id="swatch-Schaefer100_17-61">
+   <path d="M 416.4 365
+L 440.84 365
+L 440.84 349
+L 416.4 349
+z
+" style="fill: #2fcda5"/>
+  </g>
+  <g id="swatch-Schaefer100_17-62">
+   <path d="M 442.84 365
+L 467.28 365
+L 467.28 349
+L 442.84 349
+z
+" style="fill: #2fcda6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-63">
+   <path d="M 469.28 365
+L 493.72 365
+L 493.72 349
+L 469.28 349
+z
+" style="fill: #2fcda7"/>
+  </g>
+  <g id="swatch-Schaefer100_17-64">
+   <path d="M 495.72 365
+L 520.16 365
+L 520.16 349
+L 495.72 349
+z
+" style="fill: #2fcda8"/>
+  </g>
+  <g id="swatch-Schaefer100_17-65">
+   <path d="M 522.16 365
+L 546.6 365
+L 546.6 349
+L 522.16 349
+z
+" style="fill: #4f9b3e"/>
+  </g>
+  <g id="swatch-Schaefer100_17-66">
+   <path d="M 548.6 365
+L 573.04 365
+L 573.04 349
+L 548.6 349
+z
+" style="fill: #4f9b3f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-67">
+   <path d="M 575.04 365
+L 599.48 365
+L 599.48 349
+L 575.04 349
+z
+" style="fill: #4f9b40"/>
+  </g>
+  <g id="swatch-Schaefer100_17-68">
+   <path d="M 601.48 365
+L 625.92 365
+L 625.92 349
+L 601.48 349
+z
+" style="fill: #057610"/>
+  </g>
+  <g id="swatch-Schaefer100_17-69">
+   <path d="M 627.92 365
+L 652.36 365
+L 652.36 349
+L 627.92 349
+z
+" style="fill: #057611"/>
+  </g>
+  <g id="swatch-Schaefer100_17-70">
+   <path d="M 654.36 365
+L 678.8 365
+L 678.8 349
+L 654.36 349
+z
+" style="fill: #05770f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-71">
+   <path d="M 680.8 365
+L 705.24 365
+L 705.24 349
+L 680.8 349
+z
+" style="fill: #c83afa"/>
+  </g>
+  <g id="swatch-Schaefer100_17-72">
+   <path d="M 707.24 365
+L 731.68 365
+L 731.68 349
+L 707.24 349
+z
+" style="fill: #c73afb"/>
+  </g>
+  <g id="swatch-Schaefer100_17-73">
+   <path d="M 733.68 365
+L 758.12 365
+L 758.12 349
+L 733.68 349
+z
+" style="fill: #c739fb"/>
+  </g>
+  <g id="swatch-Schaefer100_17-74">
+   <path d="M 760.12 365
+L 784.56 365
+L 784.56 349
+L 760.12 349
+z
+" style="fill: #c739fc"/>
+  </g>
+  <g id="swatch-Schaefer100_17-75">
+   <path d="M 786.56 365
+L 811 365
+L 811 349
+L 786.56 349
+z
+" style="fill: #fa98d6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-76">
+   <path d="M 152 398
+L 176.44 398
+L 176.44 382
+L 152 382
+z
+" style="fill: #fa97d6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-77">
+   <path d="M 178.44 398
+L 202.88 398
+L 202.88 382
+L 178.44 382
+z
+" style="fill: #fa99d6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-78">
+   <path d="M 204.88 398
+L 229.32 398
+L 229.32 382
+L 204.88 382
+z
+" style="fill: #7e8734"/>
+  </g>
+  <g id="swatch-Schaefer100_17-79">
+   <path d="M 231.32 398
+L 255.76 398
+L 255.76 382
+L 231.32 382
+z
+" style="fill: #e0f8a6"/>
+  </g>
+  <g id="swatch-Schaefer100_17-80">
+   <path d="M 257.76 398
+L 282.2 398
+L 282.2 382
+L 257.76 382
+z
+" style="fill: #ea9323"/>
+  </g>
+  <g id="swatch-Schaefer100_17-81">
+   <path d="M 284.2 398
+L 308.64 398
+L 308.64 382
+L 284.2 382
+z
+" style="fill: #e99423"/>
+  </g>
+  <g id="swatch-Schaefer100_17-82">
+   <path d="M 310.64 398
+L 335.08 398
+L 335.08 382
+L 310.64 382
+z
+" style="fill: #e99424"/>
+  </g>
+  <g id="swatch-Schaefer100_17-83">
+   <path d="M 337.08 398
+L 361.52 398
+L 361.52 382
+L 337.08 382
+z
+" style="fill: #8c334c"/>
+  </g>
+  <g id="swatch-Schaefer100_17-84">
+   <path d="M 363.52 398
+L 387.96 398
+L 387.96 382
+L 363.52 382
+z
+" style="fill: #8b324a"/>
+  </g>
+  <g id="swatch-Schaefer100_17-85">
+   <path d="M 389.96 398
+L 414.4 398
+L 414.4 382
+L 389.96 382
+z
+" style="fill: #8b314b"/>
+  </g>
+  <g id="swatch-Schaefer100_17-86">
+   <path d="M 416.4 398
+L 440.84 398
+L 440.84 382
+L 416.4 382
+z
+" style="fill: #8b314a"/>
+  </g>
+  <g id="swatch-Schaefer100_17-87">
+   <path d="M 442.84 398
+L 467.28 398
+L 467.28 382
+L 442.84 382
+z
+" style="fill: #7b8db1"/>
+  </g>
+  <g id="swatch-Schaefer100_17-88">
+   <path d="M 469.28 398
+L 493.72 398
+L 493.72 382
+L 469.28 382
+z
+" style="fill: #7b8db2"/>
+  </g>
+  <g id="swatch-Schaefer100_17-89">
+   <path d="M 495.72 398
+L 520.16 398
+L 520.16 382
+L 495.72 382
+z
+" style="fill: #fbfe02"/>
+  </g>
+  <g id="swatch-Schaefer100_17-90">
+   <path d="M 522.16 398
+L 546.6 398
+L 546.6 382
+L 522.16 382
+z
+" style="fill: #fbff03"/>
+  </g>
+  <g id="swatch-Schaefer100_17-91">
+   <path d="M 548.6 398
+L 573.04 398
+L 573.04 382
+L 548.6 382
+z
+" style="fill: #fbfd01"/>
+  </g>
+  <g id="swatch-Schaefer100_17-92">
+   <path d="M 575.04 398
+L 599.48 398
+L 599.48 382
+L 575.04 382
+z
+" style="fill: #f9ff01"/>
+  </g>
+  <g id="swatch-Schaefer100_17-93">
+   <path d="M 601.48 398
+L 625.92 398
+L 625.92 382
+L 601.48 382
+z
+" style="fill: #d23f50"/>
+  </g>
+  <g id="swatch-Schaefer100_17-94">
+   <path d="M 627.92 398
+L 652.36 398
+L 652.36 382
+L 627.92 382
+z
+" style="fill: #d13e4e"/>
+  </g>
+  <g id="swatch-Schaefer100_17-95">
+   <path d="M 654.36 398
+L 678.8 398
+L 678.8 382
+L 654.36 382
+z
+" style="fill: #d13e4f"/>
+  </g>
+  <g id="swatch-Schaefer100_17-96">
+   <path d="M 680.8 398
+L 705.24 398
+L 705.24 382
+L 680.8 382
+z
+" style="fill: #050083"/>
+  </g>
+  <g id="swatch-Schaefer100_17-97">
+   <path d="M 707.24 398
+L 731.68 398
+L 731.68 382
+L 707.24 382
+z
+" style="fill: #050084"/>
+  </g>
+  <g id="swatch-Schaefer100_17-98">
+   <path d="M 733.68 398
+L 758.12 398
+L 758.12 382
+L 733.68 382
+z
+" style="fill: #1030ff"/>
+  </g>
+  <g id="swatch-Schaefer100_17-99">
+   <path d="M 760.12 398
+L 784.56 398
+L 784.56 382
+L 760.12 382
+z
+" style="fill: #0d29fa"/>
+  </g>
+  <g id="swatch-Schaefer100_17-100">
+   <path d="M 786.56 398
+L 811 398
+L 811 382
+L 786.56 382
+z
+" style="fill: #0d29fb"/>
+  </g>
+  <g id="swatch-DK34-1">
+   <path d="M 152 440
+L 188.882353 440
+L 188.882353 424
+L 152 424
+z
+" style="fill: #196428"/>
+  </g>
+  <g id="swatch-DK34-2">
+   <path d="M 190.882353 440
+L 227.764706 440
+L 227.764706 424
+L 190.882353 424
+z
+" style="fill: #7d64a0"/>
+  </g>
+  <g id="swatch-DK34-3">
+   <path d="M 229.764706 440
+L 266.647059 440
+L 266.647059 424
+L 229.764706 424
+z
+" style="fill: #641900"/>
+  </g>
+  <g id="swatch-DK34-4">
+   <path d="M 268.647059 440
+L 305.529412 440
+L 305.529412 424
+L 268.647059 424
+z
+" style="fill: #dc1464"/>
+  </g>
+  <g id="swatch-DK34-5">
+   <path d="M 307.529412 440
+L 344.411765 440
+L 344.411765 424
+L 307.529412 424
+z
+" style="fill: #dc140a"/>
+  </g>
+  <g id="swatch-DK34-6">
+   <path d="M 346.411765 440
+L 383.294118 440
+L 383.294118 424
+L 346.411765 424
+z
+" style="fill: #b4dc8c"/>
+  </g>
+  <g id="swatch-DK34-7">
+   <path d="M 385.294118 440
+L 422.176471 440
+L 422.176471 424
+L 385.294118 424
+z
+" style="fill: #dc3cdc"/>
+  </g>
+  <g id="swatch-DK34-8">
+   <path d="M 424.176471 440
+L 461.058824 440
+L 461.058824 424
+L 424.176471 424
+z
+" style="fill: #b42878"/>
+  </g>
+  <g id="swatch-DK34-9">
+   <path d="M 463.058824 440
+L 499.941176 440
+L 499.941176 424
+L 463.058824 424
+z
+" style="fill: #8c148c"/>
+  </g>
+  <g id="swatch-DK34-10">
+   <path d="M 501.941176 440
+L 538.823529 440
+L 538.823529 424
+L 501.941176 424
+z
+" style="fill: #141e8c"/>
+  </g>
+  <g id="swatch-DK34-11">
+   <path d="M 540.823529 440
+L 577.705882 440
+L 577.705882 424
+L 540.823529 424
+z
+" style="fill: #234b32"/>
+  </g>
+  <g id="swatch-DK34-12">
+   <path d="M 579.705882 440
+L 616.588235 440
+L 616.588235 424
+L 579.705882 424
+z
+" style="fill: #e18c8c"/>
+  </g>
+  <g id="swatch-DK34-13">
+   <path d="M 618.588235 440
+L 655.470588 440
+L 655.470588 424
+L 618.588235 424
+z
+" style="fill: #c8234b"/>
+  </g>
+  <g id="swatch-DK34-14">
+   <path d="M 657.470588 440
+L 694.352941 440
+L 694.352941 424
+L 657.470588 424
+z
+" style="fill: #a06432"/>
+  </g>
+  <g id="swatch-DK34-15">
+   <path d="M 696.352941 440
+L 733.235294 440
+L 733.235294 424
+L 696.352941 424
+z
+" style="fill: #14dc3c"/>
+  </g>
+  <g id="swatch-DK34-16">
+   <path d="M 735.235294 440
+L 772.117647 440
+L 772.117647 424
+L 735.235294 424
+z
+" style="fill: #3cdc3c"/>
+  </g>
+  <g id="swatch-DK34-17">
+   <path d="M 774.117647 440
+L 811 440
+L 811 424
+L 774.117647 424
+z
+" style="fill: #dcb48c"/>
+  </g>
+  <g id="swatch-DK34-18">
+   <path d="M 152 473
+L 188.882353 473
+L 188.882353 457
+L 152 457
+z
+" style="fill: #146432"/>
+  </g>
+  <g id="swatch-DK34-19">
+   <path d="M 190.882353 473
+L 227.764706 473
+L 227.764706 457
+L 190.882353 457
+z
+" style="fill: #dc3c14"/>
+  </g>
+  <g id="swatch-DK34-20">
+   <path d="M 229.764706 473
+L 266.647059 473
+L 266.647059 457
+L 229.764706 457
+z
+" style="fill: #78643c"/>
+  </g>
+  <g id="swatch-DK34-21">
+   <path d="M 268.647059 473
+L 305.529412 473
+L 305.529412 457
+L 268.647059 457
+z
+" style="fill: #dc1414"/>
+  </g>
+  <g id="swatch-DK34-22">
+   <path d="M 307.529412 473
+L 344.411765 473
+L 344.411765 457
+L 307.529412 457
+z
+" style="fill: #dcb4dc"/>
+  </g>
+  <g id="swatch-DK34-23">
+   <path d="M 346.411765 473
+L 383.294118 473
+L 383.294118 457
+L 346.411765 457
+z
+" style="fill: #3c14dc"/>
+  </g>
+  <g id="swatch-DK34-24">
+   <path d="M 385.294118 473
+L 422.176471 473
+L 422.176471 457
+L 385.294118 457
+z
+" style="fill: #a08cb4"/>
+  </g>
+  <g id="swatch-DK34-25">
+   <path d="M 424.176471 473
+L 461.058824 473
+L 461.058824 457
+L 424.176471 457
+z
+" style="fill: #50148c"/>
+  </g>
+  <g id="swatch-DK34-26">
+   <path d="M 463.058824 473
+L 499.941176 473
+L 499.941176 457
+L 463.058824 457
+z
+" style="fill: #4b327d"/>
+  </g>
+  <g id="swatch-DK34-27">
+   <path d="M 501.941176 473
+L 538.823529 473
+L 538.823529 457
+L 501.941176 457
+z
+" style="fill: #14dca0"/>
+  </g>
+  <g id="swatch-DK34-28">
+   <path d="M 540.823529 473
+L 577.705882 473
+L 577.705882 457
+L 540.823529 457
+z
+" style="fill: #14b48c"/>
+  </g>
+  <g id="swatch-DK34-29">
+   <path d="M 579.705882 473
+L 616.588235 473
+L 616.588235 457
+L 579.705882 457
+z
+" style="fill: #8cdcdc"/>
+  </g>
+  <g id="swatch-DK34-30">
+   <path d="M 618.588235 473
+L 655.470588 473
+L 655.470588 457
+L 618.588235 457
+z
+" style="fill: #50a014"/>
+  </g>
+  <g id="swatch-DK34-31">
+   <path d="M 657.470588 473
+L 694.352941 473
+L 694.352941 457
+L 657.470588 457
+z
+" style="fill: #640064"/>
+  </g>
+  <g id="swatch-DK34-32">
+   <path d="M 696.352941 473
+L 733.235294 473
+L 733.235294 457
+L 696.352941 457
+z
+" style="fill: #464646"/>
+  </g>
+  <g id="swatch-DK34-33">
+   <path d="M 735.235294 473
+L 772.117647 473
+L 772.117647 457
+L 735.235294 457
+z
+" style="fill: #9696c8"/>
+  </g>
+  <g id="swatch-DK34-34">
+   <path d="M 774.117647 473
+L 811 473
+L 811 457
+L 774.117647 457
+z
+" style="fill: #ffc020"/>
+  </g>
+  <g id="swatch-SUIT34-1">
+   <path d="M 152 515
+L 188.882353 515
+L 188.882353 499
+L 152 499
+z
+" style="fill: #ccff00"/>
+  </g>
+  <g id="swatch-SUIT34-2">
+   <path d="M 190.882353 515
+L 227.764706 515
+L 227.764706 499
+L 190.882353 499
+z
+" style="fill: #b8e600"/>
+  </g>
+  <g id="swatch-SUIT34-3">
+   <path d="M 229.764706 515
+L 266.647059 515
+L 266.647059 499
+L 229.764706 499
+z
+" style="fill: #00e65c"/>
+  </g>
+  <g id="swatch-SUIT34-4">
+   <path d="M 268.647059 515
+L 305.529412 515
+L 305.529412 499
+L 268.647059 499
+z
+" style="fill: #00ff66"/>
+  </g>
+  <g id="swatch-SUIT34-5">
+   <path d="M 307.529412 515
+L 344.411765 515
+L 344.411765 499
+L 307.529412 499
+z
+" style="fill: #0066ff"/>
+  </g>
+  <g id="swatch-SUIT34-6">
+   <path d="M 346.411765 515
+L 383.294118 515
+L 383.294118 499
+L 346.411765 499
+z
+" style="fill: #0052cc"/>
+  </g>
+  <g id="swatch-SUIT34-7">
+   <path d="M 385.294118 515
+L 422.176471 515
+L 422.176471 499
+L 385.294118 499
+z
+" style="fill: #0066ff"/>
+  </g>
+  <g id="swatch-SUIT34-8">
+   <path d="M 424.176471 515
+L 461.058824 515
+L 461.058824 499
+L 424.176471 499
+z
+" style="fill: #cc00ff"/>
+  </g>
+  <g id="swatch-SUIT34-9">
+   <path d="M 463.058824 515
+L 499.941176 515
+L 499.941176 499
+L 463.058824 499
+z
+" style="fill: #a300cc"/>
+  </g>
+  <g id="swatch-SUIT34-10">
+   <path d="M 501.941176 515
+L 538.823529 515
+L 538.823529 499
+L 501.941176 499
+z
+" style="fill: #cc00ff"/>
+  </g>
+  <g id="swatch-SUIT34-11">
+   <path d="M 540.823529 515
+L 577.705882 515
+L 577.705882 499
+L 540.823529 499
+z
+" style="fill: #ff0000"/>
+  </g>
+  <g id="swatch-SUIT34-12">
+   <path d="M 579.705882 515
+L 616.588235 515
+L 616.588235 499
+L 579.705882 499
+z
+" style="fill: #cc0000"/>
+  </g>
+  <g id="swatch-SUIT34-13">
+   <path d="M 618.588235 515
+L 655.470588 515
+L 655.470588 499
+L 618.588235 499
+z
+" style="fill: #ff0000"/>
+  </g>
+  <g id="swatch-SUIT34-14">
+   <path d="M 657.470588 515
+L 694.352941 515
+L 694.352941 499
+L 657.470588 499
+z
+" style="fill: #ff9900"/>
+  </g>
+  <g id="swatch-SUIT34-15">
+   <path d="M 696.352941 515
+L 733.235294 515
+L 733.235294 499
+L 696.352941 499
+z
+" style="fill: #cc7a00"/>
+  </g>
+  <g id="swatch-SUIT34-16">
+   <path d="M 735.235294 515
+L 772.117647 515
+L 772.117647 499
+L 735.235294 499
+z
+" style="fill: #ff9900"/>
+  </g>
+  <g id="swatch-SUIT34-17">
+   <path d="M 774.117647 515
+L 811 515
+L 811 499
+L 774.117647 499
+z
+" style="fill: #33ff00"/>
+  </g>
+  <g id="swatch-SUIT34-18">
+   <path d="M 152 548
+L 188.882353 548
+L 188.882353 532
+L 152 532
+z
+" style="fill: #29cc00"/>
+  </g>
+  <g id="swatch-SUIT34-19">
+   <path d="M 190.882353 548
+L 227.764706 548
+L 227.764706 532
+L 190.882353 532
+z
+" style="fill: #33ff00"/>
+  </g>
+  <g id="swatch-SUIT34-20">
+   <path d="M 229.764706 548
+L 266.647059 548
+L 266.647059 532
+L 229.764706 532
+z
+" style="fill: #00ffff"/>
+  </g>
+  <g id="swatch-SUIT34-21">
+   <path d="M 268.647059 548
+L 305.529412 548
+L 305.529412 532
+L 268.647059 532
+z
+" style="fill: #00cccc"/>
+  </g>
+  <g id="swatch-SUIT34-22">
+   <path d="M 307.529412 548
+L 344.411765 548
+L 344.411765 532
+L 307.529412 532
+z
+" style="fill: #00ffff"/>
+  </g>
+  <g id="swatch-SUIT34-23">
+   <path d="M 346.411765 548
+L 383.294118 548
+L 383.294118 532
+L 346.411765 532
+z
+" style="fill: #3300ff"/>
+  </g>
+  <g id="swatch-SUIT34-24">
+   <path d="M 385.294118 548
+L 422.176471 548
+L 422.176471 532
+L 385.294118 532
+z
+" style="fill: #2900cc"/>
+  </g>
+  <g id="swatch-SUIT34-25">
+   <path d="M 424.176471 548
+L 461.058824 548
+L 461.058824 532
+L 424.176471 532
+z
+" style="fill: #3300ff"/>
+  </g>
+  <g id="swatch-SUIT34-26">
+   <path d="M 463.058824 548
+L 499.941176 548
+L 499.941176 532
+L 463.058824 532
+z
+" style="fill: #ff0099"/>
+  </g>
+  <g id="swatch-SUIT34-27">
+   <path d="M 501.941176 548
+L 538.823529 548
+L 538.823529 532
+L 501.941176 532
+z
+" style="fill: #cc007a"/>
+  </g>
+  <g id="swatch-SUIT34-28">
+   <path d="M 540.823529 548
+L 577.705882 548
+L 577.705882 532
+L 540.823529 532
+z
+" style="fill: #ff0099"/>
+  </g>
+  <g id="swatch-SUIT34-29">
+   <path d="M 579.705882 548
+L 616.588235 548
+L 616.588235 532
+L 579.705882 532
+z
+" style="fill: #4d4d4d"/>
+  </g>
+  <g id="swatch-SUIT34-30">
+   <path d="M 618.588235 548
+L 655.470588 548
+L 655.470588 532
+L 618.588235 532
+z
+" style="fill: #4d4d4d"/>
+  </g>
+  <g id="swatch-SUIT34-31">
+   <path d="M 657.470588 548
+L 694.352941 548
+L 694.352941 532
+L 657.470588 532
+z
+" style="fill: #808080"/>
+  </g>
+  <g id="swatch-SUIT34-32">
+   <path d="M 696.352941 548
+L 733.235294 548
+L 733.235294 532
+L 696.352941 532
+z
+" style="fill: #808080"/>
+  </g>
+  <g id="swatch-SUIT34-33">
+   <path d="M 735.235294 548
+L 772.117647 548
+L 772.117647 532
+L 735.235294 532
+z
+" style="fill: #b3b3b3"/>
+  </g>
+  <g id="swatch-SUIT34-34">
+   <path d="M 774.117647 548
+L 811 548
+L 811 532
+L 774.117647 532
+z
+" style="fill: #b3b3b3"/>
+  </g>
+  <g id="swatch-MDTB10-1">
+   <path d="M 152 590
+L 216.1 590
+L 216.1 574
+L 152 574
+z
+" style="fill: #2ea698"/>
+  </g>
+  <g id="swatch-MDTB10-2">
+   <path d="M 218.1 590
+L 282.2 590
+L 282.2 574
+L 218.1 574
+z
+" style="fill: #559720"/>
+  </g>
+  <g id="swatch-MDTB10-3">
+   <path d="M 284.2 590
+L 348.3 590
+L 348.3 574
+L 284.2 574
+z
+" style="fill: #336693"/>
+  </g>
+  <g id="swatch-MDTB10-4">
+   <path d="M 350.3 590
+L 414.4 590
+L 414.4 574
+L 350.3 574
+z
+" style="fill: #0f197e"/>
+  </g>
+  <g id="swatch-MDTB10-5">
+   <path d="M 416.4 590
+L 480.5 590
+L 480.5 574
+L 416.4 574
+z
+" style="fill: #a518a2"/>
+  </g>
+  <g id="swatch-MDTB10-6">
+   <path d="M 482.5 590
+L 546.6 590
+L 546.6 574
+L 482.5 574
+z
+" style="fill: #af2c47"/>
+  </g>
+  <g id="swatch-MDTB10-7">
+   <path d="M 548.6 590
+L 612.7 590
+L 612.7 574
+L 548.6 574
+z
+" style="fill: #e17eb0"/>
+  </g>
+  <g id="swatch-MDTB10-8">
+   <path d="M 614.7 590
+L 678.8 590
+L 678.8 574
+L 614.7 574
+z
+" style="fill: #eca108"/>
+  </g>
+  <g id="swatch-MDTB10-9">
+   <path d="M 680.8 590
+L 744.9 590
+L 744.9 574
+L 680.8 574
+z
+" style="fill: #fcda76"/>
+  </g>
+  <g id="swatch-MDTB10-10">
+   <path d="M 746.9 590
+L 811 590
+L 811 574
+L 746.9 574
+z
+" style="fill: #7776f6"/>
+  </g>
+  <g id="swatch-NETTE32-1">
+   <path d="M 152 632
+L 191.3125 632
+L 191.3125 616
+L 152 616
+z
+" style="fill: #804ea0"/>
+  </g>
+  <g id="swatch-NETTE32-2">
+   <path d="M 193.3125 632
+L 232.625 632
+L 232.625 616
+L 193.3125 616
+z
+" style="fill: #9d29e0"/>
+  </g>
+  <g id="swatch-NETTE32-3">
+   <path d="M 234.625 632
+L 273.9375 632
+L 273.9375 616
+L 234.625 616
+z
+" style="fill: #65b6f9"/>
+  </g>
+  <g id="swatch-NETTE32-4">
+   <path d="M 275.9375 632
+L 315.25 632
+L 315.25 616
+L 275.9375 616
+z
+" style="fill: #62ff76"/>
+  </g>
+  <g id="swatch-NETTE32-5">
+   <path d="M 317.25 632
+L 356.5625 632
+L 356.5625 616
+L 317.25 616
+z
+" style="fill: #8a89ff"/>
+  </g>
+  <g id="swatch-NETTE32-6">
+   <path d="M 358.5625 632
+L 397.875 632
+L 397.875 616
+L 358.5625 616
+z
+" style="fill: #534ee1"/>
+  </g>
+  <g id="swatch-NETTE32-7">
+   <path d="M 399.875 632
+L 439.1875 632
+L 439.1875 616
+L 399.875 616
+z
+" style="fill: #5fffff"/>
+  </g>
+  <g id="swatch-NETTE32-8">
+   <path d="M 441.1875 632
+L 480.5 632
+L 480.5 616
+L 441.1875 616
+z
+" style="fill: #ae3e49"/>
+  </g>
+  <g id="swatch-NETTE32-9">
+   <path d="M 482.5 632
+L 521.8125 632
+L 521.8125 616
+L 482.5 616
+z
+" style="fill: #ff6bb3"/>
+  </g>
+  <g id="swatch-NETTE32-10">
+   <path d="M 523.8125 632
+L 563.125 632
+L 563.125 616
+L 523.8125 616
+z
+" style="fill: #f053ff"/>
+  </g>
+  <g id="swatch-NETTE32-11">
+   <path d="M 565.125 632
+L 604.4375 632
+L 604.4375 616
+L 565.125 616
+z
+" style="fill: #d01e82"/>
+  </g>
+  <g id="swatch-NETTE32-12">
+   <path d="M 606.4375 632
+L 645.75 632
+L 645.75 616
+L 606.4375 616
+z
+" style="fill: #fbc221"/>
+  </g>
+  <g id="swatch-NETTE32-13">
+   <path d="M 647.75 632
+L 687.0625 632
+L 687.0625 616
+L 647.75 616
+z
+" style="fill: #dbff48"/>
+  </g>
+  <g id="swatch-NETTE32-14">
+   <path d="M 689.0625 632
+L 728.375 632
+L 728.375 616
+L 689.0625 616
+z
+" style="fill: #d8ffc7"/>
+  </g>
+  <g id="swatch-NETTE32-15">
+   <path d="M 730.375 632
+L 769.6875 632
+L 769.6875 616
+L 730.375 616
+z
+" style="fill: #ffffd3"/>
+  </g>
+  <g id="swatch-NETTE32-16">
+   <path d="M 771.6875 632
+L 811 632
+L 811 616
+L 771.6875 616
+z
+" style="fill: #52bc5d"/>
+  </g>
+  <g id="swatch-NETTE32-17">
+   <path d="M 152 665
+L 191.3125 665
+L 191.3125 649
+L 152 649
+z
+" style="fill: #804ea0"/>
+  </g>
+  <g id="swatch-NETTE32-18">
+   <path d="M 193.3125 665
+L 232.625 665
+L 232.625 649
+L 193.3125 649
+z
+" style="fill: #9d29e0"/>
+  </g>
+  <g id="swatch-NETTE32-19">
+   <path d="M 234.625 665
+L 273.9375 665
+L 273.9375 649
+L 234.625 649
+z
+" style="fill: #65b6f9"/>
+  </g>
+  <g id="swatch-NETTE32-20">
+   <path d="M 275.9375 665
+L 315.25 665
+L 315.25 649
+L 275.9375 649
+z
+" style="fill: #62ff76"/>
+  </g>
+  <g id="swatch-NETTE32-21">
+   <path d="M 317.25 665
+L 356.5625 665
+L 356.5625 649
+L 317.25 649
+z
+" style="fill: #8a89ff"/>
+  </g>
+  <g id="swatch-NETTE32-22">
+   <path d="M 358.5625 665
+L 397.875 665
+L 397.875 649
+L 358.5625 649
+z
+" style="fill: #534ee1"/>
+  </g>
+  <g id="swatch-NETTE32-23">
+   <path d="M 399.875 665
+L 439.1875 665
+L 439.1875 649
+L 399.875 649
+z
+" style="fill: #5fffff"/>
+  </g>
+  <g id="swatch-NETTE32-24">
+   <path d="M 441.1875 665
+L 480.5 665
+L 480.5 649
+L 441.1875 649
+z
+" style="fill: #ae3e49"/>
+  </g>
+  <g id="swatch-NETTE32-25">
+   <path d="M 482.5 665
+L 521.8125 665
+L 521.8125 649
+L 482.5 649
+z
+" style="fill: #ff6bb3"/>
+  </g>
+  <g id="swatch-NETTE32-26">
+   <path d="M 523.8125 665
+L 563.125 665
+L 563.125 649
+L 523.8125 649
+z
+" style="fill: #f053ff"/>
+  </g>
+  <g id="swatch-NETTE32-27">
+   <path d="M 565.125 665
+L 604.4375 665
+L 604.4375 649
+L 565.125 649
+z
+" style="fill: #d01e82"/>
+  </g>
+  <g id="swatch-NETTE32-28">
+   <path d="M 606.4375 665
+L 645.75 665
+L 645.75 649
+L 606.4375 649
+z
+" style="fill: #fbc221"/>
+  </g>
+  <g id="swatch-NETTE32-29">
+   <path d="M 647.75 665
+L 687.0625 665
+L 687.0625 649
+L 647.75 649
+z
+" style="fill: #dbff48"/>
+  </g>
+  <g id="swatch-NETTE32-30">
+   <path d="M 689.0625 665
+L 728.375 665
+L 728.375 649
+L 689.0625 649
+z
+" style="fill: #d8ffc7"/>
+  </g>
+  <g id="swatch-NETTE32-31">
+   <path d="M 730.375 665
+L 769.6875 665
+L 769.6875 649
+L 730.375 649
+z
+" style="fill: #ffffd3"/>
+  </g>
+  <g id="swatch-NETTE32-32">
+   <path d="M 771.6875 665
+L 811 665
+L 811 649
+L 771.6875 649
+z
+" style="fill: #52bc5d"/>
+  </g>
+  <g id="clean-panel-A">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="25.809131" transform="rotate(-0 16 25.809131)">A</text>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="26.704346" transform="rotate(-0 35 26.704346)">Yeo7</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="198.214286" y="41.12207" transform="rotate(-0 198.214286 41.12207)">Visual</text>
+  </g>
+  <g id="text_3">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="292.642857" y="41.12207" transform="rotate(-0 292.642857 41.12207)">Somatomotor</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="387.071429" y="41.12207" transform="rotate(-0 387.071429 41.12207)">Dorsal Attention</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="41.12207" transform="rotate(-0 481.5 41.12207)">Sal / Vent Attn</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="575.928571" y="41.12207" transform="rotate(-0 575.928571 41.12207)">Limbic</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="670.357143" y="41.12207" transform="rotate(-0 670.357143 41.12207)">Control</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="764.785714" y="41.12207" transform="rotate(-0 764.785714 41.12207)">Default</text>
+  </g>
+  <g id="clean-panel-B">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="67.809131" transform="rotate(-0 16 67.809131)">B</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="68.704346" transform="rotate(-0 35 68.704346)">Yeo17</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="170.441176" y="83.12207" transform="rotate(-0 170.441176 83.12207)">Vis A</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="209.323529" y="83.12207" transform="rotate(-0 209.323529 83.12207)">Vis B</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="248.205882" y="83.12207" transform="rotate(-0 248.205882 83.12207)">SM A</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="287.088235" y="83.12207" transform="rotate(-0 287.088235 83.12207)">SM B</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="325.970588" y="83.12207" transform="rotate(-0 325.970588 83.12207)">DAN A</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="364.852941" y="83.12207" transform="rotate(-0 364.852941 83.12207)">DAN B</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="403.735294" y="83.12207" transform="rotate(-0 403.735294 83.12207)">Sal/V A</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="442.617647" y="83.12207" transform="rotate(-0 442.617647 83.12207)">Sal/V B</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="83.12207" transform="rotate(-0 481.5 83.12207)">Limb A</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="520.382353" y="83.12207" transform="rotate(-0 520.382353 83.12207)">Limb B</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="559.264706" y="83.12207" transform="rotate(-0 559.264706 83.12207)">Ctrl C</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="598.147059" y="83.12207" transform="rotate(-0 598.147059 83.12207)">Ctrl A</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="637.029412" y="83.12207" transform="rotate(-0 637.029412 83.12207)">Ctrl B</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="675.911765" y="83.12207" transform="rotate(-0 675.911765 83.12207)">TempPar</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="714.794118" y="83.12207" transform="rotate(-0 714.794118 83.12207)">Def C</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="753.676471" y="83.12207" transform="rotate(-0 753.676471 83.12207)">Def A</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="792.558824" y="83.12207" transform="rotate(-0 792.558824 83.12207)">Def B</text>
+  </g>
+  <g id="clean-panel-C">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="109.809131" transform="rotate(-0 16 109.809131)">C</text>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="110.704346" transform="rotate(-0 35 110.704346)">DU15</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="173.033333" y="125.12207" transform="rotate(-0 173.033333 125.12207)">VIS-P</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="125.124393" transform="rotate(-0 217.1 125.124393)">CG-OP</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="261.166667" y="125.12207" transform="rotate(-0 261.166667 125.12207)">DN-B</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="305.233333" y="125.124393" transform="rotate(-0 305.233333 125.124393)">SMOT-B</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="125.12207" transform="rotate(-0 349.3 125.12207)">AUD</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="393.366667" y="125.12207" transform="rotate(-0 393.366667 125.12207)">PM-PPr</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="437.433333" y="125.12207" transform="rotate(-0 437.433333 125.12207)">dATN-B</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="125.124393" transform="rotate(-0 481.5 125.124393)">SMOT-A</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="525.566667" y="125.12207" transform="rotate(-0 525.566667 125.12207)">LANG</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="569.633333" y="125.12207" transform="rotate(-0 569.633333 125.12207)">FPN-B</text>
+  </g>
+  <g id="text_38">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="125.12207" transform="rotate(-0 613.7 125.12207)">FPN-A</text>
+  </g>
+  <g id="text_39">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="657.766667" y="125.12207" transform="rotate(-0 657.766667 125.12207)">dATN-A</text>
+  </g>
+  <g id="text_40">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="701.833333" y="125.12207" transform="rotate(-0 701.833333 125.12207)">VIS-C</text>
+  </g>
+  <g id="text_41">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="125.12207" transform="rotate(-0 745.9 125.12207)">SAL/PMN</text>
+  </g>
+  <g id="text_42">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="789.966667" y="125.12207" transform="rotate(-0 789.966667 125.12207)">DN-A</text>
+  </g>
+  <g id="clean-panel-D">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="151.809131" transform="rotate(-0 16 151.809131)">D</text>
+  </g>
+  <g id="text_43">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="152.704346" transform="rotate(-0 35 152.704346)">Schaefer100_7</text>
+  </g>
+  <g id="text_44">
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end" x="145" y="166.777344" transform="rotate(-0 145 166.777344)">LH</text>
+  </g>
+  <g id="text_45">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="167.12207" transform="rotate(-0 164.22 167.12207)">1</text>
+  </g>
+  <g id="text_46">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="167.12207" transform="rotate(-0 190.66 167.12207)">2</text>
+  </g>
+  <g id="text_47">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="167.12207" transform="rotate(-0 217.1 167.12207)">3</text>
+  </g>
+  <g id="text_48">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="167.12207" transform="rotate(-0 243.54 167.12207)">4</text>
+  </g>
+  <g id="text_49">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="167.12207" transform="rotate(-0 269.98 167.12207)">5</text>
+  </g>
+  <g id="text_50">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="167.12207" transform="rotate(-0 296.42 167.12207)">6</text>
+  </g>
+  <g id="text_51">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="167.12207" transform="rotate(-0 322.86 167.12207)">7</text>
+  </g>
+  <g id="text_52">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="167.12207" transform="rotate(-0 349.3 167.12207)">8</text>
+  </g>
+  <g id="text_53">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="167.12207" transform="rotate(-0 375.74 167.12207)">9</text>
+  </g>
+  <g id="text_54">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="167.12207" transform="rotate(-0 402.18 167.12207)">10</text>
+  </g>
+  <g id="text_55">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="167.12207" transform="rotate(-0 428.62 167.12207)">11</text>
+  </g>
+  <g id="text_56">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="167.12207" transform="rotate(-0 455.06 167.12207)">12</text>
+  </g>
+  <g id="text_57">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="167.12207" transform="rotate(-0 481.5 167.12207)">13</text>
+  </g>
+  <g id="text_58">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="167.12207" transform="rotate(-0 507.94 167.12207)">14</text>
+  </g>
+  <g id="text_59">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="167.12207" transform="rotate(-0 534.38 167.12207)">15</text>
+  </g>
+  <g id="text_60">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="167.12207" transform="rotate(-0 560.82 167.12207)">16</text>
+  </g>
+  <g id="text_61">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="167.12207" transform="rotate(-0 587.26 167.12207)">17</text>
+  </g>
+  <g id="text_62">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="167.12207" transform="rotate(-0 613.7 167.12207)">18</text>
+  </g>
+  <g id="text_63">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="167.12207" transform="rotate(-0 640.14 167.12207)">19</text>
+  </g>
+  <g id="text_64">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="167.12207" transform="rotate(-0 666.58 167.12207)">20</text>
+  </g>
+  <g id="text_65">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="167.12207" transform="rotate(-0 693.02 167.12207)">21</text>
+  </g>
+  <g id="text_66">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="167.12207" transform="rotate(-0 719.46 167.12207)">22</text>
+  </g>
+  <g id="text_67">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="167.12207" transform="rotate(-0 745.9 167.12207)">23</text>
+  </g>
+  <g id="text_68">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="167.12207" transform="rotate(-0 772.34 167.12207)">24</text>
+  </g>
+  <g id="text_69">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="167.12207" transform="rotate(-0 798.78 167.12207)">25</text>
+  </g>
+  <g id="text_70">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="200.12207" transform="rotate(-0 164.22 200.12207)">26</text>
+  </g>
+  <g id="text_71">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="200.12207" transform="rotate(-0 190.66 200.12207)">27</text>
+  </g>
+  <g id="text_72">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="200.12207" transform="rotate(-0 217.1 200.12207)">28</text>
+  </g>
+  <g id="text_73">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="200.12207" transform="rotate(-0 243.54 200.12207)">29</text>
+  </g>
+  <g id="text_74">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="200.12207" transform="rotate(-0 269.98 200.12207)">30</text>
+  </g>
+  <g id="text_75">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="200.12207" transform="rotate(-0 296.42 200.12207)">31</text>
+  </g>
+  <g id="text_76">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="200.12207" transform="rotate(-0 322.86 200.12207)">32</text>
+  </g>
+  <g id="text_77">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="200.12207" transform="rotate(-0 349.3 200.12207)">33</text>
+  </g>
+  <g id="text_78">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="200.12207" transform="rotate(-0 375.74 200.12207)">34</text>
+  </g>
+  <g id="text_79">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="200.12207" transform="rotate(-0 402.18 200.12207)">35</text>
+  </g>
+  <g id="text_80">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="200.12207" transform="rotate(-0 428.62 200.12207)">36</text>
+  </g>
+  <g id="text_81">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="200.12207" transform="rotate(-0 455.06 200.12207)">37</text>
+  </g>
+  <g id="text_82">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="200.12207" transform="rotate(-0 481.5 200.12207)">38</text>
+  </g>
+  <g id="text_83">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="200.12207" transform="rotate(-0 507.94 200.12207)">39</text>
+  </g>
+  <g id="text_84">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="200.12207" transform="rotate(-0 534.38 200.12207)">40</text>
+  </g>
+  <g id="text_85">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="200.12207" transform="rotate(-0 560.82 200.12207)">41</text>
+  </g>
+  <g id="text_86">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="200.12207" transform="rotate(-0 587.26 200.12207)">42</text>
+  </g>
+  <g id="text_87">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="200.12207" transform="rotate(-0 613.7 200.12207)">43</text>
+  </g>
+  <g id="text_88">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="200.12207" transform="rotate(-0 640.14 200.12207)">44</text>
+  </g>
+  <g id="text_89">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="200.12207" transform="rotate(-0 666.58 200.12207)">45</text>
+  </g>
+  <g id="text_90">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="200.12207" transform="rotate(-0 693.02 200.12207)">46</text>
+  </g>
+  <g id="text_91">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="200.12207" transform="rotate(-0 719.46 200.12207)">47</text>
+  </g>
+  <g id="text_92">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="200.12207" transform="rotate(-0 745.9 200.12207)">48</text>
+  </g>
+  <g id="text_93">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="200.12207" transform="rotate(-0 772.34 200.12207)">49</text>
+  </g>
+  <g id="text_94">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="200.12207" transform="rotate(-0 798.78 200.12207)">50</text>
+  </g>
+  <g id="text_95">
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end" x="145" y="232.777344" transform="rotate(-0 145 232.777344)">RH</text>
+  </g>
+  <g id="text_96">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="233.12207" transform="rotate(-0 164.22 233.12207)">51</text>
+  </g>
+  <g id="text_97">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="233.12207" transform="rotate(-0 190.66 233.12207)">52</text>
+  </g>
+  <g id="text_98">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="233.12207" transform="rotate(-0 217.1 233.12207)">53</text>
+  </g>
+  <g id="text_99">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="233.12207" transform="rotate(-0 243.54 233.12207)">54</text>
+  </g>
+  <g id="text_100">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="233.12207" transform="rotate(-0 269.98 233.12207)">55</text>
+  </g>
+  <g id="text_101">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="233.12207" transform="rotate(-0 296.42 233.12207)">56</text>
+  </g>
+  <g id="text_102">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="233.12207" transform="rotate(-0 322.86 233.12207)">57</text>
+  </g>
+  <g id="text_103">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="233.12207" transform="rotate(-0 349.3 233.12207)">58</text>
+  </g>
+  <g id="text_104">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="233.12207" transform="rotate(-0 375.74 233.12207)">59</text>
+  </g>
+  <g id="text_105">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="233.12207" transform="rotate(-0 402.18 233.12207)">60</text>
+  </g>
+  <g id="text_106">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="233.12207" transform="rotate(-0 428.62 233.12207)">61</text>
+  </g>
+  <g id="text_107">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="233.12207" transform="rotate(-0 455.06 233.12207)">62</text>
+  </g>
+  <g id="text_108">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="233.12207" transform="rotate(-0 481.5 233.12207)">63</text>
+  </g>
+  <g id="text_109">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="233.12207" transform="rotate(-0 507.94 233.12207)">64</text>
+  </g>
+  <g id="text_110">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="233.12207" transform="rotate(-0 534.38 233.12207)">65</text>
+  </g>
+  <g id="text_111">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="233.12207" transform="rotate(-0 560.82 233.12207)">66</text>
+  </g>
+  <g id="text_112">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="233.12207" transform="rotate(-0 587.26 233.12207)">67</text>
+  </g>
+  <g id="text_113">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="233.12207" transform="rotate(-0 613.7 233.12207)">68</text>
+  </g>
+  <g id="text_114">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="233.12207" transform="rotate(-0 640.14 233.12207)">69</text>
+  </g>
+  <g id="text_115">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="233.12207" transform="rotate(-0 666.58 233.12207)">70</text>
+  </g>
+  <g id="text_116">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="233.12207" transform="rotate(-0 693.02 233.12207)">71</text>
+  </g>
+  <g id="text_117">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="233.12207" transform="rotate(-0 719.46 233.12207)">72</text>
+  </g>
+  <g id="text_118">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="233.12207" transform="rotate(-0 745.9 233.12207)">73</text>
+  </g>
+  <g id="text_119">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="233.12207" transform="rotate(-0 772.34 233.12207)">74</text>
+  </g>
+  <g id="text_120">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="233.12207" transform="rotate(-0 798.78 233.12207)">75</text>
+  </g>
+  <g id="text_121">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="266.12207" transform="rotate(-0 164.22 266.12207)">76</text>
+  </g>
+  <g id="text_122">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="266.12207" transform="rotate(-0 190.66 266.12207)">77</text>
+  </g>
+  <g id="text_123">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="266.12207" transform="rotate(-0 217.1 266.12207)">78</text>
+  </g>
+  <g id="text_124">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="266.12207" transform="rotate(-0 243.54 266.12207)">79</text>
+  </g>
+  <g id="text_125">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="266.12207" transform="rotate(-0 269.98 266.12207)">80</text>
+  </g>
+  <g id="text_126">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="266.12207" transform="rotate(-0 296.42 266.12207)">81</text>
+  </g>
+  <g id="text_127">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="266.12207" transform="rotate(-0 322.86 266.12207)">82</text>
+  </g>
+  <g id="text_128">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="266.12207" transform="rotate(-0 349.3 266.12207)">83</text>
+  </g>
+  <g id="text_129">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="266.12207" transform="rotate(-0 375.74 266.12207)">84</text>
+  </g>
+  <g id="text_130">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="266.12207" transform="rotate(-0 402.18 266.12207)">85</text>
+  </g>
+  <g id="text_131">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="266.12207" transform="rotate(-0 428.62 266.12207)">86</text>
+  </g>
+  <g id="text_132">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="266.12207" transform="rotate(-0 455.06 266.12207)">87</text>
+  </g>
+  <g id="text_133">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="266.12207" transform="rotate(-0 481.5 266.12207)">88</text>
+  </g>
+  <g id="text_134">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="266.12207" transform="rotate(-0 507.94 266.12207)">89</text>
+  </g>
+  <g id="text_135">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="266.12207" transform="rotate(-0 534.38 266.12207)">90</text>
+  </g>
+  <g id="text_136">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="266.12207" transform="rotate(-0 560.82 266.12207)">91</text>
+  </g>
+  <g id="text_137">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="266.12207" transform="rotate(-0 587.26 266.12207)">92</text>
+  </g>
+  <g id="text_138">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="266.12207" transform="rotate(-0 613.7 266.12207)">93</text>
+  </g>
+  <g id="text_139">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="266.12207" transform="rotate(-0 640.14 266.12207)">94</text>
+  </g>
+  <g id="text_140">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="266.12207" transform="rotate(-0 666.58 266.12207)">95</text>
+  </g>
+  <g id="text_141">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="266.12207" transform="rotate(-0 693.02 266.12207)">96</text>
+  </g>
+  <g id="text_142">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="266.12207" transform="rotate(-0 719.46 266.12207)">97</text>
+  </g>
+  <g id="text_143">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="266.12207" transform="rotate(-0 745.9 266.12207)">98</text>
+  </g>
+  <g id="text_144">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="266.12207" transform="rotate(-0 772.34 266.12207)">99</text>
+  </g>
+  <g id="text_145">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="266.12207" transform="rotate(-0 798.78 266.12207)">100</text>
+  </g>
+  <g id="clean-panel-E">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="292.809131" transform="rotate(-0 16 292.809131)">E</text>
+  </g>
+  <g id="text_146">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="293.704346" transform="rotate(-0 35 293.704346)">Schaefer100_17</text>
+  </g>
+  <g id="text_147">
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end" x="145" y="307.777344" transform="rotate(-0 145 307.777344)">LH</text>
+  </g>
+  <g id="text_148">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="308.12207" transform="rotate(-0 164.22 308.12207)">1</text>
+  </g>
+  <g id="text_149">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="308.12207" transform="rotate(-0 190.66 308.12207)">2</text>
+  </g>
+  <g id="text_150">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="308.12207" transform="rotate(-0 217.1 308.12207)">3</text>
+  </g>
+  <g id="text_151">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="308.12207" transform="rotate(-0 243.54 308.12207)">4</text>
+  </g>
+  <g id="text_152">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="308.12207" transform="rotate(-0 269.98 308.12207)">5</text>
+  </g>
+  <g id="text_153">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="308.12207" transform="rotate(-0 296.42 308.12207)">6</text>
+  </g>
+  <g id="text_154">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="308.12207" transform="rotate(-0 322.86 308.12207)">7</text>
+  </g>
+  <g id="text_155">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="308.12207" transform="rotate(-0 349.3 308.12207)">8</text>
+  </g>
+  <g id="text_156">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="308.12207" transform="rotate(-0 375.74 308.12207)">9</text>
+  </g>
+  <g id="text_157">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="308.12207" transform="rotate(-0 402.18 308.12207)">10</text>
+  </g>
+  <g id="text_158">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="308.12207" transform="rotate(-0 428.62 308.12207)">11</text>
+  </g>
+  <g id="text_159">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="308.12207" transform="rotate(-0 455.06 308.12207)">12</text>
+  </g>
+  <g id="text_160">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="308.12207" transform="rotate(-0 481.5 308.12207)">13</text>
+  </g>
+  <g id="text_161">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="308.12207" transform="rotate(-0 507.94 308.12207)">14</text>
+  </g>
+  <g id="text_162">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="308.12207" transform="rotate(-0 534.38 308.12207)">15</text>
+  </g>
+  <g id="text_163">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="308.12207" transform="rotate(-0 560.82 308.12207)">16</text>
+  </g>
+  <g id="text_164">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="308.12207" transform="rotate(-0 587.26 308.12207)">17</text>
+  </g>
+  <g id="text_165">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="308.12207" transform="rotate(-0 613.7 308.12207)">18</text>
+  </g>
+  <g id="text_166">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="308.12207" transform="rotate(-0 640.14 308.12207)">19</text>
+  </g>
+  <g id="text_167">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="308.12207" transform="rotate(-0 666.58 308.12207)">20</text>
+  </g>
+  <g id="text_168">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="308.12207" transform="rotate(-0 693.02 308.12207)">21</text>
+  </g>
+  <g id="text_169">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="308.12207" transform="rotate(-0 719.46 308.12207)">22</text>
+  </g>
+  <g id="text_170">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="308.12207" transform="rotate(-0 745.9 308.12207)">23</text>
+  </g>
+  <g id="text_171">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="308.12207" transform="rotate(-0 772.34 308.12207)">24</text>
+  </g>
+  <g id="text_172">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="308.12207" transform="rotate(-0 798.78 308.12207)">25</text>
+  </g>
+  <g id="text_173">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="341.12207" transform="rotate(-0 164.22 341.12207)">26</text>
+  </g>
+  <g id="text_174">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="341.12207" transform="rotate(-0 190.66 341.12207)">27</text>
+  </g>
+  <g id="text_175">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="341.12207" transform="rotate(-0 217.1 341.12207)">28</text>
+  </g>
+  <g id="text_176">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="341.12207" transform="rotate(-0 243.54 341.12207)">29</text>
+  </g>
+  <g id="text_177">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="341.12207" transform="rotate(-0 269.98 341.12207)">30</text>
+  </g>
+  <g id="text_178">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="341.12207" transform="rotate(-0 296.42 341.12207)">31</text>
+  </g>
+  <g id="text_179">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="341.12207" transform="rotate(-0 322.86 341.12207)">32</text>
+  </g>
+  <g id="text_180">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="341.12207" transform="rotate(-0 349.3 341.12207)">33</text>
+  </g>
+  <g id="text_181">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="341.12207" transform="rotate(-0 375.74 341.12207)">34</text>
+  </g>
+  <g id="text_182">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="341.12207" transform="rotate(-0 402.18 341.12207)">35</text>
+  </g>
+  <g id="text_183">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="341.12207" transform="rotate(-0 428.62 341.12207)">36</text>
+  </g>
+  <g id="text_184">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="341.12207" transform="rotate(-0 455.06 341.12207)">37</text>
+  </g>
+  <g id="text_185">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="341.12207" transform="rotate(-0 481.5 341.12207)">38</text>
+  </g>
+  <g id="text_186">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="341.12207" transform="rotate(-0 507.94 341.12207)">39</text>
+  </g>
+  <g id="text_187">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="341.12207" transform="rotate(-0 534.38 341.12207)">40</text>
+  </g>
+  <g id="text_188">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="341.12207" transform="rotate(-0 560.82 341.12207)">41</text>
+  </g>
+  <g id="text_189">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="341.12207" transform="rotate(-0 587.26 341.12207)">42</text>
+  </g>
+  <g id="text_190">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="341.12207" transform="rotate(-0 613.7 341.12207)">43</text>
+  </g>
+  <g id="text_191">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="341.12207" transform="rotate(-0 640.14 341.12207)">44</text>
+  </g>
+  <g id="text_192">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="341.12207" transform="rotate(-0 666.58 341.12207)">45</text>
+  </g>
+  <g id="text_193">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="341.12207" transform="rotate(-0 693.02 341.12207)">46</text>
+  </g>
+  <g id="text_194">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="341.12207" transform="rotate(-0 719.46 341.12207)">47</text>
+  </g>
+  <g id="text_195">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="341.12207" transform="rotate(-0 745.9 341.12207)">48</text>
+  </g>
+  <g id="text_196">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="341.12207" transform="rotate(-0 772.34 341.12207)">49</text>
+  </g>
+  <g id="text_197">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="341.12207" transform="rotate(-0 798.78 341.12207)">50</text>
+  </g>
+  <g id="text_198">
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end" x="145" y="373.777344" transform="rotate(-0 145 373.777344)">RH</text>
+  </g>
+  <g id="text_199">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="374.12207" transform="rotate(-0 164.22 374.12207)">51</text>
+  </g>
+  <g id="text_200">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="374.12207" transform="rotate(-0 190.66 374.12207)">52</text>
+  </g>
+  <g id="text_201">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="374.12207" transform="rotate(-0 217.1 374.12207)">53</text>
+  </g>
+  <g id="text_202">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="374.12207" transform="rotate(-0 243.54 374.12207)">54</text>
+  </g>
+  <g id="text_203">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="374.12207" transform="rotate(-0 269.98 374.12207)">55</text>
+  </g>
+  <g id="text_204">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="374.12207" transform="rotate(-0 296.42 374.12207)">56</text>
+  </g>
+  <g id="text_205">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="374.12207" transform="rotate(-0 322.86 374.12207)">57</text>
+  </g>
+  <g id="text_206">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="374.12207" transform="rotate(-0 349.3 374.12207)">58</text>
+  </g>
+  <g id="text_207">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="374.12207" transform="rotate(-0 375.74 374.12207)">59</text>
+  </g>
+  <g id="text_208">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="374.12207" transform="rotate(-0 402.18 374.12207)">60</text>
+  </g>
+  <g id="text_209">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="374.12207" transform="rotate(-0 428.62 374.12207)">61</text>
+  </g>
+  <g id="text_210">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="374.12207" transform="rotate(-0 455.06 374.12207)">62</text>
+  </g>
+  <g id="text_211">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="374.12207" transform="rotate(-0 481.5 374.12207)">63</text>
+  </g>
+  <g id="text_212">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="374.12207" transform="rotate(-0 507.94 374.12207)">64</text>
+  </g>
+  <g id="text_213">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="374.12207" transform="rotate(-0 534.38 374.12207)">65</text>
+  </g>
+  <g id="text_214">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="374.12207" transform="rotate(-0 560.82 374.12207)">66</text>
+  </g>
+  <g id="text_215">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="374.12207" transform="rotate(-0 587.26 374.12207)">67</text>
+  </g>
+  <g id="text_216">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="374.12207" transform="rotate(-0 613.7 374.12207)">68</text>
+  </g>
+  <g id="text_217">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="374.12207" transform="rotate(-0 640.14 374.12207)">69</text>
+  </g>
+  <g id="text_218">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="374.12207" transform="rotate(-0 666.58 374.12207)">70</text>
+  </g>
+  <g id="text_219">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="374.12207" transform="rotate(-0 693.02 374.12207)">71</text>
+  </g>
+  <g id="text_220">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="374.12207" transform="rotate(-0 719.46 374.12207)">72</text>
+  </g>
+  <g id="text_221">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="374.12207" transform="rotate(-0 745.9 374.12207)">73</text>
+  </g>
+  <g id="text_222">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="374.12207" transform="rotate(-0 772.34 374.12207)">74</text>
+  </g>
+  <g id="text_223">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="374.12207" transform="rotate(-0 798.78 374.12207)">75</text>
+  </g>
+  <g id="text_224">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="164.22" y="407.12207" transform="rotate(-0 164.22 407.12207)">76</text>
+  </g>
+  <g id="text_225">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="190.66" y="407.12207" transform="rotate(-0 190.66 407.12207)">77</text>
+  </g>
+  <g id="text_226">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="217.1" y="407.12207" transform="rotate(-0 217.1 407.12207)">78</text>
+  </g>
+  <g id="text_227">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="243.54" y="407.12207" transform="rotate(-0 243.54 407.12207)">79</text>
+  </g>
+  <g id="text_228">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="269.98" y="407.12207" transform="rotate(-0 269.98 407.12207)">80</text>
+  </g>
+  <g id="text_229">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="296.42" y="407.12207" transform="rotate(-0 296.42 407.12207)">81</text>
+  </g>
+  <g id="text_230">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="322.86" y="407.12207" transform="rotate(-0 322.86 407.12207)">82</text>
+  </g>
+  <g id="text_231">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="349.3" y="407.12207" transform="rotate(-0 349.3 407.12207)">83</text>
+  </g>
+  <g id="text_232">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="375.74" y="407.12207" transform="rotate(-0 375.74 407.12207)">84</text>
+  </g>
+  <g id="text_233">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="402.18" y="407.12207" transform="rotate(-0 402.18 407.12207)">85</text>
+  </g>
+  <g id="text_234">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="428.62" y="407.12207" transform="rotate(-0 428.62 407.12207)">86</text>
+  </g>
+  <g id="text_235">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="455.06" y="407.12207" transform="rotate(-0 455.06 407.12207)">87</text>
+  </g>
+  <g id="text_236">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="407.12207" transform="rotate(-0 481.5 407.12207)">88</text>
+  </g>
+  <g id="text_237">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="507.94" y="407.12207" transform="rotate(-0 507.94 407.12207)">89</text>
+  </g>
+  <g id="text_238">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="534.38" y="407.12207" transform="rotate(-0 534.38 407.12207)">90</text>
+  </g>
+  <g id="text_239">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="560.82" y="407.12207" transform="rotate(-0 560.82 407.12207)">91</text>
+  </g>
+  <g id="text_240">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="587.26" y="407.12207" transform="rotate(-0 587.26 407.12207)">92</text>
+  </g>
+  <g id="text_241">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="613.7" y="407.12207" transform="rotate(-0 613.7 407.12207)">93</text>
+  </g>
+  <g id="text_242">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="640.14" y="407.12207" transform="rotate(-0 640.14 407.12207)">94</text>
+  </g>
+  <g id="text_243">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="666.58" y="407.12207" transform="rotate(-0 666.58 407.12207)">95</text>
+  </g>
+  <g id="text_244">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="693.02" y="407.12207" transform="rotate(-0 693.02 407.12207)">96</text>
+  </g>
+  <g id="text_245">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="719.46" y="407.12207" transform="rotate(-0 719.46 407.12207)">97</text>
+  </g>
+  <g id="text_246">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="745.9" y="407.12207" transform="rotate(-0 745.9 407.12207)">98</text>
+  </g>
+  <g id="text_247">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="772.34" y="407.12207" transform="rotate(-0 772.34 407.12207)">99</text>
+  </g>
+  <g id="text_248">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="798.78" y="407.12207" transform="rotate(-0 798.78 407.12207)">100</text>
+  </g>
+  <g id="clean-panel-F">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="433.809131" transform="rotate(-0 16 433.809131)">F</text>
+  </g>
+  <g id="text_249">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="434.704346" transform="rotate(-0 35 434.704346)">DK34</text>
+  </g>
+  <g id="text_250">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="170.441176" y="449.12207" transform="rotate(-0 170.441176 449.12207)">BanksSTS</text>
+  </g>
+  <g id="text_251">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="209.323529" y="449.12207" transform="rotate(-0 209.323529 449.12207)">cACC</text>
+  </g>
+  <g id="text_252">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="248.205882" y="449.12207" transform="rotate(-0 248.205882 449.12207)">cMFG</text>
+  </g>
+  <g id="text_253">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="287.088235" y="449.12207" transform="rotate(-0 287.088235 449.12207)">Cuneus</text>
+  </g>
+  <g id="text_254">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="325.970588" y="449.12207" transform="rotate(-0 325.970588 449.12207)">Entorh</text>
+  </g>
+  <g id="text_255">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="364.852941" y="449.12207" transform="rotate(-0 364.852941 449.12207)">Fusiform</text>
+  </g>
+  <g id="text_256">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="403.735294" y="449.12207" transform="rotate(-0 403.735294 449.12207)">IPL</text>
+  </g>
+  <g id="text_257">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="442.617647" y="449.12207" transform="rotate(-0 442.617647 449.12207)">ITG</text>
+  </g>
+  <g id="text_258">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="449.12207" transform="rotate(-0 481.5 449.12207)">IsthmCG</text>
+  </g>
+  <g id="text_259">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="520.382353" y="449.124393" transform="rotate(-0 520.382353 449.124393)">LatOcc</text>
+  </g>
+  <g id="text_260">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="559.264706" y="449.124393" transform="rotate(-0 559.264706 449.124393)">lOFC</text>
+  </g>
+  <g id="text_261">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="598.147059" y="449.12199" transform="rotate(-0 598.147059 449.12199)">Lingual</text>
+  </g>
+  <g id="text_262">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="637.029412" y="449.124393" transform="rotate(-0 637.029412 449.124393)">mOFC</text>
+  </g>
+  <g id="text_263">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="675.911765" y="449.12207" transform="rotate(-0 675.911765 449.12207)">MTG</text>
+  </g>
+  <g id="text_264">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="714.794118" y="449.12207" transform="rotate(-0 714.794118 449.12207)">PHG</text>
+  </g>
+  <g id="text_265">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="753.676471" y="449.12207" transform="rotate(-0 753.676471 449.12207)">Paracent</text>
+  </g>
+  <g id="text_266">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="792.558824" y="449.124393" transform="rotate(-0 792.558824 449.124393)">ParsOp</text>
+  </g>
+  <g id="text_267">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="170.441176" y="482.124393" transform="rotate(-0 170.441176 482.124393)">ParsOrb</text>
+  </g>
+  <g id="text_268">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="209.323529" y="482.12207" transform="rotate(-0 209.323529 482.12207)">ParsTri</text>
+  </g>
+  <g id="text_269">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="248.205882" y="482.12207" transform="rotate(-0 248.205882 482.12207)">Pericalc</text>
+  </g>
+  <g id="text_270">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="287.088235" y="482.12207" transform="rotate(-0 287.088235 482.12207)">PostCG</text>
+  </g>
+  <g id="text_271">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="325.970588" y="482.12207" transform="rotate(-0 325.970588 482.12207)">PCC</text>
+  </g>
+  <g id="text_272">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="364.852941" y="482.12207" transform="rotate(-0 364.852941 482.12207)">PreCG</text>
+  </g>
+  <g id="text_273">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="403.735294" y="482.12207" transform="rotate(-0 403.735294 482.12207)">Precun</text>
+  </g>
+  <g id="text_274">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="442.617647" y="482.12207" transform="rotate(-0 442.617647 482.12207)">rACC</text>
+  </g>
+  <g id="text_275">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="482.12207" transform="rotate(-0 481.5 482.12207)">rMFG</text>
+  </g>
+  <g id="text_276">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="520.382353" y="482.12207" transform="rotate(-0 520.382353 482.12207)">SFG</text>
+  </g>
+  <g id="text_277">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="559.264706" y="482.12207" transform="rotate(-0 559.264706 482.12207)">SPL</text>
+  </g>
+  <g id="text_278">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="598.147059" y="482.12207" transform="rotate(-0 598.147059 482.12207)">STG</text>
+  </g>
+  <g id="text_279">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="637.029412" y="482.12207" transform="rotate(-0 637.029412 482.12207)">SMG</text>
+  </g>
+  <g id="text_280">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="675.911765" y="482.12207" transform="rotate(-0 675.911765 482.12207)">FrPole</text>
+  </g>
+  <g id="text_281">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="714.794118" y="482.12207" transform="rotate(-0 714.794118 482.12207)">TempPole</text>
+  </g>
+  <g id="text_282">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="753.676471" y="482.12207" transform="rotate(-0 753.676471 482.12207)">TTG</text>
+  </g>
+  <g id="text_283">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="792.558824" y="482.12207" transform="rotate(-0 792.558824 482.12207)">Insula</text>
+  </g>
+  <g id="clean-panel-G">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="508.809131" transform="rotate(-0 16 508.809131)">G</text>
+  </g>
+  <g id="text_284">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="509.704346" transform="rotate(-0 35 509.704346)">SUIT34</text>
+  </g>
+  <g id="text_285">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="170.441176" y="524.12207" transform="rotate(-0 170.441176 524.12207)">L I–IV</text>
+  </g>
+  <g id="text_286">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="209.323529" y="524.12207" transform="rotate(-0 209.323529 524.12207)">R I–IV</text>
+  </g>
+  <g id="text_287">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="248.205882" y="524.12207" transform="rotate(-0 248.205882 524.12207)">L V</text>
+  </g>
+  <g id="text_288">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="287.088235" y="524.12207" transform="rotate(-0 287.088235 524.12207)">R V</text>
+  </g>
+  <g id="text_289">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="325.970588" y="524.12207" transform="rotate(-0 325.970588 524.12207)">L VI</text>
+  </g>
+  <g id="text_290">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="364.852941" y="524.12207" transform="rotate(-0 364.852941 524.12207)">V VI</text>
+  </g>
+  <g id="text_291">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="403.735294" y="524.12207" transform="rotate(-0 403.735294 524.12207)">R VI</text>
+  </g>
+  <g id="text_292">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="442.617647" y="524.12207" transform="rotate(-0 442.617647 524.12207)">L CrusI</text>
+  </g>
+  <g id="text_293">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="524.12207" transform="rotate(-0 481.5 524.12207)">V CrusI</text>
+  </g>
+  <g id="text_294">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="520.382353" y="524.12207" transform="rotate(-0 520.382353 524.12207)">R CrusI</text>
+  </g>
+  <g id="text_295">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="559.264706" y="524.12207" transform="rotate(-0 559.264706 524.12207)">L CrusII</text>
+  </g>
+  <g id="text_296">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="598.147059" y="524.12207" transform="rotate(-0 598.147059 524.12207)">V CrusII</text>
+  </g>
+  <g id="text_297">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="637.029412" y="524.12207" transform="rotate(-0 637.029412 524.12207)">R CrusII</text>
+  </g>
+  <g id="text_298">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="675.911765" y="524.12207" transform="rotate(-0 675.911765 524.12207)">L VIIb</text>
+  </g>
+  <g id="text_299">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="714.794118" y="524.12207" transform="rotate(-0 714.794118 524.12207)">V VIIb</text>
+  </g>
+  <g id="text_300">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="753.676471" y="524.12207" transform="rotate(-0 753.676471 524.12207)">R VIIb</text>
+  </g>
+  <g id="text_301">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="792.558824" y="524.12207" transform="rotate(-0 792.558824 524.12207)">L VIIIa</text>
+  </g>
+  <g id="text_302">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="170.441176" y="557.12207" transform="rotate(-0 170.441176 557.12207)">V VIIIa</text>
+  </g>
+  <g id="text_303">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="209.323529" y="557.12207" transform="rotate(-0 209.323529 557.12207)">R VIIIa</text>
+  </g>
+  <g id="text_304">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="248.205882" y="557.12207" transform="rotate(-0 248.205882 557.12207)">L VIIIb</text>
+  </g>
+  <g id="text_305">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="287.088235" y="557.12207" transform="rotate(-0 287.088235 557.12207)">V VIIIb</text>
+  </g>
+  <g id="text_306">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="325.970588" y="557.12207" transform="rotate(-0 325.970588 557.12207)">R VIIIb</text>
+  </g>
+  <g id="text_307">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="364.852941" y="557.12207" transform="rotate(-0 364.852941 557.12207)">L IX</text>
+  </g>
+  <g id="text_308">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="403.735294" y="557.12207" transform="rotate(-0 403.735294 557.12207)">V IX</text>
+  </g>
+  <g id="text_309">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="442.617647" y="557.12207" transform="rotate(-0 442.617647 557.12207)">R IX</text>
+  </g>
+  <g id="text_310">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="481.5" y="557.12207" transform="rotate(-0 481.5 557.12207)">L X</text>
+  </g>
+  <g id="text_311">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="520.382353" y="557.12207" transform="rotate(-0 520.382353 557.12207)">V X</text>
+  </g>
+  <g id="text_312">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="559.264706" y="557.12207" transform="rotate(-0 559.264706 557.12207)">R X</text>
+  </g>
+  <g id="text_313">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="598.147059" y="557.12207" transform="rotate(-0 598.147059 557.12207)">L Dent</text>
+  </g>
+  <g id="text_314">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="637.029412" y="557.12207" transform="rotate(-0 637.029412 557.12207)">R Dent</text>
+  </g>
+  <g id="text_315">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="675.911765" y="557.12207" transform="rotate(-0 675.911765 557.12207)">L Inter</text>
+  </g>
+  <g id="text_316">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="714.794118" y="557.12207" transform="rotate(-0 714.794118 557.12207)">R Inter</text>
+  </g>
+  <g id="text_317">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="753.676471" y="557.12199" transform="rotate(-0 753.676471 557.12199)">L Fastig</text>
+  </g>
+  <g id="text_318">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="792.558824" y="557.12199" transform="rotate(-0 792.558824 557.12199)">R Fastig</text>
+  </g>
+  <g id="clean-panel-H">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="583.809131" transform="rotate(-0 16 583.809131)">H</text>
+  </g>
+  <g id="text_319">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="584.704346" transform="rotate(-0 35 584.704346)">MDTB10</text>
+  </g>
+  <g id="text_320">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="184.05" y="599.12199" transform="rotate(-0 184.05 599.12199)">Region1</text>
+  </g>
+  <g id="text_321">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="250.15" y="599.12199" transform="rotate(-0 250.15 599.12199)">Region2</text>
+  </g>
+  <g id="text_322">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="316.25" y="599.12199" transform="rotate(-0 316.25 599.12199)">Region3</text>
+  </g>
+  <g id="text_323">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="382.35" y="599.12199" transform="rotate(-0 382.35 599.12199)">Region4</text>
+  </g>
+  <g id="text_324">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="448.45" y="599.12199" transform="rotate(-0 448.45 599.12199)">Region5</text>
+  </g>
+  <g id="text_325">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="514.55" y="599.12199" transform="rotate(-0 514.55 599.12199)">Region6</text>
+  </g>
+  <g id="text_326">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="580.65" y="599.12199" transform="rotate(-0 580.65 599.12199)">Region7</text>
+  </g>
+  <g id="text_327">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="646.75" y="599.12199" transform="rotate(-0 646.75 599.12199)">Region8</text>
+  </g>
+  <g id="text_328">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="712.85" y="599.12199" transform="rotate(-0 712.85 599.12199)">Region9</text>
+  </g>
+  <g id="text_329">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="778.95" y="599.12199" transform="rotate(-0 778.95 599.12199)">Region10</text>
+  </g>
+  <g id="clean-panel-I">
+   <text style="font-weight: 700; font-size: 12.1px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="16" y="625.809131" transform="rotate(-0 16 625.809131)">I</text>
+  </g>
+  <g id="text_330">
+   <text style="font-weight: 700; font-size: 10.45px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="35" y="626.704346" transform="rotate(-0 35 626.704346)">NETTE32</text>
+  </g>
+  <g id="text_331">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="171.65625" y="641.12207" transform="rotate(-0 171.65625 641.12207)">M1L</text>
+  </g>
+  <g id="text_332">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="212.96875" y="641.12207" transform="rotate(-0 212.96875 641.12207)">M2L</text>
+  </g>
+  <g id="text_333">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="254.28125" y="641.12207" transform="rotate(-0 254.28125 641.12207)">M3L</text>
+  </g>
+  <g id="text_334">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="295.59375" y="641.12207" transform="rotate(-0 295.59375 641.12207)">M4L</text>
+  </g>
+  <g id="text_335">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="336.90625" y="641.12207" transform="rotate(-0 336.90625 641.12207)">A1L</text>
+  </g>
+  <g id="text_336">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="378.21875" y="641.12207" transform="rotate(-0 378.21875 641.12207)">A2L</text>
+  </g>
+  <g id="text_337">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="419.53125" y="641.12207" transform="rotate(-0 419.53125 641.12207)">A3L</text>
+  </g>
+  <g id="text_338">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="460.84375" y="641.12207" transform="rotate(-0 460.84375 641.12207)">D1L</text>
+  </g>
+  <g id="text_339">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="502.15625" y="641.12207" transform="rotate(-0 502.15625 641.12207)">D2L</text>
+  </g>
+  <g id="text_340">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="543.46875" y="641.12207" transform="rotate(-0 543.46875 641.12207)">D3L</text>
+  </g>
+  <g id="text_341">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="584.78125" y="641.12207" transform="rotate(-0 584.78125 641.12207)">D4L</text>
+  </g>
+  <g id="text_342">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="626.09375" y="641.12207" transform="rotate(-0 626.09375 641.12207)">S1L</text>
+  </g>
+  <g id="text_343">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="667.40625" y="641.12207" transform="rotate(-0 667.40625 641.12207)">S2L</text>
+  </g>
+  <g id="text_344">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="708.71875" y="641.12207" transform="rotate(-0 708.71875 641.12207)">S3L</text>
+  </g>
+  <g id="text_345">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="750.03125" y="641.12207" transform="rotate(-0 750.03125 641.12207)">S4L</text>
+  </g>
+  <g id="text_346">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="791.34375" y="641.12207" transform="rotate(-0 791.34375 641.12207)">S5L</text>
+  </g>
+  <g id="text_347">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="171.65625" y="674.12207" transform="rotate(-0 171.65625 674.12207)">M1R</text>
+  </g>
+  <g id="text_348">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="212.96875" y="674.12207" transform="rotate(-0 212.96875 674.12207)">M2R</text>
+  </g>
+  <g id="text_349">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="254.28125" y="674.12207" transform="rotate(-0 254.28125 674.12207)">M3R</text>
+  </g>
+  <g id="text_350">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="295.59375" y="674.12207" transform="rotate(-0 295.59375 674.12207)">M4R</text>
+  </g>
+  <g id="text_351">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="336.90625" y="674.12207" transform="rotate(-0 336.90625 674.12207)">A1R</text>
+  </g>
+  <g id="text_352">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="378.21875" y="674.12207" transform="rotate(-0 378.21875 674.12207)">A2R</text>
+  </g>
+  <g id="text_353">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="419.53125" y="674.12207" transform="rotate(-0 419.53125 674.12207)">A3R</text>
+  </g>
+  <g id="text_354">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="460.84375" y="674.12207" transform="rotate(-0 460.84375 674.12207)">D1R</text>
+  </g>
+  <g id="text_355">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="502.15625" y="674.12207" transform="rotate(-0 502.15625 674.12207)">D2R</text>
+  </g>
+  <g id="text_356">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="543.46875" y="674.12207" transform="rotate(-0 543.46875 674.12207)">D3R</text>
+  </g>
+  <g id="text_357">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="584.78125" y="674.12207" transform="rotate(-0 584.78125 674.12207)">D4R</text>
+  </g>
+  <g id="text_358">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="626.09375" y="674.12207" transform="rotate(-0 626.09375 674.12207)">S1R</text>
+  </g>
+  <g id="text_359">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="667.40625" y="674.12207" transform="rotate(-0 667.40625 674.12207)">S2R</text>
+  </g>
+  <g id="text_360">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="708.71875" y="674.12207" transform="rotate(-0 708.71875 674.12207)">S3R</text>
+  </g>
+  <g id="text_361">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="750.03125" y="674.12207" transform="rotate(-0 750.03125 674.12207)">S4R</text>
+  </g>
+  <g id="text_362">
+   <text style="font-size: 8.2px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle" x="791.34375" y="674.12207" transform="rotate(-0 791.34375 674.12207)">S5R</text>
+  </g>
+ </g>
+</svg>

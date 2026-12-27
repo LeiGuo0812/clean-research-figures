@@ -29,9 +29,9 @@
       "#F7DEBA",
       "#F1C391",
       "#E89366",
-      "#D86146",
-      "#B72A22",
-      "#831B15"
+      "#DB6348",
+      "#C5382C",
+      "#9A3025"
     ],
     "author": "Watson",
     "venue": "Nat Commun",
@@ -41,12 +41,42 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11697218.1/PMC11697218.1.pdf#page=5",
     "method": "图中取样",
     "note": "LAMB1 标准化表达量。避开轴框，沿表达量色条自下而上等距取七点。",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#FBF5EB",
+      "#F7DEBA",
+      "#F1C391",
+      "#E89366",
+      "#D86146",
+      "#B72A22",
+      "#831B15"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S03": {
     "kind": "seq",
     "name": "杏粉、黛紫与墨黑",
     "colors": [
+      "#F2DED7",
+      "#E5BABA",
+      "#D499A7",
+      "#BD7998",
+      "#B06E92",
+      "#A3628C",
+      "#945885",
+      "#834D7C",
+      "#744475"
+    ],
+    "figure": "1",
+    "note": "细胞频率图的浅粉至近黑色标。由 0 到 1 取九个内部锚点。",
+    "author": "Shi",
+    "venue": "Nature",
+    "year": 2025,
+    "article": "https://www.nature.com/articles/s41586-025-09053-4",
+    "source": "https://www.nature.com/articles/s41586-025-09053-4/figures/1",
+    "method": "图中取样",
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
       "#F2DED7",
       "#E5BABA",
       "#D499A7",
@@ -57,15 +87,7 @@
       "#261A36",
       "#050409"
     ],
-    "figure": "1",
-    "note": "细胞频率图的浅粉至近黑色标。由 0 到 1 取九个内部锚点。",
-    "author": "Shi",
-    "venue": "Nature",
-    "year": 2025,
-    "article": "https://www.nature.com/articles/s41586-025-09053-4",
-    "source": "https://www.nature.com/articles/s41586-025-09053-4/figures/1",
-    "method": "图中取样",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S04": {
     "kind": "seq",
@@ -74,10 +96,10 @@
       "#CDCACE",
       "#B7A9BA",
       "#A089A6",
-      "#8C6B94",
-      "#764B81",
-      "#602B6C",
-      "#4A0A59"
+      "#97759F",
+      "#8E6199",
+      "#854D90",
+      "#7A3B88"
     ],
     "figure": "3",
     "note": "空间表达图的表达强度，在低端至高端间等距采样。",
@@ -87,17 +109,27 @@
     "article": "https://www.nature.com/articles/s41586-025-09053-4",
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12240829.1/PMC12240829.1.pdf#page=5",
     "method": "图中取样",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#CDCACE",
+      "#B7A9BA",
+      "#A089A6",
+      "#8C6B94",
+      "#764B81",
+      "#602B6C",
+      "#4A0A59"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S05": {
     "name": "墨褐、石榴红与金黄",
     "kind": "seq",
     "colors": [
-      "#271D1C",
-      "#511A1F",
-      "#7C1723",
-      "#A71527",
-      "#C15C2C",
+      "#A81827",
+      "#AD2B28",
+      "#B43F2A",
+      "#BC502B",
+      "#C76C2D",
       "#DAA230",
       "#F4E935"
     ],
@@ -109,7 +141,17 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11233712.1/PMC11233712.1.pdf#page=7",
     "method": "图中取样",
     "note": "器官特异性蛋白通路富集的 −log₁₀(P)。沿横向色条等距取七点，高值更亮。",
-    "advice": "高值更亮。适合线性和正值对数尺度。"
+    "advice": "高值更亮。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#271D1C",
+      "#511A1F",
+      "#7C1723",
+      "#A71527",
+      "#C15C2C",
+      "#DAA230",
+      "#F4E935"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S06": {
     "name": "米白、湖青与海蓝",
@@ -120,8 +162,8 @@
       "#9BC6AA",
       "#60AFAA",
       "#199CC3",
-      "#006CA4",
-      "#014785"
+      "#1A74AD",
+      "#235696"
     ],
     "author": "Edahiro",
     "venue": "Nat Genet",
@@ -131,7 +173,17 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12339405.1/PMC12339405.1.pdf#page=6",
     "method": "图中取样",
     "note": "免疫受体特征关联的最大 −log₁₀(P)。沿横向色条从左到右等距取七点。",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#ECEFE4",
+      "#C5DBC4",
+      "#9BC6AA",
+      "#60AFAA",
+      "#199CC3",
+      "#006CA4",
+      "#014785"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S07": {
     "kind": "seq",
@@ -161,7 +213,7 @@
     "colors": [
       "#FFFFFF",
       "#E5B9AD",
-      "#A50026"
+      "#AB0D2A"
     ],
     "figure": "1b",
     "note": "队列间相关图，原文仅展示 0 到 1，粉色位于 0.5。",
@@ -171,7 +223,13 @@
     "article": "https://www.nature.com/articles/s41467-024-47748-w",
     "source": "https://github.com/PennLINC/network_replication/blob/55c0c0b3bea9c8e60a8c702412f4e8b519b5e5fd/results/main_figures.Rmd#L175-L184",
     "method": "作者代码",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#FFFFFF",
+      "#E5B9AD",
+      "#A50026"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S09": {
     "name": "橘杏、樱红与紫晶",
@@ -179,11 +237,11 @@
     "colors": [
       "#E5945F",
       "#DE714A",
-      "#D54237",
-      "#C7294A",
-      "#B51C68",
-      "#A30E87",
-      "#8900A9"
+      "#D74439",
+      "#CA2D4C",
+      "#B9226B",
+      "#A8178B",
+      "#8E0DAE"
     ],
     "author": "Wang",
     "venue": "Nat Commun",
@@ -193,7 +251,17 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11233712.1/PMC11233712.1.pdf#page=4",
     "method": "图中取样",
     "note": "富集气泡图中的 −log₁₀(P)。横向色条由低到高等距取七点。",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#E5945F",
+      "#DE714A",
+      "#D54237",
+      "#C7294A",
+      "#B51C68",
+      "#A30E87",
+      "#8900A9"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S10": {
     "name": "瓷白、藕褐与赤陶",
@@ -222,12 +290,12 @@
       "#F9EEEE",
       "#FF9C95",
       "#FF6049",
-      "#F60000",
-      "#C60002",
-      "#990001",
-      "#790616",
-      "#5F0F30",
-      "#451344"
+      "#FF1F0C",
+      "#E12E19",
+      "#C13420",
+      "#A83938",
+      "#903F59",
+      "#774274"
     ],
     "figure": "5",
     "note": "蛋白模块富集的 −log₁₀(FDR)。沿竖条读取九点，保留顶端饱和的深梅色。",
@@ -237,16 +305,28 @@
     "article": "https://www.nature.com/articles/s43587-025-00965-4",
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12532695.1/PMC12532695.1.pdf#page=9",
     "method": "图中取样",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#F9EEEE",
+      "#FF9C95",
+      "#FF6049",
+      "#F60000",
+      "#C60002",
+      "#990001",
+      "#790616",
+      "#5F0F30",
+      "#451344"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S12": {
     "kind": "seq",
     "name": "深枣、橙黄与浅米",
     "colors": [
-      "#2E0006",
-      "#650004",
-      "#A11821",
-      "#D4582E",
+      "#A51F22",
+      "#B53526",
+      "#C84A2B",
+      "#DB642F",
       "#F18530",
       "#F7BA45",
       "#F0EB7B",
@@ -261,7 +341,19 @@
     "article": "https://www.nature.com/articles/s41592-025-02795-z",
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12446070.1/PMC12446070.1.pdf#page=7",
     "method": "图中取样",
-    "advice": "高值更亮。适合线性和正值对数尺度。"
+    "advice": "高值更亮。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#2E0006",
+      "#650004",
+      "#A11821",
+      "#D4582E",
+      "#F18530",
+      "#F7BA45",
+      "#F0EB7B",
+      "#EFEEAA",
+      "#F5F5E0"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S13": {
     "kind": "seq",
@@ -269,7 +361,7 @@
     "colors": [
       "#FFFFFF",
       "#D282B7",
-      "#791A60"
+      "#8E3073"
     ],
     "figure": "修订代码 · 耦合矩阵",
     "note": "四种结构与功能耦合指标的 Spearman 相关图，源脚本范围 0 到 1。",
@@ -279,7 +371,13 @@
     "article": "https://elifesciences.org/articles/103097",
     "source": "https://github.com/AlicjaMonaghan/neurodevelopmental_gradients/blob/4d4ab951fcc0c22bb4a0c42b7a0d424e8f6cf448/code/eLife_revisions_plots.R#L173-L185",
     "method": "作者代码",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#FFFFFF",
+      "#D282B7",
+      "#791A60"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S14": {
     "name": "银灰至鸢尾紫",
@@ -310,10 +408,10 @@
       "#D5D6D1",
       "#C9B2BF",
       "#BF92A9",
-      "#B36F94",
-      "#A94B80",
-      "#9E296A",
-      "#950656"
+      "#B57095",
+      "#AF5085",
+      "#A73272",
+      "#A01A5F"
     ],
     "author": "Restrepo",
     "venue": "Nat Genet",
@@ -323,7 +421,17 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13083264.1/PMC13083264.1.pdf#page=9",
     "method": "图中取样",
     "note": "CXCR4 的 MERFISH 表达水平。沿竖向色条从下至上等距取七点，低值端为灰色。",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#D5D6D1",
+      "#C9B2BF",
+      "#BF92A9",
+      "#B36F94",
+      "#A94B80",
+      "#9E296A",
+      "#950656"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S16": {
     "kind": "seq",
@@ -333,9 +441,9 @@
       "#B2D2BE",
       "#77BCA9",
       "#2CA288",
-      "#297C84",
-      "#38577E",
-      "#45367B"
+      "#33848C",
+      "#48668E",
+      "#5B4A91"
     ],
     "figure": "2",
     "note": "空间表达示意图的相对表达值，色条低端到高端取七点。",
@@ -345,7 +453,17 @@
     "article": "https://www.nature.com/articles/s41467-025-56280-4",
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11770176.1/PMC11770176.1.pdf#page=4",
     "method": "图中取样",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#FAEEE0",
+      "#B2D2BE",
+      "#77BCA9",
+      "#2CA288",
+      "#297C84",
+      "#38577E",
+      "#45367B"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "S17": {
     "kind": "seq",
@@ -353,9 +471,9 @@
     "colors": [
       "#FEC22F",
       "#F59A72",
-      "#9C3A80",
-      "#672975",
-      "#323280"
+      "#AD4A8F",
+      "#81418E",
+      "#504B9D"
     ],
     "figure": "4",
     "note": "丘脑皮层发育轨迹。按年龄项偏 R² 取五个色标。",
@@ -365,7 +483,15 @@
     "article": "https://www.nature.com/articles/s41593-025-01991-6",
     "source": "https://github.com/PennLINC/thalamocortical_development/blob/63d7b35c8dea3627a105581cafa0f884d05417f8/results/developmental_effects/thalamocortical_connectivity_development.Rmd#L193-L209",
     "method": "作者代码",
-    "advice": "高值更深。适合线性和正值对数尺度。"
+    "advice": "高值更深。适合线性和正值对数尺度。",
+    "source_colors": [
+      "#FEC22F",
+      "#F59A72",
+      "#9C3A80",
+      "#672975",
+      "#323280"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "V01": {
     "kind": "div",
@@ -393,13 +519,13 @@
     "kind": "div",
     "name": "蓝紫、淡粉与朱砂",
     "colors": [
-      "#3D4999",
-      "#775DA4",
+      "#434E9F",
+      "#7A60A7",
       "#C7B1D6",
       "#F9FAFB",
       "#F5B39F",
-      "#E95438",
-      "#E30F14"
+      "#EA5539",
+      "#E61616"
     ],
     "figure": "3B",
     "note": "层间信号数目相对变化，分别读取负值和正值区段后在近白零点对齐。",
@@ -409,7 +535,17 @@
     "article": "https://www.nature.com/articles/s41467-024-54715-y",
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11711495.1/PMC11711495.1.pdf#page=7",
     "method": "图中取样",
-    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。"
+    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。",
+    "source_colors": [
+      "#3D4999",
+      "#775DA4",
+      "#C7B1D6",
+      "#F9FAFB",
+      "#F5B39F",
+      "#E95438",
+      "#E30F14"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "V03": {
     "kind": "div",
@@ -433,9 +569,9 @@
     "kind": "div",
     "name": "深紫、白与橘橙",
     "colors": [
-      "#68228B",
+      "#7B349D",
       "#FFFFFF",
-      "#E65100"
+      "#E95404"
     ],
     "figure": "6",
     "note": "脑衰老细胞群动态热图，原脚本范围 −4 至 4。darkorchid4 按 R 色名转换。",
@@ -445,7 +581,13 @@
     "article": "https://www.nature.com/articles/s41586-024-07871-6",
     "source": "https://github.com/naomihabiblab/BEYOND_DLPFC/blob/487325e9624e53d34dca516da58767c386677d60/5.%20Manuscript%20code/Figure%206.R#L56-L68",
     "method": "作者代码",
-    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。"
+    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。",
+    "source_colors": [
+      "#68228B",
+      "#FFFFFF",
+      "#E65100"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "V05": {
     "kind": "div",
@@ -491,13 +633,13 @@
     "name": "红陶、奶白与雾紫",
     "kind": "div",
     "colors": [
-      "#7B2F2D",
-      "#AC6E6C",
+      "#8B3D3A",
+      "#AF716F",
       "#D5ACAE",
       "#F7F6F5",
       "#C7C2E0",
       "#A19BC7",
-      "#7975AF"
+      "#7D79B3"
     ],
     "author": "Edahiro",
     "venue": "Nat Genet",
@@ -507,7 +649,17 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12339405.1/PMC12339405.1.pdf#page=4",
     "method": "图中取样",
     "note": "免疫细胞邻域的 log₂ 倍数变化。原图正负范围不等，沿色条从负至零、零至正各取四点，共用浅色零点。",
-    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。"
+    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。",
+    "source_colors": [
+      "#7B2F2D",
+      "#AC6E6C",
+      "#D5ACAE",
+      "#F7F6F5",
+      "#C7C2E0",
+      "#A19BC7",
+      "#7975AF"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "V08": {
     "name": "湛蓝、薄荷白与赤红",
@@ -557,7 +709,7 @@
     "kind": "div",
     "name": "桑葚、白与蜂蜜金",
     "colors": [
-      "#8A0F63",
+      "#992370",
       "#FFFFFF",
       "#F4B100"
     ],
@@ -569,7 +721,13 @@
     "article": "https://www.nature.com/articles/s41467-024-47748-w",
     "source": "https://github.com/PennLINC/network_replication/blob/55c0c0b3bea9c8e60a8c702412f4e8b519b5e5fd/results/main_figures.Rmd#L272-L280",
     "method": "作者代码",
-    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。"
+    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。",
+    "source_colors": [
+      "#8A0F63",
+      "#FFFFFF",
+      "#F4B100"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "V11": {
     "kind": "div",
@@ -639,7 +797,7 @@
     "colors": [
       "#F9AE76",
       "#FFFFFF",
-      "#952162"
+      "#992666"
     ],
     "figure": "6",
     "note": "环境相关效应的 t 值图，原脚本以零为中点。",
@@ -649,7 +807,13 @@
     "article": "https://www.nature.com/articles/s41593-023-01282-y",
     "source": "https://github.com/PennLINC/spatiotemp_dev_plasticity/blob/7f1fa0b151ea2542d58dd1c53004ad2a05e4dd49/developmental_effects/hierarchical_development.Rmd#L922-L930",
     "method": "作者代码",
-    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。"
+    "advice": "浅色对应参照值。差值以 0 为中心，比值用对数尺度并以 1 为中心。两端明度差较大，判断正负强度建议配合数值。",
+    "source_colors": [
+      "#F9AE76",
+      "#FFFFFF",
+      "#952162"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "C01": {
     "name": "珊瑚粉、梨绿与柔紫",
@@ -747,14 +911,14 @@
       "#48D797",
       "#21C2BA",
       "#089BD6",
-      "#006DD9",
-      "#0C40D5",
-      "#201DBC",
-      "#450897",
-      "#71006D",
-      "#950D48",
-      "#C42521",
-      "#DD4706",
+      "#2978E6",
+      "#4255EF",
+      "#533BDF",
+      "#6D31BD",
+      "#932F8D",
+      "#B23260",
+      "#D7392E",
+      "#E64F10",
       "#E27200",
       "#DA9D0C",
       "#C5C225",
@@ -769,12 +933,60 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12658078.1/PMC12658078.1.pdf#page=7",
     "method": "图中取样",
     "note": "脑切片光学成像的复波场相位。固定幅度，按图例右侧起逆时针取 16 色闭环。振幅由明暗另行编码。",
-    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。"
+    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。",
+    "source_colors": [
+      "#6ED669",
+      "#48D797",
+      "#21C2BA",
+      "#089BD6",
+      "#006DD9",
+      "#0C40D5",
+      "#201DBC",
+      "#450897",
+      "#71006D",
+      "#950D48",
+      "#C42521",
+      "#DD4706",
+      "#E27200",
+      "#DA9D0C",
+      "#C5C225",
+      "#9AD845",
+      "#6ED669"
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "C05": {
     "name": "朱橙、嫩绿与靛蓝",
     "kind": "cyc",
     "colors": [
+      "#E23321",
+      "#F05C1C",
+      "#F7B72F",
+      "#E1E340",
+      "#A2D10F",
+      "#7EC600",
+      "#7FCA2A",
+      "#88DF9D",
+      "#90DDE3",
+      "#549CCF",
+      "#385CAE",
+      "#394EA7",
+      "#6948B0",
+      "#A54DBE",
+      "#CC46A5",
+      "#EA255D",
+      "#E23321"
+    ],
+    "author": "Lin",
+    "year": 2020,
+    "venue": "Light Sci Appl",
+    "article": "https://www.nature.com/articles/s41377-020-00432-2",
+    "figure": "6a",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7755907.1/PMC7755907.1.pdf#page=6",
+    "method": "图中取样",
+    "note": "光子晶体光纤的调制相位。固定幅度，从色轮右侧沿逆时针每 22.5° 取色，末端复用起点。明度随角度变化。",
+    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。",
+    "source_colors": [
       "#E13221",
       "#F05C1C",
       "#F7B72F",
@@ -793,15 +1005,7 @@
       "#EA245D",
       "#E13221"
     ],
-    "author": "Lin",
-    "year": 2020,
-    "venue": "Light Sci Appl",
-    "article": "https://www.nature.com/articles/s41377-020-00432-2",
-    "figure": "6a",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7755907.1/PMC7755907.1.pdf#page=6",
-    "method": "图中取样",
-    "note": "光子晶体光纤的调制相位。固定幅度，从色轮右侧沿逆时针每 22.5° 取色，末端复用起点。明度随角度变化。",
-    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "C06": {
     "name": "冰蓝、紫红与新绿",
@@ -841,6 +1045,34 @@
     "colors": [
       "#AF9F16",
       "#929222",
+      "#808E35",
+      "#6A884C",
+      "#538360",
+      "#417D74",
+      "#437478",
+      "#4B6B79",
+      "#53607B",
+      "#5E547A",
+      "#6A4879",
+      "#724A6F",
+      "#7F5A59",
+      "#8B6A44",
+      "#947A32",
+      "#9D8921",
+      "#AF9F16"
+    ],
+    "author": "Hou",
+    "year": 2020,
+    "venue": "Nat Commun",
+    "article": "https://www.nature.com/articles/s41467-020-15723-w",
+    "figure": "6d",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7188800.1/PMC7188800.1.pdf#page=8",
+    "method": "图中取样",
+    "note": "风筝形粒子的二重对称取向。色轮右侧起沿逆时针仅采上半圈 16 点，原周期 180° 映射为一整周，末端复用起点。",
+    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。",
+    "source_colors": [
+      "#AF9F16",
+      "#929222",
       "#76842C",
       "#57753A",
       "#396847",
@@ -857,15 +1089,7 @@
       "#96831A",
       "#AF9F16"
     ],
-    "author": "Hou",
-    "year": 2020,
-    "venue": "Nat Commun",
-    "article": "https://www.nature.com/articles/s41467-020-15723-w",
-    "figure": "6d",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7188800.1/PMC7188800.1.pdf#page=8",
-    "method": "图中取样",
-    "note": "风筝形粒子的二重对称取向。色轮右侧起沿逆时针仅采上半圈 16 点，原周期 180° 映射为一整周，末端复用起点。",
-    "advice": "首尾同色。环内明度有变化，避免把明暗同时解释为幅度。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "C08": {
     "name": "薰衣草、桃橙与薄荷",
@@ -931,6 +1155,52 @@
         "#A5A3A2",
         "#B6C1B7",
         "#8BBB98",
+        "#4D9C69",
+        "#3E8858"
+      ],
+      [
+        "#BDB3C0",
+        "#CED3D8",
+        "#9FCBB6",
+        "#5AAA7E",
+        "#3D8D60"
+      ],
+      [
+        "#C6A9BE",
+        "#D5C7D6",
+        "#A8C1B5",
+        "#62A27D",
+        "#488963"
+      ],
+      [
+        "#B471A7",
+        "#C186B7",
+        "#9685A2",
+        "#687F85",
+        "#56706B"
+      ],
+      [
+        "#AE4095",
+        "#B4439A",
+        "#974895",
+        "#714E82",
+        "#604E6E"
+      ]
+    ],
+    "author": "Fox",
+    "venue": "Nat Commun",
+    "year": 2024,
+    "article": "https://www.nature.com/articles/s41467-024-47394-2",
+    "figure": "1a–c",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11009285.1/PMC11009285.1.pdf#page=3",
+    "method": "图中取样",
+    "note": "横轴为高洪灾风险区域人口数，纵轴为该人口所占比例。 5×5 分箱。取 PDF 图例各格内部的 RGB 中位数。",
+    "advice": "5×5 分箱矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。",
+    "source_colors": [
+      [
+        "#A5A3A2",
+        "#B6C1B7",
+        "#8BBB98",
         "#4C9B68",
         "#2D7849"
       ],
@@ -963,20 +1233,38 @@
         "#362643"
       ]
     ],
-    "author": "Fox",
-    "venue": "Nat Commun",
-    "year": 2024,
-    "article": "https://www.nature.com/articles/s41467-024-47394-2",
-    "figure": "1a–c",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11009285.1/PMC11009285.1.pdf#page=3",
-    "method": "图中取样",
-    "note": "横轴为高洪灾风险区域人口数，纵轴为该人口所占比例。 5×5 分箱。取 PDF 图例各格内部的 RGB 中位数。",
-    "advice": "5×5 原色矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "X02": {
     "name": "雾兰与靛青",
     "kind": "bi",
     "colors": [
+      [
+        "#D3D3D3",
+        "#C098B9",
+        "#B260A1"
+      ],
+      [
+        "#92AFC5",
+        "#8780AE",
+        "#83569E"
+      ],
+      [
+        "#548BB7",
+        "#546CA8",
+        "#554A98"
+      ]
+    ],
+    "author": "Nicholson",
+    "venue": "Nat Commun",
+    "year": 2021,
+    "article": "https://www.nature.com/articles/s41467-021-25615-2",
+    "figure": "3B",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8423801.1/PMC8423801.1.pdf#page=4",
+    "method": "版面矢量",
+    "note": "横轴为营养稳定度的跨年方差，纵轴为跨年均值。 3×3 分箱。读取 PDF 图例的矢量填充。",
+    "advice": "3×3 分箱矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。",
+    "source_colors": [
       [
         "#D3D3D3",
         "#C098B9",
@@ -993,15 +1281,7 @@
         "#433B86"
       ]
     ],
-    "author": "Nicholson",
-    "venue": "Nat Commun",
-    "year": 2021,
-    "article": "https://www.nature.com/articles/s41467-021-25615-2",
-    "figure": "3B",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8423801.1/PMC8423801.1.pdf#page=4",
-    "method": "版面矢量",
-    "note": "横轴为营养稳定度的跨年方差，纵轴为跨年均值。 3×3 分箱。读取 PDF 图例的矢量填充。",
-    "advice": "3×3 原色矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "X03": {
     "name": "冰青、珊瑚与堇紫",
@@ -1045,12 +1325,12 @@
       [
         "#BEEEED",
         "#A9B0D6",
-        "#9660BB"
+        "#9761BC"
       ],
       [
         "#7ED8D4",
         "#5D92AC",
-        "#4A4C91"
+        "#4C4E93"
       ]
     ],
     "author": "Gu",
@@ -1061,7 +1341,25 @@
     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12999985.1/PMC12999985.1.pdf#page=4",
     "method": "版面矢量",
     "note": "横轴为步行遮阴水平，纵轴为人均收入。原图纵轴向下递增，已按低至高存储。 3×3 分箱。读取 PDF 图例的矢量填充。",
-    "advice": "3×3 原色矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。"
+    "advice": "3×3 分箱矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。",
+    "source_colors": [
+      [
+        "#E9E7E8",
+        "#E9B3E7",
+        "#C165C4"
+      ],
+      [
+        "#BEEEED",
+        "#A9B0D6",
+        "#9660BB"
+      ],
+      [
+        "#7ED8D4",
+        "#5D92AC",
+        "#4A4C91"
+      ]
+    ],
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   },
   "X05": {
     "name": "海蓝、橘橙与兰紫",
@@ -1121,6 +1419,41 @@
         "#F7F2EF",
         "#F4C4B0",
         "#F48365",
+        "#EC4033"
+      ],
+      [
+        "#C6D2E2",
+        "#C4ABA6",
+        "#C87562",
+        "#D0473C"
+      ],
+      [
+        "#6BA7C9",
+        "#718E9C",
+        "#85756E",
+        "#97504D"
+      ],
+      [
+        "#4182C1",
+        "#49799F",
+        "#526B78",
+        "#5F515B"
+      ]
+    ],
+    "author": "Hari",
+    "venue": "Nat Commun",
+    "year": 2022,
+    "article": "https://www.nature.com/articles/s41467-022-32942-5",
+    "figure": "1b",
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9468140.1/PMC9468140.1.pdf#page=2",
+    "method": "图中取样",
+    "note": "横轴为脆弱性，纵轴为热浪危险性。 4×4 分箱。取 PDF 图例各格内部的 RGB 中位数。对角格避开斜箭头。",
+    "advice": "4×4 分箱矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。",
+    "source_colors": [
+      [
+        "#F7F2EF",
+        "#F4C4B0",
+        "#F48365",
         "#D72A24"
       ],
       [
@@ -1142,14 +1475,6 @@
         "#1D121A"
       ]
     ],
-    "author": "Hari",
-    "venue": "Nat Commun",
-    "year": 2022,
-    "article": "https://www.nature.com/articles/s41467-022-32942-5",
-    "figure": "1b",
-    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9468140.1/PMC9468140.1.pdf#page=2",
-    "method": "图中取样",
-    "note": "横轴为脆弱性，纵轴为热浪危险性。 4×4 分箱。取 PDF 图例各格内部的 RGB 中位数。对角格避开斜箭头。",
-    "advice": "4×4 原色矩阵。横轴从左到右、纵轴从下到上。按实际阈值分箱，超出范围的值需另行标示。"
+    "adjustment": "按色板提亮暗部，文献取色点只用于溯源。"
   }
 }

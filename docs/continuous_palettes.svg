@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800pt" height="575pt" viewBox="0 0 800 575" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-27T11:04:42.247208</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 575
+L 800 575
+L 800 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g clip-path="url(#p19fbc0bc82)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAAC5UlEQVR4nO3XW07rMBQF0MD8p8ZMGAB/vrotakn8TFTE/lhLSDQOto+dOmi/fX1+lK2UrVZuP1Xbj1/VxbT9MODtsjX3/+ZGe6/Os3Ofrac576Ce3r6dreeVc7/q2XTa324llUEtjeteXY2a9mN36qj2ZFbDs09ZqKGas3l9bDuOf6XOWU33D2V5X67VUA/z828mz2d23XrGve/z6t7cBz0OULet7EU1dHvelz+DxXn7befmbZ+DK2fv2HblWU7q6My7+x71PrfGLPN1f5+yeq+nY+0GafS9f9iXODqTs7H7a38OMTqfg72arL0s7UWj7+I7sJxde+u7N3gHrP2v6dW9cBaG62yP0d7T9f7Demf703ivPG8v7kG3/oX5h/2/37u//QzOnLtH9858zbV1xnk0Hb/fg/k79/ZL6D230b1HJYvrGd/r7s+xX5nfKxf2tXXvubbesztOWt9rvS66/YbnYtveD8MAAADwRwQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAAFuGf+JYnamxUApJAAAAAElFTkSuQmCC" id="imageffca1707ba" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-107.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g clip-path="url(#p4923089576)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABBCAYAAACkXYdeAAADE0lEQVR4nO3XS47UMBQF0Ib9748Zi2ADbqkFVf48u0whoTs4Z0JIbNfzJ2ndb79+/mittY+Hr8s2XPe3vi665h/t9/NN37HL2vd5Odcwt29d83mcuc5iPsNQ9XzbUv/6W2OdfRF/mo41zzWMQxdr1dcxDH+q43kxlDTVsT577Eo53+v7xVTnPaj3/1H1WO/ufjf2/BPrHq/1Ved0tyZjqfPa13N/PivqLvZsLL/ai/148zov61GsebU28xF+NJ8etIu1rt6v5RUZzvzcZrM+/Z6f+m72fz0rXb9DrUO9haqebZtlww9d18/K8cHh5zc/vfY4THPtsflPu55HdbM7x4d2L+d6s2c3c73Z98NY1btw7HZzNvqzelHcvs2Lte4entt07+RhnFdtrt6xzY3TTE5nelnJm3Vbxi3eo8ON00l47/17vY/7cdt77+tj3L891/uzUr+TxdyOa3n+jq99nvt+rKu+2H7LTt/Z9sb3fV9bvRjv7Nm23zLuiz0/fsP+5W9Oq/656Lcervt3exzkbn1e9L39+9/5/uI5AAAA/4mABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAMBHhk9wS3y9ZtfwfQAAAABJRU5ErkJggg==" id="imagecc099a1718" transform="scale(1 -1) translate(0 -20.8)" x="209.92" y="-143.64" width="279.04" height="20.8"/>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g clip-path="url(#p341800fd8e)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAADE0lEQVR4nO3XW27bQBAEQDH3P2Y+A+QINGxZ1D7JjQQj/VGFwJH5mJ1ZUgZ6+/P3977v+62034rf969/t/pnceW+dl9X4Tjf3Xk/MutpUPf4be/PtD21a4172i/rHpUm8x93PEuPVvyqfV133lN7/nvE0fTfy82f9fNUv+JV3bZ2dW9z8XjNvu6+OMf5O1n8XOpj8A4Vw6/18VPrjWYbrzefe+WdeGW9psbk2V3PXa9VXt4eK9/JlevLe/q/Ac/1+/05v/5q/cfx+jtUHDvraWHGUb/D6yczruzJqKdX+73qabXfs3v6d2Wb9LxVz6a6vtuL+7XjfvpznzXGs2+T/ayPPz5/rtvPOq893ve+xmNPzmrX+z+YcdhbvyfVmoNnON7vyfGm9rD3N/a7/0KVn5uT1a/NCzYadPncbJ3ZGpNaq+famj/V39keDPubnGt7ePsZFR9WezjZn+1qj2a9Ff9Vb/7VvjUljm9Hd8nsWfcHt7N9ueit/ub/++z3GV6b/fhLsDjnsN7lPl7X2t6Y/XH/r8GyAAAA/AcCGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIBbhg+UddShTGd9egAAAABJRU5ErkJggg==" id="imagec7681a39f4" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-179.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g clip-path="url(#p0e679ded4c)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABBCAYAAACkXYdeAAAC5ElEQVR4nO3XQXKjMBAFUDL3v7NS4xDbgkbIxKn8xXubVGQsNbSE63+01tqyLMv6p1eNLevY00etGNv8s/5bzfe1Tptd+2CKWxVt5vqu8N3YY+gNz6NYcpl8VsUTOVi/Hm8X7n1fxsn1o7rWsf6Ta/tk3aHFGvM1rZt8f11Z02agveF53D/6o3NW9eOwzqNzts5xup93hf/+OTtav73Q0xdrmu9HvXa5/oVzVlU2rKvqx3DduZqGPb363rtwzm5n7Puzp+/fL99+7/8z3K7TinfIbd76frpz3a29OTPFdd3am+u691Zx3e598lRjtz8fBTymqL57n36z5nOfi/ubrXv0HM6f5eZ37cU+dvtzc11f1/6e2sXentXdP8u+7lFvu7UP+tj9br7Yx1EPvvo4O+/3zczOu5/vt8/oaK//6Iy+dU++VveoB2f7o97r/RxXz2jdn7N31tx75+oZHfX2bF9Nn9Hh2sd9/NfPDgAAwF8R0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAABYMnwCnpEdgZXgn1AAAAAASUVORK5CYII=" id="image3c16a89303" transform="scale(1 -1) translate(0 -20.8)" x="209.92" y="-215.64" width="279.04" height="20.8"/>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g clip-path="url(#p8a42d7b48b)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAACtElEQVR4nO3Xy1aDMBQFUPT//zkOWuV1AwFbPYO9J0VS8iA3dZ2P1lqbpml6fjy0zUXb31q2zc89/mjb+4u29aNVH/NFG+hjbuq0bTp5rrbs47HOqq3+frevcsy6rTvmm/dgvnzhHqwm2f/+s+C2Dy8eqdr28zxew+AeDNbi98d8qz//wz1YdFL2Vby/ct+L2v1Zx9C+H62h2vfVIEUXJ7XYadvNvZzPvdrdLbFXi522O3tQ/368YQ+GxpxvrsfcXJyevXt7UJ+pq3tw8vu3O1/FGjr3yrpbXXbe6wvHGGob+Z09mcPR2arWebj2i+/l7nvurbMco7fOk/GvvpfDOYyOU43x3/V3pZ6ujP8cL2ad76q/m/X06nPWH7/6H/aiGj9q+0X9tYv1NPTuA89Zd53TNH12WwAAAPhTAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAKcMX5XLOwxkAe+QAAAAASUVORK5CYII=" id="image52e0addba2" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-251.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g clip-path="url(#pa48b3ad12f)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAADZ0lEQVR4nO3XbW7UMBQF0A47Y20si8UFtfmynedMipC4P86RYDpxYvu9uJXu6+ev38vH5rV/bj+8tivn9/W/7eoxNj63P3l+X+95bRea29brzcPtXOM61R6ue97Hi+f2J8o9r2Pj/ftc+7zXPZ4TtL3o9lCsU+3hqKlYp632Ot50qhkb13nX19v31+yh7kW9h0s9r0kPmv/6d1zPP657HavnP95Xd/ba7tbnsuzR0J/2ztl5rM/eteZ1rO715+C7s9OP1edgNv/0PJW9vtZ19mNW87XXH9P5i5pv9tz39XyH19qLvzt3Z+6b449rGfd6Nz6ud1fL3bPjeXoz/te1PN3PMOfTZy/172PLsv778vnz/rld279/fSzNPfv38f5qrvazmae9v7s2eb66vxsb5tnHqz3tc0znnvXjQX3T+/9Bfe08VU+f1He39tu5++eW6Zz3tZ/LFr06nuvnONa6PU/nnOd2373ffo7l8fvp51hu+lS9l2OHd79jwxlepnOO8/c9XL51dod+P+rhXtN4bVZj/56/1iruXa9f39V5FoY6J+v077TvUdeb8fy01/f7Z704nqlrX1/ttX/99bvatx5Pzu/yndrb9zWpp6uzXedYu7o+nL/2LBV/F7rax7WL3/dZ7Z9+nLMAAADwPwloAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAD4y/AHME73QH/c7ZQAAAABJRU5ErkJggg==" id="image3f44162759" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-331.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_7">
+   <g clip-path="url(#pd0838d867e)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABBCAYAAACkXYdeAAADHklEQVR4nO3XQZKbMBAFUDu3yP1XuVluwdTYgw1SC2mSSuUv3tvYI6CRWjCuf//56/d2O7g3n4/v92KsOfZHx5u61fGq5mxOs+tnc+7r3/96za+hqzXN6l/tQ1H/eN5+fTe2uh9Xa3ocb3p0mEu7rtHY61i1zvukdjP/4T2bOtX9y/utrKfY25X1rfaqm/vCekZrGY2t1J7Wqc5deha2pTlOxxb2uBub9WNxH6u6Kz1dXdNq3aVerbyP3+j3d97pf7mP27bdbo9H6eunbf/++qUbfP+87jXcXDups5XXrtSbnN9d+/zyHFpZx/HYYB3H8/e/j+d/jW2rPbtcbzXn49i5H9t3+lfNqzq/vG+xl93n+7zHzIrxd6+aORXzeT6nFzW69fTrOz3r7Vr3Gm39Zl3D9bZrqWqc+jF6Booa+/Gup6N9PPa02ptRP9rnqdjzaT/O5670tJtLO9dXiev5vuddHCue5+7/QrGW9/xH78Heh+ted/tS1DjPq3qOq3tePNO35r25mF9X63S/w3mTfvV9Pb9jp3te9at91k970L9Tn368VwkAAMD/JKABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAcMvwAY4PpMrUlWBSAAAAAElFTkSuQmCC" id="image62d0251a9f" transform="scale(1 -1) translate(0 -20.8)" x="209.92" y="-367.64" width="279.04" height="20.8"/>
+   </g>
+  </g>
+  <g id="axes_8">
+   <g clip-path="url(#pbeb2f528fb)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAADeklEQVR4nO3XUa7aMBAFUNLVdEfdWzebioCD7UwCtB+9H+dI7YPEjD2OQbrLz1+/19vT8vxv+3tbbsvjxfa+vd6uD+Pu99on2vtXjXHcUGGqv0/Q1a/G9RVe63hcrtYx1pivn61jrP/qeay/1L11PZ+to9y7rsZxXL33n67jak+rdVRn4LB31Rmo5u/Wt+/ncjbvq2j/2b3/4Tmezzmcp+mz/Zzt3rCn85x9r62XiznLXt7M+dH+Vc/lZM7TXqb9e9fL8MzLXt6dhekM/UUvp/0V35fyjFffsat96/ej9X84T1/UbZ8pfnequmfP5rTHs9+z6UzNdQ/f44u9u6o7792/1K3O41e/O8tyW9f1drv/29xfT3/3t+312t1vN1/j2o21HNdePu89Xz8+Nq9hrv2s2499s+71atxQ511/49+3a+jXe7rG+dqn/RXjDuuenkfb40PteVzR38WZ2MbOaz15nvO4bdQ6rmMYc3gmxfMcrr/2dXx/X+Nxj/b5+7mnc7z3cTqurfDVy/B+7n1Y0/veytrD/Ytn0s+/16n2uV3r6/S1pzXOz7V/RvO+Fvu81T6c71Z72udh7rlG0ffwvC7OXNVjv1fdWtbqe3T1G1PuwdUZqX+n9v4OY6b7H+/HOvXy5X5c9TLN/ahzsh9zL8V+7P19sh/dtR/t4wAAAPxfAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAW4Y/dXbjoUEj0mgAAAAASUVORK5CYII=" id="imagec84c781bc3" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-403.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_9">
+   <g clip-path="url(#p508ae75116)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABCCAYAAAAiyfXwAAADk0lEQVR4nO3Xy5KbOhQFUJTPzCj/P7s/0ErZIBDi5aS6bvZgrS6nzekjITAm7PLfr591muo0lWl7/Zhmy3ZptbKvv/92Ue/7y1gb+tc5xnmWeunrfW8//0m99ZexPvSu849znNXH9Q3HXQ/jXzs4nr9D32F/87g6nteb9W295XRthzUejqU8HMvxs117p+011brbrsv265/Xu7k2v1/K6/ZZ/fXuaxx/mHcb97UUt3mXOeY3637evcvgNr7Nt68vo/q+dd5tHW1N29q3+ti3nKbt/cn2dizHMd8zR/1f13E1Zt93cRM5rV+8yjfMMZWpPt24Ppjj45vcH80xHsvZzezi2MvDTWQ3/unclvfPbn/tnve4vqv/UJ7Wdz9/KWX+brfrr1233YXWvvvHnrLVT3r7eVp5N/ab9nk1T7/P3binfZ7V1y/pci/sDrh+DSfgvbnUlt52n3/fGNo9u173z+1Lf9tPt4bLdXRrOI4Z9vvVrWvt369hrZ2t46U79vHqfHo//677v9e73ptxY2+9W8NxvX3frt496r02bnsfald3inetfVWHx6S1vzzMUT6bf6uV0/FP899+tjdzjPOPj1vT7blfzvvhM90exXfnq95fV+/PcbzO1nnmcadjDrVtX2NtPsal/uGYcf/7a6+NWZ8w2k3poVaH+utzqkO99V3VWn2s1W6uv3291vPZuq9rc71/jAcAAOAfE9AAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAAhBDQAAAAQghoAAAAIQQ0AACAEAIaAABACAENAAAghIAGAAAQQkADAAAIIaABAACEENAAAABCCGgAAAAhBDQAAIAQAhoAAEAIAQ0AACCEgAYAABBCQAMAAAghoAEAAIQQ0AAAAEIIaAAAACEENAAAgBACGgAAQAgBDQAAIISABgAAEEJAAwAACCGgAQAATBl+A18lxz3vBst5AAAAAElFTkSuQmCC" id="image5953938870" transform="scale(1 -1) translate(0 -21.12)" x="209.92" y="-483.48" width="279.04" height="21.12"/>
+   </g>
+  </g>
+  <g id="axes_10">
+   <g clip-path="url(#pcbfab5075a)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAA2gAAABBCAYAAACkXYdeAAAEVklEQVR4nO3XW3acOBAAUKntjcwasv/NZB+BHPRCgNr2fKU+7s1pAyWppH6gUPn3r//2lPaUcqpySvk47680X+81NLe9znFl7DivOef+I8+jf5v/J/2PvvM6v+hfrl/tdVyUY0rpo06U38TTa25/xvt5/kjP+NH31ed+xkvDPfcUL2PHfNf4ue58fGPlfC/5cz22L6vGjrb+Jd36tXjvd/zZ2/dYxrRhe1t/neuco8TnvO2Lu87R8s5r6eO/6ne093/7Pq63fTvbSnxP23Re463v0bI/89T4mfOSd85z9C3xM+fZf865WN++6Fs/wWnuclVy17M+R70Y/furdWzdp3X1qynP1Lfmu81ZQ2eePvY2rrSMOY7Prr+H55znTThvDoubt2g/tMvNettEvsqz2hS+y7Ec830sj3Gf0w173KCvlOuNem4wpf2V8iNWx+T82WLTplTyfIyx85jRfxpzxvoGcpvzkienPNY9j/lM+TiOm29saHXeR6y/h7nt9WbcHD9fee8b5TX3c65367iuZT2ur/GVtj/t/tj7sZ5v2zNWjtvP+27bHGv31yP+PlbnW8fP/s+1lHuxBXuOft43gzKuxHvf9LZ/OZb5rv3L8U28577k2Z5rSOOzW6xl6j/GHXlnt8uxYf2k/bux9z7/J/d3Y2/tZSdpjzb33an+hlN6XR+9lr/80rbnRY569brNtcozxu3r/P1urHM948+d8p7nXMdjtyh70fN9LneWvM69vM7vdoTpvfT2N30fO9HRca/PucdTVs1zHo/va74+89T/Nc/Pbp2jtre+4zPpbc/55hz10ff92nru+9rKusuh3Jh1/nbMI7YtYn2T2+rajnhp7++1t9X2S9v2Z9G35ljl6bFjjWN9+3Q+td3Xdxz7E169CeanmO1yfbaPJ5pre6459kX/Eu83Wp/vMtc1x5y7zrVaS33OvPevfc99AwAAgH9MgQYAABCEAg0AACAIBRoAAEAQCjQAAIAgFGgAAABBKNAAAACCUKABAAAEoUADAAAIQoEGAAAQhAINAAAgCAUaAABAEAo0AACAIBRoAAAAQSjQAAAAglCgAQAABKFAAwAACEKBBgAAEIQCDQAAIAgFGgAAQBAKNAAAgCAUaAAAAEEo0AAAAIJQoAEAAAShQAMAAAhCgQYAABCEAg0AACAIBRoAAEAQCjQAAIAgFGgAAABBKNAAAACCUKABAAAEoUADAAAIQoEGAAAQhAINAAAgCAUaAABAEAo0AACAIBRoAAAAQSjQAAAAglCgAQAABKFAAwAACEKBBgAAEIQCDQAAIAgFGgAAQBAKNAAAgCAUaAAAAEEo0AAAAIJQoAEAAAShQAMAAAhCgQYAABCEAg0AACAIBRoAAEAQCjQAAIAgFGgAAABBKNAAAACCUKABAAAEoUADAAAIQoEGAAAQhAINAAAgCAUaAABAEAo0AACAIBRoAAAAQSjQAAAAglCgAQAApBj+Au2fitV/n8odAAAAAElFTkSuQmCC" id="imagecdd64e00c7" transform="scale(1 -1) translate(0 -20.8)" x="209.92" y="-519.64" width="279.04" height="20.8"/>
+   </g>
+  </g>
+  <g id="axes_11">
+   <g clip-path="url(#p2a16892b8b)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAXcAAAF3CAYAAABewAv+AAAFgklEQVR4nO3WTUqDMRRA0Voq7n8rXUEX0KnQSRGc9A916sDSrsJ8cHPOBvJ4IZe8XE7nx4q57F35bA7b49IjMNh69IEA/D9xBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcIEneAIHEHCBJ3gCBxBwgSd4AgcQcI2ry/vS49A4Pd7hc7n8z33+/SIzCYnztAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwSJO0CQuAMEiTtAkLgDBIk7QJC4AwRtdtfT0jMw2Mfnwc4n8/Plnc/Gzx0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAYLEHSBI3AGCxB0gSNwBgsQdIEjcAVY9T6hRGVxdp7ewAAAAAElFTkSuQmCC" id="image00258a7c98" transform="scale(1 -1) translate(0 -120)" x="656" y="-111" width="120" height="120"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 656 191
+L 776 191
+" clip-path="url(#p2a16892b8b)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 656 151
+L 776 151
+" clip-path="url(#p2a16892b8b)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 696 231
+L 696 111
+" clip-path="url(#p2a16892b8b)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 736 231
+L 736 111
+" clip-path="url(#p2a16892b8b)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="axes_12">
+   <g clip-path="url(#pec51faeafc)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagea14b087294" transform="scale(1 -1) translate(0 -120)" x="656" y="-260.12" width="120" height="120"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 656 356
+L 776 356
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 656 332
+L 776 332
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 656 308
+L 776 308
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 656 284
+L 776 284
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 680 380
+L 680 260
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 704 380
+L 704 260
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 728 380
+L 728 260
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 752 380
+L 752 260
+" clip-path="url(#pec51faeafc)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="axes_13">
+   <g clip-path="url(#p454049a009)">
+    <image xlink:href="data:image/png;base64,
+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" id="image50df482daf" transform="scale(1 -1) translate(0 -120)" x="656" y="-408.92" width="120" height="120"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 656 499
+L 776 499
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 656 469
+L 776 469
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 656 439
+L 776 439
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 686 529
+L 686 409
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 716 529
+L 716 409
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 746 529
+L 746 409
+" clip-path="url(#p454049a009)" style="fill: none; stroke: #ffffff; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+  <g id="patch_2">
+   <path d="M 24 54
+L 776 54
+L 776 52.9
+L 24 52.9
+z
+" style="fill: #112530"/>
+  </g>
+  <g id="patch_3">
+   <path d="M 24 282
+L 489 282
+L 489 281.3
+L 24 281.3
+z
+" style="fill: #ccdbdb"/>
+  </g>
+  <g id="patch_4">
+   <path d="M 24 434
+L 489 434
+L 489 433.3
+L 24 433.3
+z
+" style="fill: #ccdbdb"/>
+  </g>
+  <g id="patch_5">
+   <path d="M 523 246
+L 776 246
+L 776 245.3
+L 523 245.3
+z
+" style="fill: #ccdbdb"/>
+  </g>
+  <g id="patch_6">
+   <path d="M 523 395
+L 776 395
+L 776 394.3
+L 523 394.3
+z
+" style="fill: #ccdbdb"/>
+  </g>
+  <g id="patch_7">
+   <path d="M 24 553
+L 776 553
+L 776 552.1
+L 24 552.1
+z
+" style="fill: #112530"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="24" y="35.25957" transform="rotate(-0 24 35.25957)">连续变量配色</text>
+  </g>
+  <g id="text_2">
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end; fill: #00655e" x="776" y="33.610933" transform="rotate(-0 776 33.610933)">13 组入选    /    正向显示</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #00655e" x="24" y="86.381699" transform="rotate(-0 24 86.381699)">顺序色</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 10px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end; fill: #445e68" x="489" y="86.168848" transform="rotate(-0 489 86.168848)">低值至高值</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="121.105469" transform="rotate(-0 24 121.105469)">S01</text>
+  </g>
+  <g id="text_6">
+   <g id="patch_8">
+    <path d="M 63 124.669053
+L 81 124.669053
+Q 82.98 124.669053 82.98 122.689053
+L 82.98 113.310947
+Q 82.98 111.330947 81 111.330947
+L 63 111.330947
+Q 61.02 111.330947 61.02 113.310947
+L 61.02 122.689053
+Q 61.02 124.669053 63 124.669053
+z
+" style="fill: #ddf2ed"/>
+   </g>
+   <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #00655e" x="72" y="120.79501" transform="rotate(-0 72 120.79501)">默认</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="121.281353" transform="rotate(-0 100 121.281353)">淡奶黄至柿红</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="157.105469" transform="rotate(-0 24 157.105469)">S03</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="157.296938" transform="rotate(-0 100 157.296938)">杏粉、黛紫与墨黑</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="193.105469" transform="rotate(-0 24 193.105469)">S06</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="193.306782" transform="rotate(-0 100 193.306782)">米白、湖青与海蓝</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="229.105469" transform="rotate(-0 24 229.105469)">S08</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="229.306782" transform="rotate(-0 100 229.306782)">奶白、陶粉与绛红</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="265.105469" transform="rotate(-0 24 265.105469)">S13</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="265.306782" transform="rotate(-0 100 265.306782)">白瓷、藕粉与紫莓</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #00655e" x="24" y="310.368574" transform="rotate(-0 24 310.368574)">发散色</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end; fill: #445e68" x="489" y="310.168848" transform="rotate(-0 489 310.168848)">低于参照   ·   参照   ·   高于参照</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="345.105469" transform="rotate(-0 24 345.105469)">V01</text>
+  </g>
+  <g id="text_19">
+   <g id="patch_9">
+    <path d="M 63 348.669053
+L 81 348.669053
+Q 82.98 348.669053 82.98 346.689053
+L 82.98 337.310947
+Q 82.98 335.330947 81 335.330947
+L 63 335.330947
+Q 61.02 335.330947 61.02 337.310947
+L 61.02 346.689053
+Q 61.02 348.669053 63 348.669053
+z
+" style="fill: #ddf2ed"/>
+   </g>
+   <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #00655e" x="72" y="344.79501" transform="rotate(-0 72 344.79501)">默认</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="345.306782" transform="rotate(-0 100 345.306782)">蔚蓝、白与珊瑚红</text>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="381.105469" transform="rotate(-0 24 381.105469)">V08</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="381.306782" transform="rotate(-0 100 381.306782)">湛蓝、薄荷白与赤红</text>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="417.105469" transform="rotate(-0 24 417.105469)">V12</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="417.306782" transform="rotate(-0 100 417.306782)">靛青、瓷白与砖红</text>
+  </g>
+  <g id="text_25">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #00655e" x="24" y="462.368574" transform="rotate(-0 24 462.368574)">周期色</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 10px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end; fill: #445e68" x="489" y="462.154004" transform="rotate(-0 489 462.154004)">0° 至 360°，首尾同色</text>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="497.105469" transform="rotate(-0 24 497.105469)">C01</text>
+  </g>
+  <g id="text_28">
+   <g id="patch_10">
+    <path d="M 63 500.669053
+L 81 500.669053
+Q 82.98 500.669053 82.98 498.689053
+L 82.98 489.310947
+Q 82.98 487.330947 81 487.330947
+L 63 487.330947
+Q 61.02 487.330947 61.02 489.310947
+L 61.02 498.689053
+Q 61.02 500.669053 63 500.669053
+z
+" style="fill: #ddf2ed"/>
+   </g>
+   <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #00655e" x="72" y="496.79501" transform="rotate(-0 72 496.79501)">默认</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="497.296938" transform="rotate(-0 100 497.296938)">珊瑚粉、梨绿与柔紫</text>
+  </g>
+  <g id="text_30">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="24" y="533.105469" transform="rotate(-0 24 533.105469)">C05</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="100" y="533.281353" transform="rotate(-0 100 533.281353)">朱橙、嫩绿与靛蓝</text>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #00655e" x="523" y="86.381699" transform="rotate(-0 523 86.381699)">双变量色</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 9.8px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: end; fill: #445e68" x="776" y="86.081736" transform="rotate(-0 776 86.081736)">横轴向右增大，纵轴向上增大</text>
+  </g>
+  <g id="text_34">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="523" y="148.105469" transform="rotate(-0 523 148.105469)">X04</text>
+  </g>
+  <g id="text_35">
+   <g id="patch_11">
+    <path d="M 562 151.669053
+L 580 151.669053
+Q 581.98 151.669053 581.98 149.689053
+L 581.98 140.310947
+Q 581.98 138.330947 580 138.330947
+L 562 138.330947
+Q 560.02 138.330947 560.02 140.310947
+L 560.02 149.689053
+Q 560.02 151.669053 562 151.669053
+z
+" style="fill: #ddf2ed"/>
+   </g>
+   <text style="font-weight: 700; font-size: 9px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: middle; fill: #00655e" x="571" y="147.79501" transform="rotate(-0 571 147.79501)">默认</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="523" y="174.306782" transform="rotate(-0 523 174.306782)">薰衣草、浅青与蓝靛</text>
+  </g>
+  <g id="text_37">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #445e68" x="523" y="198.717285" transform="rotate(-0 523 198.717285)">3 × 3</text>
+  </g>
+  <g id="text_38">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="523" y="297.105469" transform="rotate(-0 523 297.105469)">X05</text>
+  </g>
+  <g id="text_39">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="523" y="323.281353" transform="rotate(-0 523 323.281353)">海蓝、橘橙与兰紫</text>
+  </g>
+  <g id="text_40">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #445e68" x="523" y="347.717285" transform="rotate(-0 523 347.717285)">5 × 5</text>
+  </g>
+  <g id="text_41">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start" x="523" y="446.105469" transform="rotate(-0 523 446.105469)">X06</text>
+  </g>
+  <g id="text_42">
+   <text style="font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #112530" x="523" y="472.281353" transform="rotate(-0 523 472.281353)">赤橙、海蓝与墨褐</text>
+  </g>
+  <g id="text_43">
+   <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'Microsoft YaHei', 'DejaVu Sans'; text-anchor: start; fill: #445e68" x="523" y="496.717285" transform="rotate(-0 523 496.717285)">4 × 4</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p19fbc0bc82">
+   <rect x="210" y="107.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p4923089576">
+   <rect x="210" y="143.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p341800fd8e">
+   <rect x="210" y="179.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p0e679ded4c">
+   <rect x="210" y="215.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p8a42d7b48b">
+   <rect x="210" y="251.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="pa48b3ad12f">
+   <rect x="210" y="331.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="pd0838d867e">
+   <rect x="210" y="367.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="pbeb2f528fb">
+   <rect x="210" y="403.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p508ae75116">
+   <rect x="210" y="483.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="pcbfab5075a">
+   <rect x="210" y="519.5" width="279" height="21"/>
+  </clipPath>
+  <clipPath id="p2a16892b8b">
+   <rect x="656" y="111" width="120" height="120"/>
+  </clipPath>
+  <clipPath id="pec51faeafc">
+   <rect x="656" y="260" width="120" height="120"/>
+  </clipPath>
+  <clipPath id="p454049a009">
+   <rect x="656" y="409" width="120" height="120"/>
+  </clipPath>
+ </defs>
+</svg>

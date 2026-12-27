@@ -27,13 +27,13 @@
 week 0 是基线，arm 中 A 是对照，B 是干预。使用 D 配色。
 A 面板画相对个人基线的变化，B 面板画末次随访的个体分布。
 请先检查重复记录和缺失基线，注明各时点样本量和区间算法。
-输出可复现代码、PNG、PDF 和单独的英文图注。
+输出可复现代码、PNG、PDF、SVG 和单独的英文图注。
 ```
 
 ```text
 请用 $clean-research-figures 重排现有的 ERP 组图，采用 H 配色。
 保留电极名、事件零点、原有 P3 时间窗、振幅单位和极性。
-同一条件在所有面板使用相同颜色。把子图小标题移入连续图注。
+同一条件在所有面板使用相同颜色。保留全部图内标注。独立图注省略小标题，图间不加赘文。
 ```
 
 这两条指令供替换为自己的数据和分析约定。下方示例可以直接运行，无需准备 CSV 或脑电文件。
@@ -53,7 +53,7 @@ python examples/connectivity.py
 python examples/continuous.py
 ```
 
-默认输出到 `outputs/`。用 `--out 路径` 更改目录。每个示例生成同名的 450 dpi PNG、矢量 PDF 和 UTF-8 Markdown 图注。
+默认输出到 `outputs/`。用 `--out 路径` 更改目录。每个示例生成同名的 450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 UTF-8 Markdown 图注。
 
 | 脚本 | 示例输出 | 可修改的位置 |
 |---|---|---|
@@ -64,6 +64,10 @@ python examples/continuous.py
 
 示例中的置信区间使用逐时点正态近似。换成真实数据时，应根据抽样单位、配对关系、缺失机制及预先确定的模型选择估计量和区间方法。
 
+[随访 SVG](docs/study_D.svg) · [普通统计图 SVG](docs/continuous.svg) · [首选色阶 SVG](docs/continuous_palettes.svg) · [连接矩阵 SVG](docs/connectivity.svg) · [脑表面 SVG](docs/brain_maps.svg)
+
+SVG 保留文字节点，在其他电脑上打开需要对应字体。密集热图和三维表面可能含内嵌位图。输出时核对所有标注与原图一致。
+
 ## 六套配色
 
 默认顺序为 **D → H → B2 → B5 → B7 → B11**。指定配色或已有项目约定优先。每个研究只建立一次组别映射，跨面板复用。图中亮色代表关注对象，深色代表参照。组别排列、均值高低和显著性都不会改变角色。
@@ -72,14 +76,16 @@ python examples/continuous.py
 
 | 方案 | 参照组 | 重点组 | 适用示例 |
 |---|---|---|---|
-| D · 默认 | 深蓝 `#2E4E79` | 红 `#D73027` | 临床随访、统计图 |
-| H | 靛蓝 `#404465` | 玫红 `#B83C72` | 多面板组图 |
-| B2 | 深青绿 `#006656` | 朱红 `#E64B35` | 干预研究 |
+| D · 默认 | 红 `#D73027` | 蓝 `#4575B4` | 临床随访、统计图 |
+| H | 靛蓝 `#606798` | 玫红 `#B83C72` | 多面板组图 |
+| B2 | 朱红 `#E64B35` | 青绿 `#00A087` | 干预研究 |
 | B5 | 钴蓝 `#0073C2` | 金黄 `#EFC000` | 强调两组差异 |
 | B7 | 洋红 `#B10DA1` | 亮青 `#00B0F0` | 分类散点图 |
 | B11 | 午夜蓝 `#191970` | 亮粉 `#FF69B4` | 突出目标条件 |
 
-表中为白底双组比较的实际颜色。D、H 和 B2 的参照色经过加深，原始类别色可从 `theme.c` 读取。浅色线条和数据点可配深色细边。打印前请核查灰度可辨性。[矢量对照图](docs/palettes.pdf) · [图注](docs/palettes.md) · [色板及来源](skills/clean-research-figures/references/implementation.md)
+表中为新项目双组示例。**分类角色只分配原色。** 取前两色按实际明度分配，D、B2、B7 交换色序，H、B5、B11 保持原序。D 和 H 明度接近，用虚线圆点和实线方点区分。项目已有映射时传入 `color_map`，保留组名对应的颜色和原透明度。第 00 题 EEG 的独立配色可通过 `cf.blind_eeg_colors("H")` 复用。
+
+[PDF 对照图](docs/palettes.pdf) · [SVG](docs/palettes.svg) · [图注](docs/palettes.md) · [原始色值和锁定映射](skills/clean-research-figures/references/implementation.md)
 
 ### 在自己的 Python 脚本中复用
 
@@ -110,6 +116,8 @@ plt.close(fig)
 
 ## 普通连续变量
 
+46 套普通连续色中，对 25 套的暗部做了提亮。首选中涉及 S03、S06、S08、S13、C05、X04、X06。S03 高值为 `#744475`，X06 双高值格为 `#5F515B`。详见[校正与来源](skills/clean-research-figures/references/continuous.md)。
+
 分类主题与连续色阶独立。调用 `cf.style()` 后，单向强度默认使用 S01。差值、原始比值和相位需按变量含义设置参照点或周期。
 
 | 数值含义 | 默认 | 备选 |
@@ -134,6 +142,18 @@ bar.set_label("Risk ratio")
 
 用 `cf.continuous_palettes(preferred_only=True)` 查看 13 套首选色。完整目录仍保留 46 套色阶，反向加 `_r`。其中 34 套为原图近似取样。旧图需要主题自带的色阶时用 `cf.style('H', theme_scales=True)`。详见[适用范围与调用示例](skills/clean-research-figures/references/continuous.md)和[色值与出处](skills/clean-research-figures/scripts/continuous_palettes.json)。
 
+## 神经影像分类色
+
+固定解剖与功能图谱用原始标签查色。九套色表共 349 个标签，覆盖 Yeo 7/17、DU15、Schaefer 100 两个版本、Desikan–Killiany、SUIT、MDTB 和 Nettekoven Sym32。部分左右分区同色，保留侧别标注。DU15 的 16 号低置信度区域需单列。
+
+![九套神经影像分类色](docs/atlas_colors.png)
+
+```python
+colors = cf.neuro_categories("Yeo7", ["Visual", "Control", "Default"])
+```
+
+运行 `python examples/atlas_colors.py --out outputs` 可复现色卡。[图谱选择与文献](skills/clean-research-figures/references/atlas.md) · [CSV](docs/atlas_colors.csv) · [PDF](docs/atlas_colors.pdf) · [SVG](docs/atlas_colors.svg) · [图注](docs/atlas_colors.md)
+
 ## 神经影像与脑电
 
 ![左侧为六条模拟信号，右侧展示按相同脑区顺序排列的 Pearson 相关矩阵](docs/connectivity.png)
@@ -142,7 +162,7 @@ bar.set_label("Risk ratio")
 
 [示例源码](examples/connectivity.py) · [矢量 PDF](docs/connectivity.pdf) · [图注](docs/connectivity.md) · [神经科学制图规范](skills/clean-research-figures/references/neuro.md)
 
-**七个脑图配色系列**为 N03、G01、G02、G03、G04、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
+**脑图预览优先 G03，单向强度优先 G04。** `cf.neuro_cmap()` 默认 G03，`cf.style(neural_maps=True).seq` 默认 G04。点名 A 或 neuro 时沿用 A 的 Blues_light。原有图版保留编号和次序。其他色系有 N03、G01、G02、G07、G08。每个系列只列一次。用 `cf.neuro_cmap("G03")` 从冰川蓝过渡到藕紫，换成 `cf.neuro_cmap("G03_r")` 或添加 `reverse=True` 即可反向。传入 `discrete=True` 可取原始离散色，同样支持反向。
 
 神经影像连续色阶统一使用暗部提亮版。图层和色条使用同一映射，保留脑沟阴影和色限。G03 和 N10 的色阶较浅，保持原样。G08 的白色中点和离散色块保持不变。
 
@@ -152,7 +172,7 @@ N10 归入 G03 系列，原双色与 G03 的五色反向存在差别。复现旧
 
 七幅图均使用 Nilearn 的 fsaverage5 左半球表面，数值统一归一到 0–1。G08 的白色在这里对应 0.5。N03、G04 和 G07 由原始离散色插值得到。脑面阴影表现脑沟与脑回，色条显示未叠加表面阴影的连续色阶。
 
-仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、含嵌入字体的 PDF 和独立图注。需要反向预览时在命令末尾加 `--reverse`，文件名会加上 `_r`。
+仅复现这个脑表面示例需要额外安装 Nilearn。脚本输出 225 dpi PNG、嵌字 PDF、带内嵌脑表面图层的 SVG 和独立图注。需要反向预览时在命令末尾加 `--reverse`，文件名会加上 `_r`。
 
 ```bash
 python -m pip install nilearn
@@ -164,7 +184,7 @@ python examples/brain_maps.py
 ## 版式与验证
 
 - 默认使用 Arial 和微软雅黑。字体需要在本机安装，仓库不分发字体。缺少首选字体时可使用 Liberation Sans 和 Noto Sans CJK SC 等替代，导出后检查缺字和换行。
-- 面板用大写字母。常规轴线和刻度文字使用纯黑，关键标签加粗并放大到原字号的 1.1 倍。保留数值、检验标记、样本量、单位和色标。详见[图内标注与图注分工](skills/clean-research-figures/references/legend.md)。
+- 面板用大写字母。常规轴线和刻度文字使用纯黑，关键标签加粗并放大到原字号的 1.1 倍。保留全部图内标注，包括数值、检验标记、样本量、单位和色标。详见[图内标注与图注分工](skills/clean-research-figures/references/legend.md)。
 - `cf.export` 会检查重复面板编号和多余标题。需要逐项复核的图内文字会返回给调用方。统计模型、标注依据和最终排版仍需人工核对。
 - 在仓库根目录运行 `python -m unittest discover -s tests -v`，检验角色映射、顺序不变性、色阶和渲染行为。
 

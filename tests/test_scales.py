@@ -30,6 +30,25 @@ class ContinuousScales(unittest.TestCase):
         context.__enter__()
         self.addCleanup(context.__exit__, None, None, None)
 
+    def test_ordinary_low_lightness_limit(self):
+        tables = cf.continuous_palettes()
+        self.assertEqual(len(tables), 46)
+        self.assertEqual(sum("source_colors" in row for row in tables.values()), 25)
+        for k, row in tables.items():
+            with self.subTest(code=k):
+                if row["kind"] == "bi":
+                    rgb = mpl.colors.to_rgba_array(np.array(row["colors"]).ravel())[:, :3]
+                else:
+                    cmap = cf._gradient(k, row["kind"])
+                    rgb = cmap(np.arange(cmap.N))[:, :3]
+                lin = np.where(rgb <= .04045, rgb/12.92, ((rgb + .055)/1.055)**2.4)
+                L = 116*np.cbrt(lin @ [.2126, .7152, .0722])-16
+                self.assertGreaterEqual(L.min(), 36.)
+                if row["kind"] == "seq":
+                    self.assertTrue(np.all(np.diff(L) >= -1e-5) or np.all(np.diff(L) <= 1e-5))
+                if row["kind"] == "cyc":
+                    np.testing.assert_allclose(rgb[0], rgb[-1])
+
     def test_selected_subset_is_ordered_and_lossless(self):
         chosen = cf.continuous_palettes(preferred_only=True)
         all_maps = cf.continuous_palettes()
@@ -91,7 +110,7 @@ class ContinuousScales(unittest.TestCase):
             neural = cf.style(name, neural_maps=True)
             self.assertEqual(neural.c, base.c)
             self.assertEqual(neural.div.name, "RdBu_r_light")
-            self.assertEqual(neural.seq.name, old.seq.name + "_light")
+            self.assertEqual(neural.seq.name, "G04")
             t = np.linspace(0, 1, 25)
             np.testing.assert_allclose(mpl.colormaps[mpl.rcParams["image.cmap"]](t), neural.seq(t))
 

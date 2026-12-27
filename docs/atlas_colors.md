@@ -1,0 +1,3 @@
+Each swatch represents a label in its own atlas. Read left to right, then down. The [CSV](atlas_colors.csv) pairs each printed label with its exact lookup key, hex color, article and source files. The order column counts swatches within a panel. Use the lookup key to match data.
+
+A–C show Yeo 7, Yeo 17 and DU15NET cortical networks. D and E show Schaefer parcel numbers in the 7- and 17-network orders. LH and RH identify hemispheres. Adjacent parcels can have very similar colors. F shows Desikan–Killiany cortical regions, with shared colors across hemispheres. G shows SUIT cerebellar anatomy (L for left, R for right and V for vermis). H and I show the MDTB and symmetric Nettekoven cerebellar regions. Background and low-confidence codes are excluded.

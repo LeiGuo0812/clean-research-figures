@@ -16,13 +16,14 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeN
 from cycler import cycler
 
 PREFERRED_PALETTES = ("D", "H", "B2", "B5", "B7", "B11")
+PREFERRED_NEURO = ("G03", "G04")
 PREFERRED_CONTINUOUS = {
     "seq": ("S01", "S03", "S06", "S08", "S13"),
     "div": ("V01", "V08", "V12"),
     "cyc": ("C01", "C05"),
     "bi": ("X04", "X05", "X06"),
 }
-_PALETTE_ALIASES = {"D": "contrast", "H": "soft"}
+_PALETTE_ALIASES = {"D": "contrast", "H": "soft", "A": "neuro"}
 
 def palettes():
     """Return the optional paper-inspired families, indexed by P1–P6."""
@@ -35,6 +36,7 @@ def bio_palettes():
 def neuro_palettes(*, include_variants=False):
     """Original source anchors. Use neuro_cmap for the displayed continuous scale."""
     catalog = json.loads(Path(__file__).with_name("neuro_palettes.json").read_text(encoding="utf-8"))
+    catalog = {**{k: catalog[k] for k in PREFERRED_NEURO}, **catalog}
     if include_variants:
         for record in list(catalog.values()):
             catalog.update(record.get("variants", {}))
@@ -69,7 +71,7 @@ def _neural_display_map(cmap):
     return ListedColormap(values, name=cmap.name + "_light").with_extremes(bad=cmap.get_bad())
 
 
-def neuro_cmap(code, *, discrete=False, reverse=False):
+def neuro_cmap(code=PREFERRED_NEURO[0], *, discrete=False, reverse=False):
     """Return a gradient or its discrete anchors, optionally in reverse order.
 
     Either reverse=True or a trailing _r selects the reverse direction.
@@ -96,8 +98,33 @@ def neuro_cmap(code, *, discrete=False, reverse=False):
         cmap = ListedColormap(np.rint(lut) / 255, name=key)
     return cmap.reversed() if reverse else cmap
 
+
+def neuro_atlases():
+    """Label-specific lookup tables with source, version and scope notes."""
+    path = Path(__file__).with_name("neuro_atlases.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def neuro_categories(atlas, labels=None):
+    """Resolve exact atlas labels without cycling, interpolating or reordering colors."""
+    tables = neuro_atlases()
+    if atlas not in tables:
+        raise ValueError("Choose the matching atlas version from " + ", ".join(tables))
+    colors = tables[atlas]["colors"]
+    if labels is None:
+        return colors
+    if isinstance(labels, str):
+        labels = [labels]
+    result = {}
+    for label in labels:
+        if label not in colors:
+            raise ValueError(f"{label!r} is absent from {atlas}. Verify label names and version.")
+        result[label] = colors[label]
+    return result
+
+
 def continuous_palettes(*, preferred_only=False):
-    """List all published scales, or the selected subset in presentation order."""
+    """Display colors, with source_colors retained for provenance when adjusted."""
     table = json.loads(Path(__file__).with_name("continuous_palettes.json").read_text(encoding="utf-8"))
     if preferred_only:
         return {key: table[key] for keys in PREFERRED_CONTINUOUS.values() for key in keys}
@@ -254,17 +281,20 @@ def bivariate_colors(x, y, *, palette=None, x_edges, y_edges, reverse_x=False,
 
 
 def label_ink(color, minimum=4.5):
-    """Use a darker shade for small category text on white, retaining the mark's hue."""
-    rgb = np.array(mpl.colors.to_rgb(color))
-    for scale in np.linspace(1,0,201):
-        v = np.round(scale*rgb*255)/255
-        linear = np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4)
-        if 1.05/(.05+linear @ [.2126,.7152,.0722]) >= minimum:
-            return mpl.colors.to_hex(v)
-    return "#000000"
+    """Use the original swatch on white, or pure black for legibility."""
+    return color if 1.05 / (.05 + luminance(color)) >= minimum else "#000000"
+
+def blind_eeg_colors(code="H"):
+    """Exact task 00 line and band colors, in the original condition order."""
+    original = {
+        "D": ("#4575B4", "#D73027", "#4575B4", "#D73027", .23),
+        "H": ("#7884B4", "#A13D69", "#B4C0E4", "#F0C0CC", .61),
+    }
+    keys = ("standard", "target", "standard_band", "target_band", "alpha")
+    return dict(zip(keys, original[code.upper()]))
 
 def group_text(fig, theme):
-    """Darken only small, color-coded text. Keep original category colors on data marks."""
+    """Choose the original color or pure black for small labels. Keep all data marks."""
     shades = {c.lower(): label_ink(c) for c in theme.c}
     for text in fig.findobj(Text):
         if not text.get_text() or not mpl.colors.is_color_like(text.get_color()):
@@ -290,8 +320,8 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
     """Select categories independently. theme_scales applies only to non-neural plots."""
     name = _PALETTE_ALIASES.get(str(name).upper(), name)
     colors = {
-        "contrast": ("#4575b4","#d73027","#555555","#1b9587","#b07812","#8856a7"),
-        "soft": ("#606798","#b83c72","#318980","#9165ab","#ac702b","#495673"),
+        "contrast": ("#4575b4","#d73027","#555555","#1b9587","#c47e0b","#8856a7"),
+        "soft": ("#606798","#b83c72","#318980","#9165ab","#c38346","#495673"),
         "neuro": ("#0072b2","#d55e00","#009e73","#925b90","#8c6108","#568696"),
     }
     option = None
@@ -305,22 +335,23 @@ def style(name=PREFERRED_PALETTES[0], *, neural_maps=False, theme_scales=False):
                 colors[code] = tuple(item["colors"])
                 break
         else:
-            raise ValueError("Choose D (contrast), H (soft), neuro, P1–P6 or B1–B12. "
+            raise ValueError("Choose D (contrast), H (soft), A (neuro), P1–P6 or B1–B12. "
                              "For N/G brain gradients use neuro_cmap(code).")
     neural = neural_maps or name == "neuro"
-    if neural or theme_scales:
+    if neural:
+        # G03 leads general surface previews. G04 is monotone for intensity.
+        seq = (_neural_display_map(mpl.colormaps["Blues"]) if name == "neuro"
+               else neuro_cmap(PREFERRED_NEURO[1]))
+        div = _neural_display_map(mpl.colormaps["RdBu_r"])
+        custom_seq = True
+    elif theme_scales:
         ramp = option["seq"] if option else ("BuPu" if name=="soft" else "Blues")
         custom_seq = isinstance(ramp, list)
         seq = (LinearSegmentedColormap.from_list(name+"_intensity",ramp,257)
                if custom_seq else mpl.colormaps[ramp])
-        if neural:
-            seq = _neural_display_map(seq)
-            div = _neural_display_map(mpl.colormaps["RdBu_r"])
-            custom_seq = True
-        else:
-            stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
-                     else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
-            div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
+        stops = (["#484878","#b4c0e4","#fafafa","#f0c0cc","#a13d69"] if name=="soft"
+                 else ["#235896","#abc6e2","#fafafa","#f4b9a4","#bc2523"])
+        div = LinearSegmentedColormap.from_list(name+"_signed", option["div"] if option else stops, 257)
     else:
         custom_seq = True
         seq = _gradient(PREFERRED_CONTINUOUS["seq"][0], "seq").with_extremes(bad="#BFBFBF")
@@ -373,7 +404,7 @@ class GroupStyle:
     linewidth: float
 
     def stroke(self):
-        """Thin darker rim for bright lines on white, including legend handles."""
+        """Thin black rim for very pale marks on white, including legend handles."""
         if self.edge.lower() == self.color.lower():
             return []
         return [patheffects.withStroke(linewidth=self.linewidth+.62,
@@ -428,23 +459,20 @@ def _infer_roles(labels):
     return None, set()
 
 def _role_colors(theme):
-    # Preserve the source categorical table. Only the reference teal in B2
-    # needs darkening to retain its blue-green / vermilion pairing.
+    # Assign roles by permutation only. Never generate a new category color.
     c = theme.c
-    ref, main, other = {
-        "B2": ("#006656",c[1],c[2]),
-        "B5": (c[0],c[1],c[2]),
-        "B7": (c[1],c[0],c[3]),
-        "B11": (c[0],c[1],c[3]),
-    }.get(theme.name,(c[0],c[1],c[2]))
+    ref, main = sorted(c[:2], key=lightness)
+    other = c[3] if theme.name in ("B7", "B11") else c[2]
     return ref, main, [other]+[v for v in c[2:] if v!=other]
 
-def group_styles(theme, groups, *, reference=None, focus=None):
+def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     """Resolve group names once for a study, then look up by original label.
 
     Pass one explicit reference and/or a focus label or sequence. Omitted
     roles stay unassigned when either keyword is supplied. Use focus=[] to
     suppress inference for peer categories. No outcomes or row order are used.
+    A complete color_map binds project swatches to IDs ahead of lightness rules.
+    Supply a mapping from group labels to exact, unique theme colors.
     """
     if isinstance(groups,str):
         raise ValueError("Supply a sequence of unique group labels")
@@ -468,8 +496,20 @@ def group_styles(theme, groups, *, reference=None, focus=None):
     active=[s for s in ordered if s in targets]
     rest=[s for s in ordered if s!=reference and s not in targets]
     result={}
+    fixed = {}
+    if color_map is not None:
+        if set(color_map) != set(names):
+            raise ValueError("Provide one fixed color for every group ID")
+        swatches = {c.lower(): c for c in theme.c}
+        for group, value in color_map.items():
+            if not isinstance(value, str) or value.lower() not in swatches:
+                raise ValueError("Use exact swatches from theme.c")
+            fixed[group] = swatches[value.lower()]
+        if len(set(fixed.values())) != len(names):
+            raise ValueError("Use distinct colors for the fixed groups")
     def add(name,role,color,marker,ls,lw):
-        result[name]=GroupStyle(role,color,label_ink(color,3.2),label_ink(color),
+        color = fixed.get(name, color)
+        result[name]=GroupStyle(role,color,label_ink(color,1.5),label_ink(color),
                                 marker,ls,lw)
     if reference is None and not active:
         for i,s in enumerate(ordered):
@@ -484,15 +524,10 @@ def group_styles(theme, groups, *, reference=None, focus=None):
         bright.append(extra)
         pool.remove(extra)
     if reference is not None:
-        # With several focus groups or a custom theme, dim only the
-        # reference when necessary. A 15 L* spacing is a design preference.
         if active:
-            ceiling=min(lightness(c) for c in bright)-15
-            rgb=np.asarray(mpl.colors.to_rgb(base))
-            for scale in np.linspace(1,0,201):
-                if lightness(base)<=ceiling:
-                    break
-                base=mpl.colors.to_hex(rgb*scale)
+            dimmest = min(range(len(bright)), key=lambda i: lightness(bright[i]))
+            if lightness(bright[dimmest]) < lightness(base):
+                base, bright[dimmest] = bright[dimmest], base
         add(reference,"reference",base,"o","--",theme.lw)
     for i,s in enumerate(active):
         add(s,"focus",bright[i],("s","^","D","v","P","o")[i],"-",theme.lw*1.22)
@@ -600,6 +635,11 @@ def check(fig):
                 raise ValueError("Place panel names in the external legend, not the axes title")
             review.extend(s for s in titles if s)
         review.extend(a.get_text() for a in ax.texts if a.get_visible() and a.get_text().strip())
+        for table in ax.tables:
+            if table.get_visible():
+                review.extend(cell.get_text().get_text() for cell in table.get_celld().values()
+                              if cell.get_visible() and cell.get_text().get_visible()
+                              and cell.get_text().get_text().strip())
         key=ax.get_legend()
         if key is not None:
             review.extend(a.get_text() for a in [key.get_title(), *key.get_texts()] if a.get_visible() and a.get_text().strip())
@@ -607,8 +647,8 @@ def check(fig):
     # Return them explicitly for content review instead of deleting by regex.
     return review
 
-def export(fig, base, caption, *, dpi=450, svg=False):
-    """Write a fixed-size PNG, PDF, optional SVG and a separate UTF-8 caption."""
+def export(fig, base, caption, *, dpi=450, svg=True):
+    """Write PNG, PDF, editable-text SVG and a separate UTF-8 caption."""
     base=Path(base)
     if not isinstance(caption,str) or not caption.strip():
         raise ValueError("Supply a separate caption")
@@ -616,7 +656,8 @@ def export(fig, base, caption, *, dpi=450, svg=False):
         base=base.with_suffix("")
     review=check(fig)
     base.parent.mkdir(parents=True,exist_ok=True)
-    for ext in ("png","pdf")+(("svg",) if svg else ()):
-        fig.savefig(str(base)+"."+ext, format=ext, dpi=dpi, facecolor="white",transparent=False)
+    with mpl.rc_context({"svg.fonttype":"none", "svg.image_inline":True}):
+        for ext in ("png","pdf")+(("svg",) if svg else ()):
+            fig.savefig(str(base)+"."+ext, format=ext, dpi=dpi, facecolor="white",transparent=False)
     Path(str(base)+".md").write_text(caption.strip()+"\n",encoding="utf-8")
     return review

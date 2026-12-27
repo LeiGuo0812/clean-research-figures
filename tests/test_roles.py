@@ -82,8 +82,8 @@ class GroupRoles(unittest.TestCase):
     def test_original_palettes_and_signed_fields(self):
         # Original category order is independent of a particular contrast.
         originals = {
-            "contrast": "#4575b4 #d73027 #555555 #1b9587 #b07812 #8856a7".split(),
-            "soft": "#606798 #b83c72 #318980 #9165ab #ac702b #495673".split(),
+            "contrast": "#4575b4 #d73027 #555555 #1b9587 #c47e0b #8856a7".split(),
+            "soft": "#606798 #b83c72 #318980 #9165ab #c38346 #495673".split(),
             "neuro": "#0072b2 #d55e00 #009e73 #925b90 #8c6108 #568696".split(),
         }
         for filename in ("palettes.json", "bio_palettes.json"):
@@ -104,6 +104,69 @@ class GroupRoles(unittest.TestCase):
                         self.assertEqual(t.div(position), source)
                     else:
                         self.assertGreater(cf.lightness(t.div(position)), cf.lightness(source))
+
+    def test_archived_category_swatches(self):
+        # Independent snapshots of the original 01–12 tasks and P/B color cards.
+        original = {
+            "D": "#4575B4 #D73027 #555555 #1B9587 #C47E0B #8856A7",
+            "H": "#606798 #B83C72 #318980 #9165AB #C38346 #495673",
+            "B2": "#00A087 #E64B35 #3C5488 #4DBBD5 #F39B7F #8491B4",
+            "B5": "#0073C2 #EFC000 #CD534C #7AA6DC #003C67 #868686",
+            "B7": "#00B0F0 #B10DA1 #FFC000 #00B050 #F8A19F #C00000",
+            "B11": "#191970 #FF69B4 #FFD700 #1E90FF #9ACD32 #FF8C00",
+            "A": "#0072B2 #D55E00 #009E73 #925B90 #8C6108 #568696",
+            "P1": "#28648C #C64E43 #626B80 #278476 #9160A1 #AE741F",
+            "P2": "#107A78 #AE386F #60659B #AC6B28 #4472A0 #676D75",
+            "P3": "#694D99 #BA5A18 #5B6974 #278378 #A03766 #3977AA",
+            "P4": "#145D65 #A37109 #C64F60 #4574AE #8361A0 #617160",
+            "P5": "#293F71 #1983A1 #A67212 #BA4953 #277865 #805490",
+            "P6": "#1B9E77 #D95F02 #7570B3 #E7298A #66A61E #E6AB02",
+            "B1": "#43B9F9 #FF7D7D #1FBF82 #A983F2 #FFB55C #262C6B",
+            "B3": "#75659D #DF9DB8 #97C9D3 #E3964E #3F8DC1 #4FA65B",
+            "B4": "#54B0E4 #F781BF #8DD3C7 #BC9DCC #FB9A99 #B2DF8A",
+            "B6": "#00BF7D #C680FC #00B0F6 #F8766D #E3964E #75659D",
+            "B8": "#AEC7E8 #FFBB78 #98DF8A #C5B0D5 #FF9896 #9EDAE5",
+            "B9": "#565DFD #FE664D #10686F #4FA9FF #FB34CD #66C102",
+            "B10": "#54278F #FE9929 #7BCCC4 #E7298A #B8E186 #B3CDE3",
+            "B12": "#455A99 #5CCCCC #CCB05C #3DCC7C #2E8599 #179968",
+        }
+        for code, colors in original.items():
+            self.assertEqual([c.upper() for c in cf.style(code).c], colors.split(), code)
+
+    def test_roles_permute_source_swatches_without_recoloring(self):
+        for code in (*PREFERRED, "neuro", *cf.palettes(), *cf.bio_palettes()):
+            with self.subTest(code=code):
+                theme = cf.style(code)
+                pair = cf.group_styles(theme, ["Control", "Intervention"])
+                self.assertCountEqual([s.color for s in pair.values()], theme.c[:2])
+                names = list("ABCDEF")
+                for k in range(6):
+                    styles = cf.group_styles(theme, names, reference="A", focus=names[1:1+k])
+                    self.assertCountEqual([s.color for s in styles.values()], theme.c)
+                    for s in styles.values():
+                        self.assertIn(s.edge, (s.color, "#000000"))
+                        self.assertIn(s.label_color, (s.color, "#000000"))
+
+    def test_project_binding_takes_precedence(self):
+        t = cf.style("D")
+        fixed = {"Control": "#4575B4", "Intervention": "#D73027"}
+        for order in permutations(fixed):
+            styles = cf.group_styles(t, list(order), color_map=fixed)
+            self.assertEqual({n: v.color.upper() for n, v in styles.items()}, fixed)
+            self.assertEqual(styles["Intervention"].role, "focus")
+        for bad in [{}, {"Control": t.c[0]}, {n: t.c[0] for n in fixed},
+                    {**fixed, "Control": "#2E4E79"}]:
+            with self.assertRaises(ValueError):
+                cf.group_styles(t, list(fixed), color_map=bad)
+        self.assertEqual(cf.style("A").c, cf.style("neuro").c)
+        self.assertEqual(cf.style("A").seq.name, "Blues_light")
+
+    def test_task_zero_is_independent(self):
+        self.assertEqual(list(cf.blind_eeg_colors("H").values()),
+                         ["#7884B4", "#A13D69", "#B4C0E4", "#F0C0CC", .61])
+        self.assertEqual(list(cf.blind_eeg_colors("D").values()),
+                         ["#4575B4", "#D73027", "#4575B4", "#D73027", .23])
+        self.assertEqual(cf.style("H").c[:2], ("#606798", "#b83c72"))
 
     def test_known_pairs_in_both_directions(self):
         for k in PREFERRED:
