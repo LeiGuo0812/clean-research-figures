@@ -22,13 +22,17 @@ SCRIPTS = Path(os.environ.get("CLEANFIG_MODULE", ROOT / "skills/clean-research-f
 sys.path.insert(0, str(SCRIPTS))
 import cleanfig as cf
 
-PREFERRED = ("B5", "B7", "B11")
+MULTI_B = ("B5", "B7", "B11")
+PREFERRED = ("D", "H", "B2") + MULTI_B
 CHOSEN = (
     "CR01", "CR02", "CR03", "CR04", "CR05", "CR06", "CR07", "CR08", "CR10", "CR12",
     "CR14", "CR16", "CR22", "CR24", "CR27", "CR28", "CR29", "CR30", "CR34", "CR35",
-) + PREFERRED
+) + MULTI_B
 # Reviewed reference and focus values. These must hold even for a darker focus.
 REVIEWED = {
+    "D": ("#4575B4", "#D73027"),
+    "H": ("#606798", "#B83C72"),
+    "B2": ("#00A087", "#E64B35"),
     "B5": ("#0073C2", "#EFC000"),
     "B7": ("#00B0F0", "#B10DA1"),
     "B11": ("#191970", "#FF69B4"),
@@ -74,16 +78,51 @@ class GroupRoles(unittest.TestCase):
         self.assertEqual(tuple(cf.PREFERRED_PALETTES), PREFERRED)
         self.assertEqual(cf.style().name, "B5")
         self.assertEqual(tuple(cf.palettes()), CHOSEN)
-        self.assertEqual(tuple(cf.bio_palettes()), PREFERRED)
+        self.assertEqual(tuple(cf.bio_palettes()), MULTI_B)
         self.assertEqual(tuple(cf.coloristr_palettes()), CHOSEN[:-3])
         self.assertEqual(cf.CATEGORICAL_PALETTES, CHOSEN)
         self.assertEqual(cf.palette_codes("g"), CHOSEN)
+
+    def test_binary_default_and_review_order(self):
+        codes = PREFERRED + CHOSEN[:-3]
+        self.assertEqual(cf.BINARY_PALETTES, codes)
+        self.assertEqual(tuple(cf.binary_palettes()), codes)
+        self.assertEqual(cf.style(n_groups=2).name, "D")
+        for code in codes:
+            theme = cf.style(code.lower(), n_groups=2)
+            self.assertEqual(cf.style(cf.binary_palettes()[code]["name"]).name, code)
+            groups = ["对照组", "干预组"]
+            keys = cf.group_styles(theme, groups)
+            self.assertEqual(keys, cf.group_styles(theme, groups[::-1]))
+            self.assertTrue(all(key.color in theme.c for key in keys.values()))
+            if code in REVIEWED:
+                self.assert_pair(keys[groups[0]], keys[groups[1]], code)
+        for base in (cf.style(), cf.style(n_groups=2)):
+            for names in (["A", "B"], ["B", "A"]):
+                self.assertEqual(cf.group_styles(base, names), cf.group_styles(cf.style("D"), names))
+        pinned = {"Control": "#EFC000", "Intervention": "#0073C2"}
+        bound = cf.group_styles(cf.style(), list(pinned), color_map=pinned)
+        self.assertEqual({k: v.color for k, v in bound.items()}, pinned)
+
+    def test_binary_only_choices_never_expand_to_other_scenes(self):
+        for code in PREFERRED[:3]:
+            self.assertEqual(tuple(cf.style(code).c), REVIEWED[code])
+            self.assertNotIn(code, cf.palettes())
+            self.assertNotIn(code, cf.neuro_category_palettes())
+            with self.assertRaises(ValueError):
+                cf.style(code, theme_scales=True)
+            for n in (1, 3):
+                with self.assertRaises(ValueError):
+                    cf.style(code, n_groups=n)
+                with self.assertRaises(ValueError):
+                    cf.group_styles(cf.style(code), list("ABC"[:n]))
+        self.assertEqual(cf.select_categorical(2, neural=True), "CR01")
 
     def test_auto_groups_use_first_fitting_coloristr_palette(self):
         theme = cf.style()
         for n in range(1, 16):
             with self.subTest(n=n):
-                code = "B5" if n <= 2 else "CR01" if n <= 7 else "CR12" if n <= 10 else "CR28"
+                code = "B5" if n == 1 else "D" if n == 2 else "CR01" if n <= 7 else "CR12" if n <= 10 else "CR28"
                 names = [f"G{i:02d}" for i in range(n)]
                 self.assertEqual(cf.select_categorical(n), code)
                 self.assertEqual(cf.style(n_groups=n).name, code)
@@ -96,7 +135,7 @@ class GroupRoles(unittest.TestCase):
                                      cf.group_styles(explicit, names, **roles))
         self.assertEqual(theme.name, "B5")
         pair = cf.group_styles(theme, ["Intervention", "Control"])
-        self.assert_pair(pair["Control"], pair["Intervention"], "B5")
+        self.assert_pair(pair["Control"], pair["Intervention"], "D")
 
     def test_auto_selection_respects_fixed_keys_and_explicit_themes(self):
         theme = cf.style()
@@ -122,8 +161,8 @@ class GroupRoles(unittest.TestCase):
             self.assertEqual(cf.style(code.lower()).name, code)
             self.assertEqual(cf.style(item["name"]).name, code)
             self.assertEqual(tuple(cf.style(code).c), tuple(item["colors"]))
-        retired = ["A", "D", "H", "neuro", "contrast", "soft", "K17", "K19",
-                   "nature.breeze_light", "nature.vivid_light", "loyel.fc", "nrc-jade",
+        retired = ["A", "neuro", "K17", "K19",
+                   "nature.breeze_light", "nature.vivid_light", "loyel.fc",
                    "cell.dopamine"]
         retired += [f"CR{i:02d}" for i in range(1, 36) if f"CR{i:02d}" not in CHOSEN]
         retired += [f"P{i}" for i in range(1, 7)]
@@ -337,7 +376,7 @@ class GroupRoles(unittest.TestCase):
                 self.assert_pair(styles["Patients"], styles["Healthy controls"], k)
 
     def test_anonymous_codes_need_study_metadata(self):
-        for k in PREFERRED:
+        for k in MULTI_B:
             with self.subTest(palette=k):
                 t = cf.style(k)
                 for labels in (["A", "B", "C"], ["Patients", "Intervention"]):
@@ -350,7 +389,7 @@ class GroupRoles(unittest.TestCase):
 
     def test_two_focus_groups_in_all_row_orders(self):
         labels = ["Standard care", "Dose 1", "Dose 2", "Registry"]
-        for k in PREFERRED:
+        for k in MULTI_B:
             t = cf.style(k)
             expected = None
             for order in permutations(labels):

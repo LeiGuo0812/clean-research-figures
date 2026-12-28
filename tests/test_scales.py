@@ -100,7 +100,7 @@ class ContinuousScales(unittest.TestCase):
             cf.bivariate_colors([1], [1], x_edges=[0, 1, 2, 3], y_edges=[0, 1, 2, 3, 4])
 
     def test_categories_neural_and_legacy_ramps_are_independent(self):
-        for name in cf.PREFERRED_PALETTES:
+        for name in cf.bio_palettes():
             base = cf.style(name)
             self.assertEqual((base.seq.name, base.div.name), ("S01", "V01"))
             old = cf.style(name, theme_scales=True)

@@ -4,9 +4,9 @@
 
 用 Codex 或 Python 绘制统计、心理、脑电和神经影像论文图。安装包内含 **22 个可运行示例及预览**，按任务选用。保留项目配色、逐项读数和大写编号，图注单独保存。
 
-<img src="docs/study_B5.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
+<img src="docs/study_D.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
-[模拟数据与源码](skills/clean-research-figures/templates/study.py) · [PDF](docs/study_B5.pdf) · [双栏 SVG](docs/study_B5.svg) · [单栏 SVG](docs/study_B5_85mm.svg) · [图注](docs/study_B5.md)
+[模拟数据与源码](skills/clean-research-figures/templates/study.py) · [PDF](docs/study_D.pdf) · [双栏 SVG](docs/study_D.svg) · [单栏 SVG](docs/study_D_85mm.svg) · [图注](docs/study_D.md)
 
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
@@ -33,7 +33,7 @@ https://github.com/LeiGuo0812/clean-research-figures/tree/main/skills/clean-rese
 ```text
 请用 $clean-research-figures 绘制随访图。
 文件 visits.csv 包含 id、arm、week、score 四列。
-A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色。
+A 组为对照，B 组为干预。以第 0 周为个人基线，使用默认的 D 配色。
 左图画各周平均变化曲线。
 右图画第 12 周相对基线的个体变化分布。
 按 180 mm 宽排版，检查字号、图例遮挡和文字越界。
@@ -44,7 +44,7 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色
 
 | [四面板随访](skills/clean-research-figures/templates/study.py) | [八面板混合图](skills/clean-research-figures/templates/mixed.py) | [生存曲线与在险表](skills/clean-research-figures/templates/clinical.py) |
 |---|---|---|
-| [![随访](skills/clean-research-figures/assets/study.png)](docs/study_B5.pdf) | <a href="skills/clean-research-figures/assets/mixed.png"><img src="skills/clean-research-figures/assets/mixed.png" height="155" alt="八面板组图"></a> | [![生存](skills/clean-research-figures/assets/survival.png)](skills/clean-research-figures/assets/survival.png) |
+| [![随访](skills/clean-research-figures/assets/study.png)](docs/study_D.pdf) | <a href="skills/clean-research-figures/assets/mixed.png"><img src="skills/clean-research-figures/assets/mixed.png" height="155" alt="八面板组图"></a> | [![生存](skills/clean-research-figures/assets/survival.png)](skills/clean-research-figures/assets/survival.png) |
 
 [浏览全部模板与输入要求](docs/templates.md) · [构图与适配](skills/clean-research-figures/references/composition.md) · [模板清单](skills/clean-research-figures/manifest.json)
 
@@ -73,7 +73,7 @@ python -m pip install -r requirements.txt
 python examples/study.py
 ```
 
-在 `outputs/` 查看 `study_B5` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 B7 配色可运行 `python examples/study.py --palette B7`。
+在 `outputs/` 查看 `study_D` 的 **450 dpi PNG、嵌字 PDF、可编辑文字的 SVG 和 Markdown 图注**。换用 B7 配色可运行 `python examples/study.py --palette B7`。
 
 在仓库根目录列出模板、查看输入和运行示例。仅安装了技能时，可在技能目录直接用 `python scripts/render_template.py`。
 
@@ -85,7 +85,7 @@ python skills/clean-research-figures/scripts/render_template.py mixed --out outp
 
 ## 按成稿宽度排版
 
-把首页的 [183 mm 双栏图](docs/study_B5.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_B5_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
+把首页的 [183 mm 双栏图](docs/study_D.svg) 等比缩到 85 mm，最小字号会从 7 pt 降到约 3.25 pt。用下面的命令可将四个面板[重排为单列](docs/study_D_85mm.svg)，保留随访数值、P3 时间窗和森林图右侧的置信区间。
 
 ```bash
 python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
@@ -96,7 +96,7 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 - **先检查**　`cf.layout_report(fig, width_mm=85)` 估算等比缩放后的最小字号，按当前画布检查遮挡和越界。
 - **再导出**　`cf.export` 默认在原画布内尝试避让。遇到无法解决的文字重叠或越界会在写文件前抛出 `cf.LayoutError`。文字与曲线、散点相交的提示需看图确认。
 
-- **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_B5.pdf`。查看页面尺寸、字体嵌入、文字碰撞、越界和 `panel-divider` 候选位置。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
+- **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_D.pdf`。查看页面尺寸、字体嵌入、文字碰撞、越界和 `panel-divider` 候选位置。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
 
 自用和跨电脑迁移时保留同一版本的[完整技能目录](skills/clean-research-figures/)。[排版和成品核对说明](skills/clean-research-figures/references/layout.md)
 
@@ -106,7 +106,7 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 
 | 绘图任务 | 默认选择 | 看图 |
 | --- | --- | --- |
-| [双组比较](skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | B5 → B7 → B11 | [三套对照](docs/palettes.png) |
+| [双组比较](skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | D → H → B2 → B5 → B7 → B11，再选 20 套 coloristr 备选 | [六套对照](docs/palettes.png) |
 | [普通多分类](skills/clean-research-figures/references/implementation.md#可选配色) | 优先用 coloristr。3–7 类 CR01，8–10 类 CR12，11–15 类 CR28 | [全部 23 套](docs/selected_palettes.svg) |
 | [普通连续变量](skills/clean-research-figures/references/continuous.md) | 强度 S01，差值与比值 V01，周期 C01，双变量 X04（3×3） | [13 套首选](docs/continuous_palettes.png) |
 | [连续脑图](skills/clean-research-figures/references/neuro.md#脑图色阶) | 预览 G03，单向强度 G04，差值用零中心 RDBU | [脑表面对照](docs/brain_maps.png) |

@@ -4,9 +4,9 @@
 
 Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Python. Fit panels to print width, check type size and catch overlaps and clipping. Keep group colors and annotations intact and supply a separate caption.
 
-<img src="study_B5.png" width="650" alt="Four panels showing follow-up curves, individual changes, Pz event-related potentials and a forest plot of group differences">
+<img src="study_D.png" width="650" alt="Four panels showing follow-up curves, individual changes, Pz event-related potentials and a forest plot of group differences">
 
-[Simulation code](../skills/clean-research-figures/templates/study.py) · [PDF](study_B5.pdf) · [Two-column SVG](study_B5.svg) · [Single-column SVG](study_B5_85mm.svg) · [Caption](study_B5.md)
+[Simulation code](../skills/clean-research-figures/templates/study.py) · [PDF](study_D.pdf) · [Two-column SVG](study_D.svg) · [Single-column SVG](study_D_85mm.svg) · [Caption](study_D.md)
 
 <details>
 <summary>EEG scalp maps · Simulated P3 (300–500 ms)</summary>
@@ -32,7 +32,7 @@ For manual installation, copy the entire [skill directory](../skills/clean-resea
 
 ```text
 Use $clean-research-figures with visits.csv (id, arm, week, score).
-A is the control and B is the intervention. Use palette B5.
+A is the control and B is the intervention. Use the default palette D.
 Use each person's week 0 score as their baseline.
 Plot mean change by week on the left and individual week 12 changes on the right.
 Fit the figure to 180 mm. Check type size, legend placement and clipping.
@@ -71,11 +71,11 @@ python -m pip install -r requirements.txt
 python examples/study.py
 ```
 
-The script writes four `study_B5` files to `outputs/` (450 dpi PNG, PDF with embedded fonts, SVG with editable text and a Markdown caption). Run `python examples/study.py --palette B7` to try palette B7.
+The script writes four `study_D` files to `outputs/` (450 dpi PNG, PDF with embedded fonts, SVG with editable text and a Markdown caption). Run `python examples/study.py --palette B7` to try palette B7.
 
 ## Fit a figure to print width
 
-Scaling the [183 mm figure](study_B5.svg) to 85 mm would shrink its smallest text from 7 pt to about 3.25 pt. This command [stacks the four panels in one column](study_B5_85mm.svg) and retains the follow-up values, the P3 window and the confidence intervals beside the forest plot.
+Scaling the [183 mm figure](study_D.svg) to 85 mm would shrink its smallest text from 7 pt to about 3.25 pt. This command [stacks the four panels in one column](study_D_85mm.svg) and retains the follow-up values, the P3 window and the confidence intervals beside the forest plot.
 
 ```bash
 python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
@@ -94,7 +94,7 @@ For your own scripts, keep the full [`scripts/`](../skills/clean-research-figure
 
 | Task | Default | Preview |
 | --- | --- | --- |
-| [Two groups](../skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | B5 → B7 → B11 | [Three palettes](palettes.png) |
+| [Two groups](../skills/clean-research-figures/references/implementation.md#首选色板与研究角色) | D → H → B2 → B5 → B7 → B11, then the 20 selected coloristr alternatives | [Six palettes](palettes.png) |
 | [Three or more groups](../skills/clean-research-figures/references/implementation.md#可选配色) | Prefer coloristr. CR01 for 3–7, CR12 for 8–10, CR28 for 11–15 | [All 23 palettes](selected_palettes.svg) |
 | [Continuous data](../skills/clean-research-figures/references/continuous.md) | S01 for magnitude, V01 for contrasts and ratios, C01 for cycles, X04 for 3×3 bins | [13 preferred scales](continuous_palettes.png) |
 | [Continuous brain maps](../skills/clean-research-figures/references/neuro.md#脑图色阶) | G03 for previews, G04 for intensity, zero-centered RDBU for differences | [Surface maps](brain_maps.png) |

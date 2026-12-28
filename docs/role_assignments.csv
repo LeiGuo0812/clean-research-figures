@@ -1,4 +1,16 @@
 palette,name,panel,group,role,source_index,current_hex,current_swatch_alpha,current_label_hex,line_style,marker
+D,contrast,A,Intervention,focus,2,#D73027,1.0,#D73027,-,s
+D,contrast,A,Control,reference,1,#4575B4,1.0,#4575B4,--,o
+H,soft,B,Intervention,focus,2,#B83C72,1.0,#B83C72,-,s
+H,soft,B,Control,reference,1,#606798,1.0,#606798,--,o
+B2,nrc-jade,C,Intervention,focus,2,#E64B35,1.0,#000000,-,s
+B2,nrc-jade,C,Control,reference,1,#00A087,1.0,#000000,--,o
+B5,jco-sun,D,Intervention,focus,2,#EFC000,1.0,#000000,-,s
+B5,jco-sun,D,Control,reference,1,#0073C2,1.0,#0073C2,--,o
+B7,breast-atlas,E,Intervention,focus,2,#B10DA1,1.0,#B10DA1,-,s
+B7,breast-atlas,E,Control,reference,1,#00B0F0,1.0,#000000,--,o
+B11,pan-immune,F,Intervention,focus,2,#FF69B4,1.0,#000000,-,s
+B11,pan-immune,F,Control,reference,1,#191970,1.0,#191970,--,o
 CR01,tidyplots.apple,,Intervention,focus,2,#ff9500,1.0,#000000,-,s
 CR01,tidyplots.apple,,Control,reference,1,#ff3b30,1.0,#000000,--,o
 CR02,tidyplots.candy,,Intervention,focus,2,#f15bb5,1.0,#000000,-,s
@@ -39,9 +51,3 @@ CR34,ggthemes.Jewel_Bright,,Intervention,focus,2,#FD6F30FF,1.0,#000000,-,s
 CR34,ggthemes.Jewel_Bright,,Control,reference,1,#EB1E2CFF,1.0,#000000,--,o
 CR35,ggthemes.Zissou1Continuous,,Intervention,focus,2,#6FB2C1FF,1.0,#000000,-,s
 CR35,ggthemes.Zissou1Continuous,,Control,reference,1,#3A9AB2FF,1.0,#000000,--,o
-B5,jco-sun,A,Intervention,focus,2,#EFC000,1.0,#000000,-,s
-B5,jco-sun,A,Control,reference,1,#0073C2,1.0,#0073C2,--,o
-B7,breast-atlas,B,Intervention,focus,2,#B10DA1,1.0,#B10DA1,-,s
-B7,breast-atlas,B,Control,reference,1,#00B0F0,1.0,#000000,--,o
-B11,pan-immune,C,Intervention,focus,2,#FF69B4,1.0,#000000,-,s
-B11,pan-immune,C,Control,reference,1,#191970,1.0,#191970,--,o

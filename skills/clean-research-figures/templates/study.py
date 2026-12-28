@@ -1,6 +1,6 @@
 """Render a synthetic longitudinal study with no external datasets.
 
-    python templates/study.py --palette B5 --out outputs
+    python templates/study.py --palette D --out outputs
 """
 import argparse
 from pathlib import Path
@@ -163,7 +163,7 @@ CAPTION = (
 )
 
 
-def study_figure(changes, waves, palette="B5"):
+def study_figure(changes, waves, palette=cf.PREFERRED_PALETTES[0]):
     """Two independent arms with paired visits, already baseline corrected.
 
     Supply group -> subject-by-visit scores and subject-by-time Pz amplitudes.
@@ -211,7 +211,7 @@ def render(palette, out, *, width_mm=None, min_pt=None, grow=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--palette", type=str.upper, choices=cf.CATEGORICAL_PALETTES,
+    parser.add_argument("--palette", type=str.upper, choices=cf.BINARY_PALETTES,
                         default=cf.PREFERRED_PALETTES[0])
     parser.add_argument("--out", type=Path, default=Path("outputs"))
     parser.add_argument("--width-mm", type=float, help="Final figure width in mm (default 183)")

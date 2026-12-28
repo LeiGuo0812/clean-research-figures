@@ -10,7 +10,7 @@ python scripts/render_template.py mixed --out output
 python scripts/render_template.py yeo --annot lh.Yeo2011_7Networks_N1000.annot --out output
 ```
 
-无参数和 `--info` 只读索引，无需绘图库。导出演示需要 Python 3.10+、NumPy 和 Matplotlib。可选依赖见各条 `requires`。Yeo 例子还需本地左半球 fsaverage5 原始七网络标注。调用 `plot_yeo(geometry(annot))` 默认保留图谱原色。需要自选展示色时再显式指定 `palette`。不得将其他网格或错误标签顺序直接套入。示例输出用同名文件组，`study` 对应 `study_B5`。输出目录指向工作副本。
+无参数和 `--info` 只读索引，无需绘图库。导出演示需要 Python 3.10+、NumPy 和 Matplotlib。可选依赖见各条 `requires`。Yeo 例子还需本地左半球 fsaverage5 原始七网络标注。调用 `plot_yeo(geometry(annot))` 默认保留图谱原色。需要自选展示色时再显式指定 `palette`。不得将其他网格或错误标签顺序直接套入。示例输出用同名文件组，`study` 对应 `study_D`。输出目录指向工作副本。
 
 ## 真实数据
 

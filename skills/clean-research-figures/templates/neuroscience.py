@@ -80,7 +80,7 @@ def erp():
         "Simulated Pz potentials in 36 participants, positive upward. Each input trace "
         "represents one participant’s condition average, centered on the mean from "
         "−200 ms up to but excluding stimulus onset. The simulation uses an ideal zero "
-        "reference. Blue dashed and gold solid curves show standard and target means. "
+        "reference. Blue dashed and red solid curves show standard and target means. "
         "Bands show pointwise approximate 95% confidence intervals (mean ± 1.96 SEM "
         "across participants). Gray shading marks the 300–500 ms P3 window."
     )

@@ -32,18 +32,18 @@ python examples/atlas_colors.py
 
 | 预览 · Preview | 图件与源码 · Files |
 | --- | --- |
-| <a href="study_B5.png"><img src="study_B5.png" width="320" alt="随访与脑电"></a> | **随访与脑电 · Longitudinal study and ERP**<br>[study.py](../skills/clean-research-figures/templates/study.py) · [PDF](study_B5.pdf) · [SVG](study_B5.svg) · [85 mm SVG](study_B5_85mm.svg) · [独立图注 / Caption](study_B5.md)<br>图 A 的末次均值保留一位小数，图 D 用未取整的均值计算差值。 |
-| <a href="palettes.png"><img src="palettes.png" width="320" alt="三套双组首选配色"></a> | **双组首选配色 · Two-group comparisons**<br>[palettes.py](../examples/palettes.py) · [PDF](palettes.pdf) · [SVG](palettes.svg) · [独立图注 / Caption](palettes.md)<br>[23 套分类原色 / All swatches · SVG](selected_palettes.svg) · [23 套角色映射 / Role assignments · CSV](role_assignments.csv) |
+| <a href="study_D.png"><img src="study_D.png" width="320" alt="随访与脑电"></a> | **随访与脑电 · Longitudinal study and ERP**<br>[study.py](../skills/clean-research-figures/templates/study.py) · [PDF](study_D.pdf) · [SVG](study_D.svg) · [85 mm SVG](study_D_85mm.svg) · [独立图注 / Caption](study_D.md)<br>图 A 的末次均值保留一位小数，图 D 用未取整的均值计算差值。 |
+| <a href="palettes.png"><img src="palettes.png" width="320" alt="六套双组首选配色"></a> | **双组首选配色 · Two-group comparisons**<br>[palettes.py](../examples/palettes.py) · [PDF](palettes.pdf) · [SVG](palettes.svg) · [独立图注 / Caption](palettes.md)<br>[23 套多分类原色 / Multiclass swatches · SVG](selected_palettes.svg) · [26 套双组映射 / Role assignments · CSV](role_assignments.csv) |
 | <a href="continuous.png"><img src="continuous.png" width="320" alt="强度、差值、周期和双变量"></a> | **连续变量 · Continuous scales**<br>[continuous.py](../skills/clean-research-figures/templates/continuous.py) · [PDF](continuous.pdf) · [SVG](continuous.svg) · [独立图注 / Caption](continuous.md)<br>13 套首选 / Preferred scales · [PNG](continuous_palettes.png) · [SVG](continuous_palettes.svg)<br>[同图比较与文献 / Comparisons and sources · PDF](continuous_atlas.pdf) |
 | <a href="connectivity.png"><img src="connectivity.png" width="320" alt="信号与相关矩阵"></a> | **脑信号与相关矩阵 · Signals and correlations**<br>[connectivity.py](../skills/clean-research-figures/templates/connectivity.py) · [PDF](connectivity.pdf) · [SVG](connectivity.svg) · [独立图注 / Caption](connectivity.md) |
 | <a href="atlas_colors.png"><img src="atlas_colors.png" width="320" alt="九套标准图谱色表"></a> | **九套图谱原色 · Original atlas colors**<br>[atlas_colors.py](../examples/atlas_colors.py) · [PDF](atlas_colors.pdf) · [SVG](atlas_colors.svg) · [独立图注 / Caption](atlas_colors.md)<br>[349 个标签 / Atlas labels · CSV](atlas_colors.csv) |
 
-使用相同模拟数据比较 23 套配色中的任意两套。色表保留原始顺序，CSV 按组列出干预与对照所用的原色位，编号从 1 开始。
+双组默认 D，首选顺序为 D → H → B2 → B5 → B7 → B11，另有 20 套 coloristr 备选。D、H、B2 仅用于普通双组。多分类色表保留原始顺序，CSV 按组列出干预与对照所用的原色位，编号从 1 开始。
 
-Compare any two of the 23 palettes on the same data. The swatch sheet preserves the original order. The CSV gives the one-based swatch index for each group.
+The six preferred pairs start with D, followed by 20 coloristr alternatives after B11. D, H and B2 are for two groups only. The multiclass sheet keeps all 23 palettes in their original order. The CSV gives the one-based swatch index for each group.
 
 ```bash
-python examples/study.py --palette B5
+python examples/study.py --palette D
 python examples/study.py --palette CR01
 ```
 

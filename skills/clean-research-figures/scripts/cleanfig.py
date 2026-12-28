@@ -23,7 +23,14 @@ from cleanfig_text import (_caption, _containers, _note, _separate,
                            mark_label, panel_note, text_inventory, text_issues, write_captions)
 from cleanfig_book import check_book
 
-PREFERRED_PALETTES = ("B5", "B7", "B11")
+# User-approved binary swatches in reference/focus order (pre-coloristr, 5ab7b1c).
+# Keep the first three out of multiclass catalogs and all scalar/atlas lookups.
+_PAIR_ONLY = {
+    "D": ("contrast", "#4575B4", "#D73027"),
+    "H": ("soft", "#606798", "#B83C72"),
+    "B2": ("nrc-jade", "#00A087", "#E64B35"),
+}
+PREFERRED_PALETTES = (*_PAIR_ONLY, "B5", "B7", "B11")
 PREFERRED_NEURO = ("G03", "G04")
 # Review lists are independent: membership in one scene grants no other use.
 _SCENES = json.loads(Path(__file__).with_name("palette_selection.json").read_text(encoding="utf-8"))
@@ -56,20 +63,33 @@ def bio_palettes():
 
 
 def palettes():
-    """The complete set of ordinary categorical themes. Atlas palettes are separate."""
+    """The unchanged ordinary multiclass catalog. For pairs see binary_palettes()."""
     table = {**coloristr_palettes(), **bio_palettes()}
     return {code: table[code] for code in palette_codes("g")}
 
 
 CATEGORICAL_PALETTES = palette_codes("g")
+BINARY_PALETTES = PREFERRED_PALETTES + tuple(
+    code for code in CATEGORICAL_PALETTES if code.startswith("CR")
+)
+
+
+def binary_palettes():
+    """Two-group choices in review order. Preserve full swatches for shared themes."""
+    table = palettes()
+    for code, (name, ref, focus) in _PAIR_ONLY.items():
+        table[code] = {"name": name, "colors": [ref, focus]}
+    return {code: table[code] for code in BINARY_PALETTES}
 
 
 def select_categorical(n, *, neural=False):
     """First eligible complete palette. Only brain labels may cycle beyond capacity."""
     if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)) or n < 1:
         raise ValueError("Supply a positive integer category count.")
-    if not neural and n <= 2:
-        return PREFERRED_PALETTES[0]
+    if not neural and n == 1:
+        return "B5"
+    if not neural and n == 2:
+        return BINARY_PALETTES[0]
     table = neuro_category_palettes() if neural else palettes()
     for code, row in table.items():
         if len(row["colors"]) >= n:
@@ -520,20 +540,25 @@ _MARKERS = ("o", "s", "^", "D", "v", "P", "X", "<", ">", "h", "*", "p", "d", "H"
 
 
 def style(name=None, *, neural_maps=False, theme_scales=False, n_groups=None):
-    """Choose an approved group palette. Scalar maps have independent defaults."""
+    """Declare n_groups=2 for the binary cycle, or bind IDs with group_styles.
+
+    Without a declared count, preserve the base cycle for single-series plots.
+    Scalar maps and atlas categories are independent of group priority.
+    """
     auto_groups = name is None and n_groups is None and not theme_scales
     if name is None:
-        name = select_categorical(n_groups) if n_groups is not None else PREFERRED_PALETTES[0]
-    name, option = _identify(name, palettes())
+        name = select_categorical(n_groups) if n_groups is not None else "B5"
+    name, option = _identify(name, binary_palettes())
     if n_groups is not None and (isinstance(n_groups, (bool, np.bool_))
-            or not isinstance(n_groups, (int, np.integer)) or not 1 <= n_groups <= len(option["colors"])):
+            or not isinstance(n_groups, (int, np.integer)) or not 1 <= n_groups <= len(option["colors"])
+            or (name in _PAIR_ONLY and n_groups != 2)):
         raise ValueError("Choose an integer group count within this palette's capacity.")
     colors = tuple(option["colors"])
     if neural_maps:
         seq = neuro_cmap(PREFERRED_NEURO[1])
         div = _neural_display_map(mpl.colormaps["RdBu_r"])
     elif theme_scales:
-        if name not in PREFERRED_PALETTES:
+        if "seq" not in option or "div" not in option:
             raise ValueError("Only B5, B7 and B11 have legacy ramps. Omit theme_scales=True.")
         seq = LinearSegmentedColormap.from_list(name+"_intensity", option["seq"], 257)
         div = LinearSegmentedColormap.from_list(name+"_signed", option["div"], 257)
@@ -662,6 +687,8 @@ def _role_colors(theme):
     # Only assign the existing pair. Stable ties keep the original order.
     c = theme.c
     ref, main = sorted(c[:2], key=_relative_warmth)
+    if len(c) == 2:
+        return ref, main, []
     other = c[3] if theme.name in ("B7", "B11") else c[2]
     return ref, main, [other]+[v for v in c[2:] if v!=other]
 
@@ -670,8 +697,8 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
 
     Pass one explicit reference and/or a focus label or sequence. Omitted
     roles stay unassigned when either keyword is supplied. Use focus=[] to
-    suppress inference for peer categories. For three or more groups a default
-    theme selects a fitting CR palette. Pass an explicit palette or complete
+    suppress inference for peer categories. By default a pair uses D and three
+    or more groups use a fitting CR palette. Pass an explicit palette or complete
     project key to retain a fixed scheme. CR peers sample the entire palette
     evenly as in coloristr. No outcomes or row order are used.
     For new comparisons, use the cooler swatch for the reference and the
@@ -683,11 +710,13 @@ def group_styles(theme, groups, *, reference=None, focus=None, color_map=None):
     if isinstance(groups,str):
         raise ValueError("Supply a sequence of unique group labels")
     names=list(groups)
-    if theme.auto_groups and len(names) >= 3 and color_map is None:
+    if theme.auto_groups and len(names) >= 2 and color_map is None:
         # Rebind locally without changing global style, continuous layers, or an explicit project key.
         code = select_categorical(len(names))
-        colors = tuple(palettes()[code]["colors"])
+        colors = tuple(binary_palettes()[code]["colors"])
         theme = replace(theme, name=code, c=colors, markers=_MARKERS[:len(colors)], auto_groups=False)
+    if theme.name in _PAIR_ONLY and len(names) != 2:
+        raise ValueError(f"{theme.name} is only available for two groups.")
     if not 1<=len(names)<=len(theme.c):
         raise ValueError(f"{theme.name} supports 1 to {len(theme.c)} groups. "
                          "Choose a larger palette or facet larger sets.")

@@ -10,12 +10,12 @@
 | 脑图发散 | `nv` | 14 | CD04 CD06 CD07 CD08 CD09 RDBU G08 SBP V01 V12 V09 B5V B7V B11V |
 | 周期 | `c` | 4 | C01 C05 C03 C06 |
 | 双变量 | `x` | 3 | X04 X05 X06 |
-| 普通分类 | `g` | 23 | CR01 CR02 CR03 CR04 CR05 CR06 CR07 CR08 CR10 CR12 CR14 CR16 CR22 CR24 CR27 CR28 CR29 CR30 CR34 CR35 B5 B7 B11 |
+| 普通多分类 | `g` | 23 | CR01 CR02 CR03 CR04 CR05 CR06 CR07 CR08 CR10 CR12 CR14 CR16 CR22 CR24 CR27 CR28 CR29 CR30 CR34 CR35 B5 B7 B11 |
 | 脑图分类 | `n` | 13 | CR01 CR03 CR04 CR07 CR09 CR12 CR23 CR27 CR28 CR31 CR35 K17 B5 |
 
 ## 分类的选择顺序
 
-- **普通双组**默认 B5，备选 B7、B11。干预或重点组用相对暖色，参照组用相对冷色。用 `cf.group_styles` 按全研究的稳定标签绑定角色。详见[组别与角色](implementation.md#首选色板与研究角色)。
+- **普通双组**默认 D，依次为 **D → H → B2 → B5 → B7 → B11**，其后按 `g` 行顺序使用 20 套 CR 备选。`cf.BINARY_PALETTES` 共 26 套，D、H、B2 仅在双组可选。干预或重点组用相对暖色，参照组用相对冷色。用 `cf.group_styles` 按全研究的稳定标签绑定角色。详见[组别与角色](implementation.md#首选色板与研究角色)。
 - **三类及以上**优先用 coloristr。按完整类别数在对应分类行从左到右选第一套容量足够的色板。3–7 类用 CR01，8–10 类用 CR12，11–15 类用 CR28。允许明确指定其他入选色板。普通分类超过 15 类时分面或沿用已有项目映射，禁止循环。
 - **脑区、网络或模块**保留标准图谱的原始定义。自选时 CR 优先，其后为 K17、B5。自动选择用 `palette="auto"`，超过 15 类时从 CR01 按原顺序循环。Yeo7 使用审阅通过的固定映射，CR03 和 B5 的 Visual 与 Default 共用第一色。其余内置图谱使用自选色板时需显式传 `cycle=True`。先分配全图谱，再截取子集。详见[脑区与网络](atlas.md)。
 
@@ -30,6 +30,7 @@
 ```python
 import cleanfig as cf
 
+pairs = cf.BINARY_PALETTES                 # 普通双组，六套首选在前
 available = cf.palette_codes("ns")          # 脑图连续的全部 17 个编号
 groups = ["A", "B", "C", "D"]
 theme = cf.style(n_groups=len(groups))      # CR01

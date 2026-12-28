@@ -27,10 +27,11 @@ def render(key, out, *, annot=None):
         sys.path.pop(0)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    base = out / ("study_B5" if key == "study" else key)
+    preferred = cf.PREFERRED_PALETTES[0]
+    base = out / (f"study_{preferred}" if key == "study" else key)
     with mpl.rc_context():
         if key == "study":
-            module.render("B5", out)
+            module.render(preferred, out)
         elif key in ("continuous", "brain_maps", "connectivity", "eeg_topomap"):
             module.render(out)
         else:
