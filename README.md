@@ -50,6 +50,8 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用 B5 配色
 
 已有图优先沿用原布局。新图先选相近模板，核对数据结构、测量单位和分析方法后复用。示例中的模拟数据、区间算法和结论不自动套用到实际研究。
 
+**子图之间靠留白、对齐和大写编号分隔。** 新图与拼版默认不画面板间横竖线或外框。保留坐标轴、误差线、阈值线、表头线和必要的图像拼接边界。[排版示例与间距建议](skills/clean-research-figures/references/composition.md#面板间留白) · [检查分隔线](skills/clean-research-figures/references/layout.md#面板分隔线复核)
+
 ## 图内标注与图注
 
 | 保留在图内 | 写入独立图注 |
@@ -94,7 +96,7 @@ python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 - **先检查**　`cf.layout_report(fig, width_mm=85)` 估算等比缩放后的最小字号，按当前画布检查遮挡和越界。
 - **再导出**　`cf.export` 默认在原画布内尝试避让。遇到无法解决的文字重叠或越界会在写文件前抛出 `cf.LayoutError`。文字与曲线、散点相交的提示需看图确认。
 
-- **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_B5.pdf`。查看页面尺寸、字体嵌入、文字碰撞与越界提示。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
+- **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_B5.pdf`。查看页面尺寸、字体嵌入、文字碰撞、越界和 `panel-divider` 候选位置。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
 
 自用和跨电脑迁移时保留同一版本的[完整技能目录](skills/clean-research-figures/)。[排版和成品核对说明](skills/clean-research-figures/references/layout.md)
 

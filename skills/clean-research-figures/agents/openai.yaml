@@ -1,4 +1,4 @@
 interface:
   display_name: "Clean Research Figures"
-  short_description: "保留原色和全部读图标注，面板只编号不加题名，图注单独成文，支持多页图册"
-  default_prompt: "请用 $clean-research-figures 根据我的数据制作论文图，选取合适的本地模板，保留已确认的配色和读图标注，单独保存文字图注，并核对最终成图。"
+  short_description: "保留原色和全部读图标注，面板只编号不加题名，用留白分隔，图注单独成文，支持多页图册"
+  default_prompt: "请用 $clean-research-figures 根据我的数据制作论文图，选取合适的本地模板，用留白和对齐分隔子图，保留已确认的配色和读图标注，单独保存文字图注，并核对最终成图。"

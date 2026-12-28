@@ -11,6 +11,7 @@ from matplotlib.text import Text, Annotation
 from matplotlib.ticker import FixedLocator
 from matplotlib.transforms import Bbox
 from cleanfig_marks import check_marks, _ink
+from cleanfig_panels import review as _panel_review
 
 _PT = 72 / 25.4
 _GEOMETRY = {"outside", "clipped", "overlap", "strip", "legend-outside",
@@ -28,9 +29,11 @@ def _summary(report):
     problems = report["issues"]
     counts = Counter(q["kind"] for q in problems)
     samples = sorted(problems, key=lambda q: q["kind"] not in _GEOMETRY)
+    hint = (" Use whitespace between panels. Preserve functional lines."
+            if "panel-divider" in counts else "")
     return ("Figure layout " + ", ".join(f"{k}={v}" for k, v in counts.items())
             + ". Inspect " + ", ".join(repr(q["text"]) for q in samples[:4])
-            + ". See cf.layout_report(fig). Preserve every label.")
+            + ". See cf.layout_report(fig). Preserve every label." + hint)
 
 
 def notify(report, strict):
@@ -217,6 +220,7 @@ def _measure(fig, *, width_mm=None, min_pt=None, move=False):
     extra, moves = check_marks(fig, renderer, move=move)
     actions.extend(moves)
     issues.extend(extra)
+    issues.extend(_panel_review(fig, labels, renderer))
     sizes = [float(x.text.get_fontsize())*ratio for x in labels]
     if min_pt:
         for x, s in zip(labels, sizes):
@@ -552,7 +556,7 @@ def arrange(fig, *, width_mm=None, min_pt=None, grow=False, strict=True):
     report, labels, _ = _measure(fig, width_mm=width_mm, min_pt=min_pt)
     target = (width_mm*_PT if width_mm is not None else fig.get_figwidth()*72)
     resize = abs(target-fig.get_figwidth()*72) > .001
-    if not report['issues'] and not resize:
+    if not resize and all(q['kind'] == 'panel-divider' for q in report['issues']):
         return report
     restore = _snapshot(fig, labels)
     original = _signature(labels)

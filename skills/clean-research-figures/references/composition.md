@@ -11,6 +11,19 @@
 | 影像与定量 | 脑区、切片、头皮场与相应统计图 | 先固定视角、等比例、方向键、单位和共用色条，再排定量图 |
 | 混合组图 | 行为、电生理、影像与模型同图 | 按可直接比较的条件分行或分列。只在真实同尺度时共享轴或颜色键 |
 
+## 面板间留白
+
+**先看线两侧的内容。** 若一条线的唯一作用是划开两个独立编号的面板或两排子图，默认不画。包括贯穿整页的浅灰线、短竖线、虚线、卡片描边、色带和阴影。不要把整张组图放进带边框的排版表格。拼版时关闭容器边线和辅助线。用户明确要求或目标期刊有具体规定时按其要求处理。
+
+1. **先排整块，再看绘图区。** 按最终物理尺寸给每个面板量出完整外沿，含大写编号、图例键、刻度、轴名、轴外标注、数值列、色条和在险人数。相邻外沿之间才是净留白。同排对齐编号和可比绘图区，同列对齐轴和数据列。跨行、跨列或异宽面板按阅读顺序对齐共享边缘。
+2. **间距紧凑，能看出归属。** 统计组图可沿用自动重排的 9 pt（约 3.2 mm）净间距起步。紧邻的同系列影像可先试 1–2 mm。按实际排版调整，同类间距保持一致。长标签或表格贴到相邻面板时，先调列宽、行高和外边距，再换行或拆页。不靠加线、缩字、裁切或删标注解决。`wspace` 和 `hspace` 是相对值，须渲染后复核。
+3. **保留读图依据。** 轴、零线、阈值、误差、显著性括号、连接线、比例尺、矩阵模块边界和必要表头线属于面板内容。表头线限定在表内。不得抹去揭示视野、来源或拼接关系的边界，相关说明写入独立图注。不能按颜色、长度或线型批量删除。
+4. **看完拼版再交付。** 如上排 A 流向图与 B 柱图、下排 C 和 D、通栏表 E 和 q 值点图 F，A 与 B 之间不加竖线，各排之间不加横线。保留 E 表头下的细线和 F 的阈值虚线。对照导出前后逐条检查。确认装饰线后从源代码或排版层移除，重排再导出。用途存疑的原线先保留，继续交付并指出位置。只有位图时不覆盖像素来消线。
+
+### 依据与范围
+
+[Nature](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/) 强调紧凑排版和各面板的可读性。[JHC 制图清单](https://journals.sagepub.com/pb-assets/cmscontent/jhc/JHC-DigitalArtGuidelines_and_Checklist_with_watermark_FINAL_12-30-2019-1581095695333.pdf) 建议面板之间保留均匀的白色间隙。[AHA/ASA](https://www.ahajournals.org/figure-guidelines) 要求清楚揭示不同图像来源的组合。布局复核借鉴 [nature-figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/SKILL.md) 的边缘、编号和重复间距检查，以及 [scientific-visualization](https://github.com/bestagentkits/agency-skills/blob/main/skills/scientific-agent-skills/scientific-visualization/SKILL.md) 对面板留白的建议。无装饰分隔线和上述起始间距是本技能的默认选择，具体稿件以目标期刊要求为准。
+
 ## 复用方式
 
 1. `study` 的四格布局适合随访曲线、末访分布、Pz 波形和组间差森林图。相同设计优先调用 `templates.study.study_figure(changes, waves)`，沿用 183 × 137 mm 的画布、A 左上与 C 右下的图例，以及 D 的数值列。`mixed` 增加时频、个体波形和两组关联图，八格示例为 183 × 255 mm。成稿尺寸由实际需求决定。七格图可让较宽的主面板占满其中一行，依次重排编号。

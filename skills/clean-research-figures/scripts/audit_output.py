@@ -42,6 +42,39 @@ def _fonts(page, cache):
     return list(fonts.values())
 
 
+def _dividers(page, blocks, fitz):
+    """Find thin vector rules adjacent to standalone panel IDs. No OCR."""
+    from cleanfig_panels import candidate, panel_labels
+
+    rotation = page.rotation_matrix
+    labels = []
+    for block in blocks:
+        for line in block.get("lines", []):
+            for s in line["spans"]:
+                text = s["text"].strip()
+                if len(text) == 1 and s.get("alpha", 255):
+                    box = fitz.Rect(s["bbox"]) * rotation
+                    labels.append((text, box.x0, box.y0, box.height))
+    letters = panel_labels(labels)
+    if not letters:
+        return
+    # Single-segment paths avoid treating every edge of a plot or table
+    # grid as a separate rule. Skip transparent paths and filled plots.
+    for path in page.get_cdrawings():
+        if len(path["items"]) != 1:
+            continue
+        kind = path["items"][0][0]
+        if kind not in ("l", "re"):
+            continue
+        stroke = "s" in path["type"] and path.get("stroke_opacity", 1)
+        fill = kind == "re" and "f" in path["type"] and path.get("fill_opacity", 1)
+        if not (stroke or fill):
+            continue
+        box = fitz.Rect(path["rect"]) * rotation
+        if candidate(box, letters):
+            yield box
+
+
 def _page(page, fitz, min_pt, cache):
     bounds = page.rect
     fonts = _fonts(page, cache)
@@ -76,6 +109,9 @@ def _page(page, fitz, min_pt, cache):
             if intersection.get_area() > 0.20 * min(box.get_area(), other.get_area()):
                 note("overlap", intersection)
         active.append(box)
+
+    for box in _dividers(page, blocks, fitz):
+        note("panel-divider", box)
 
     status = "checked"
     if not spans:

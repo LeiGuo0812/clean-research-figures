@@ -52,6 +52,8 @@ python skills/clean-research-figures/scripts/render_template.py mixed --out outp
 
 From the installed skill directory, omit `skills/clean-research-figures/`. The catalog and `--info` use the Python standard library. The gallery identifies optional dependencies. To inspect the exported PDF, install `pymupdf>=1.24.3` and run `python skills/clean-research-figures/scripts/audit_output.py outputs/mixed.pdf` from the repository root. Inspect the status and actual rendering, including labels, embedded images and caption references. Use `--min-pt` only when a size floor is specified.
 
+Separate panels with whitespace, aligned edges and uppercase labels. Omit decorative rules and panel frames, including during page assembly. Retain axes, intervals, thresholds, table header rules and required image splice boundaries. Inspect any `panel-divider` flags in the [layout review](../skills/clean-research-figures/references/layout.md#面板分隔线复核) against the artwork before adjusting the source.
+
 ## Labels and captions
 
 Use standalone capital panel letters. Keep axes, units, conditions, color and line keys, group counts, estimates and individual test labels with the data. Move panel-wide notes to the matching caption, including sample totals, overall tests, interaction summaries, reference-line explanations and model scaling. Keep titles, methods and interpretation in that separate file as well. The assistant decides from context and retains uncertain labels without pausing export.
