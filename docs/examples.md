@@ -59,7 +59,14 @@ Install MNE alongside the base dependencies. No EEG recording is required.
 ```bash
 python -m pip install mne
 python examples/eeg_topomap.py
+python examples/eeg_topomap.py --highlight Pz Fz Cz --out outputs/eeg_multiple
 ```
+
+默认用深红实心点（`#8B0000`）和 1.1 pt 白圈（`#FFFFFF`）标记 Pz。电极名在点的正上方，标注密集时三幅头皮图一起放大并换行。`--highlight Pz Fz Cz` 会标出三个电极，每幅图右下角仍显示首个电极 Pz 的均值。项目已指定重点色时，可用 `--highlight-color` 传入该色，头皮色阶保持不变。
+
+如果只下载了技能安装包，在解压后的 `clean-research-figures` 目录中运行 `python templates/eeg_topomap.py --highlight Pz Fz Cz --out outputs/eeg_multiple`。
+
+By default a dark red dot with a 1.1 pt white rim marks Pz. Names stay directly above their sensors. Crowded maps grow together and wrap to a second row. With `--highlight Pz Fz Cz`, each panel shows the first sensor’s mean in the lower right. Use `--highlight-color` for an agreed marker color without changing the scalp scale. For a standalone installation, run the command above from the skill directory.
 
 ## 脑表面示例 · Cortical surfaces
 

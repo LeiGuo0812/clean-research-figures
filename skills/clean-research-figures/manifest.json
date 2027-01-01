@@ -11,7 +11,7 @@
   "continuous": {"task": "scales", "title": "连续、发散、周期、双变量", "source": "templates/continuous.py", "function": "plot_fields", "inputs": "同一批位置上的两列测量值和周期变量", "guide": "references/continuous.md"},
   "erp": {"task": "eeg", "title": "事件相关电位", "source": "templates/neuroscience.py", "function": "plot_erp", "inputs": "毫秒时间轴和配对的参与者 × 时间矩阵，单位 µV", "guide": "references/neuro.md"},
   "time_frequency": {"task": "eeg", "title": "时频图", "source": "templates/neuroscience.py", "function": "plot_time_frequency", "inputs": "毫秒、Hz 与频率 × 时间的 dB 变化矩阵", "guide": "references/neuro.md"},
-  "eeg_topomap": {"task": "eeg", "title": "头皮地形图", "source": "templates/eeg_topomap.py", "function": "draw", "inputs": "电极名、投影坐标和条件均值及差值", "guide": "references/neuro.md", "requires": ["mne"]},
+  "eeg_topomap": {"task": "eeg", "title": "头皮地形图", "source": "templates/eeg_topomap.py", "function": "draw", "inputs": "电极名、投影坐标、条件均值及差值，可指定重点电极 highlight", "guide": "references/neuro.md", "requires": ["mne"]},
   "network": {"task": "network", "title": "连接矩阵与模块条", "source": "templates/neuroscience.py", "function": "plot_network", "inputs": "相关矩阵、有序标签、模块归属与颜色", "guide": "references/neuro.md"},
   "edges": {"task": "network", "title": "带符号网络", "source": "templates/neuroscience.py", "function": "plot_edges", "inputs": "相关矩阵、模块归属、显示阈值", "guide": "references/neuro.md"},
   "connectivity": {"task": "network", "title": "时序与连接", "source": "templates/connectivity.py", "function": "plot_signals", "inputs": "脑区 × 时间矩阵及稳定的模块 ID", "guide": "references/neuro.md"},

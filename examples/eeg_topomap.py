@@ -8,7 +8,7 @@ if __name__ == "__main__":
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills" / "clean-research-figures"))
 from templates.eeg_topomap import (
-    N, LIMIT, LABELS, montage, simulate, draw, render, cf, plt, main
+    N, LIMIT, LABELS, HIGHLIGHT_COLOR, montage, simulate, draw, render, cf, plt, main
 )
 
 if __name__ == "__main__":

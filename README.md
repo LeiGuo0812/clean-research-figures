@@ -1,6 +1,6 @@
 # Clean Research Figures
 
-[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [自动排版](#按成稿宽度排版) · [22 个模板](docs/templates.md) · [高清图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
+[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [下载安装包](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [自动排版](#按成稿宽度排版) · [22 个模板](docs/templates.md) · [高清图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
 用 Codex 或 Python 绘制统计、心理、脑电和神经影像论文图。安装包内含 **22 个可运行示例及预览**，按任务选用。保留项目配色、逐项读数和大写编号，图注单独保存。
 
@@ -11,7 +11,9 @@
 <details>
 <summary>脑电地形图 · 模拟 P3（300–500 ms）</summary>
 
-![模拟 P3 头皮地形图，圈出 Pz，三图共用色标](docs/eeg_topomap.png)
+![模拟 P3 头皮地形图，深红实心点与白圈标记 Pz，电极名置于点的正上方，三图共用色标](docs/eeg_topomap.png)
+
+默认用带白圈的深红实心点标记 Pz。要同时强调多个电极，可用 `--highlight Pz Fz Cz`。名称在各电极正上方，右下角读数对应第一个电极 Pz。
 
 [复现步骤](docs/examples.md#脑电地形图-eeg-scalp-maps) · [源码](skills/clean-research-figures/templates/eeg_topomap.py) · [PDF](docs/eeg_topomap.pdf) · [SVG](docs/eeg_topomap.svg) · [图注](docs/eeg_topomap.md)
 

@@ -1,6 +1,6 @@
 # Clean Research Figures
 
-[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Layout](#fit-a-figure-to-print-width) · [22 templates](templates.md) · [Full gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
+[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Download the skill](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [Layout](#fit-a-figure-to-print-width) · [22 templates](templates.md) · [Full gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
 
 Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Python. Fit panels to print width, check type size and catch overlaps and clipping. Keep group colors and annotations intact and supply a separate caption.
 
@@ -11,7 +11,9 @@ Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Py
 <details>
 <summary>EEG scalp maps · Simulated P3 (300–500 ms)</summary>
 
-![Simulated P3 scalp maps with Pz circled and a shared color scale](eeg_topomap.png)
+![Simulated P3 scalp maps with the Pz label directly above a dark red dot with a white rim and a shared color scale](eeg_topomap.png)
+
+A dark red dot with a white rim marks Pz by default. Use `--highlight Pz Fz Cz` to label all three sensors directly above their locations. Each panel reports the first sensor’s value in the lower right.
 
 [Reproduce](examples.md#脑电地形图-eeg-scalp-maps) · [Code](../skills/clean-research-figures/templates/eeg_topomap.py) · [PDF](eeg_topomap.pdf) · [SVG](eeg_topomap.svg) · [Caption](eeg_topomap.md)
 
