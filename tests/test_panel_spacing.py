@@ -118,6 +118,25 @@ class PanelSpacingTests(unittest.TestCase):
         self.assertEqual(rules(fig), [])
 
     @unittest.skipUnless(pdf, "optional PyMuPDF")
+    def test_mixed_row_axis_with_ticks_is_not_a_panel_divider(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            page = pdf.open()
+            p = page.new_page(width=400, height=400)
+            p.insert_text((220, 32), "F", fontsize=12)
+            p.insert_text((310, 206), "H", fontsize=12)
+            p.draw_rect((200, 60, 350, 180), color=None, fill=(1, 1, 1))
+            p.draw_line((200, 180), (350, 180))
+            for x in (200, 250, 300, 350):
+                p.draw_line((x, 180), (x, 183))
+            p.draw_line((192, 191), (366, 191))
+            path = Path(tmp)/"staggered.pdf"
+            page.save(path)
+            page.close()
+            issues = audit_output.audit(path)["pages"][0]["issues"]
+            self.assertEqual(issues["panel-divider"]["count"], 1)
+            self.assertEqual(issues["panel-divider"]["examples_pt"][0][1], 191)
+
+    @unittest.skipUnless(pdf, "optional PyMuPDF")
     def test_finished_pdf_scans_each_page_without_touching_the_file(self):
         from matplotlib.backends.backend_pdf import PdfPages
         with tempfile.TemporaryDirectory() as tmp:

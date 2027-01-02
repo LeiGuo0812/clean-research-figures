@@ -799,6 +799,65 @@ def signed_norm(*fields, limit=None):
         raise ValueError("Need a finite positive limit or nonzero finite data")
     return _FiniteDivergingNorm(vmin=-float(limit), vcenter=0, vmax=float(limit))
 
+def distribution_box(ax, x, values, *, color, width=.20, points_shown=False,
+                     flanked=False, group_step=1.):
+    """Tukey box for observations. Set flanked when marks occupy both sides.
+
+    Width and the distance between group centers are in x-axis units.
+    """
+    if flanked:
+        if not np.isfinite(group_step) or group_step <= 0:
+            raise ValueError("group_step must be positive and finite.")
+        width = min(width, .09 * group_step)
+    v = np.ma.asarray(values, dtype=float).filled(np.nan)
+    if v.ndim != 1 or not v.size or not np.isfinite(v).all():
+        raise ValueError("Supply a complete, finite observation vector for each box.")
+    # Suppress the second copy of outliers only when *every* observation is plotted.
+    line = dict(color="black", linewidth=.85)
+    return ax.boxplot([v], positions=[x], widths=width, manage_ticks=False,
+                      whis=1.5, autorange=False, showfliers=not points_shown,
+                      patch_artist=True, notch=False, showmeans=False,
+                      boxprops=dict(facecolor=color, edgecolor="black", linewidth=.9),
+                      whiskerprops=line, capprops=line, medianprops=dict(color="black", lw=1.5))
+
+
+BOX_CAPTION = ("Boxes span the 25th to 75th percentiles, with a line at the median. "
+               "Whiskers reach the most extreme observations within 1.5 interquartile "
+               "ranges of the quartiles. All observations, including outliers, are plotted.")
+
+
+def forest_columns(ax, rows, row_header, columns, *, right=None, fit_left=False,
+                   header_size=None, value_size=None):
+    """Add (heading, strings) columns to the right of a forest data axis.
+
+    Set right to the figure fraction reserved for the outermost text edge.
+    Without it the supplied axes keeps its original bounds.
+    """
+    rows = list(rows)
+    columns = [(heading, list(values)) for heading, values in columns]
+    if not columns or any(len(values) != len(rows) for _, values in columns):
+        raise ValueError("Supply one string per forest row in every column.")
+    heading_transform = ax.transAxes + mpl.transforms.ScaledTranslation(
+        0, 5/72, ax.figure.dpi_scale_trans)
+    def header(title, align):
+        text = ax.text(0, 1, title, transform=heading_transform, va="bottom",
+                       ha=align, fontsize=header_size)
+        mark_label(key_label(text), "header")
+        return text
+    left = header(row_header, "right")
+    groups = []
+    for title, strings in columns:
+        group = [header(title, "center")]
+        group.extend(ax.text(1, y, value, transform=ax.get_yaxis_transform(),
+                             ha="center", va="center", fontsize=value_size)
+                     for y, value in zip(rows, strings))
+        groups.append(group)
+    ax._cleanfig_columns = left, groups
+    for tick in ax.get_yticklabels():
+        key_label(tick)
+    _layout._fit_columns(ax, right, fit_left)
+
+
 def panel(fig, letter, x, y, *, size=10.5, uppercase=True):
     """Add a bold panel letter at figure coordinates, uppercase by default."""
     if not (letter.isascii() and letter.isalpha() and len(letter)==1):
@@ -893,10 +952,15 @@ def layout_report(fig, *, width_mm=None, min_pt=None):
     return _layout._measure(fig, width_mm=width_mm, min_pt=min_pt)[0]
 
 
-def auto_layout(fig, *, width_mm=None, min_pt=None, grow=False, strict=True):
-    """Fit a final static figure, with an optional type floor and height growth."""
+def auto_layout(fig, *, width_mm=None, min_pt=None, grow=False, strict=True,
+                row_ratios=None, reflow=False):
+    """Fit a static figure. Use reflow to repack an already valid canvas at its current size.
+
+    Explicit row_ratios set relative data widths per row and imply reflow.
+    """
     _review(fig)
-    return _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow, strict=strict)
+    return _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow,
+                           strict=strict, row_ratios=row_ratios, reflow=reflow)
 
 
 def check(fig, *, strict=False, width_mm=None, min_pt=None):
@@ -909,24 +973,26 @@ def check(fig, *, strict=False, width_mm=None, min_pt=None):
 
 
 def export(fig, base, caption, *, dpi=450, svg=True, layout="auto",
-           width_mm=None, min_pt=None, grow=False):
-    """Write PNG, PDF, editable-text SVG and a UTF-8 caption. Supply source code separately."""
+           width_mm=None, min_pt=None, grow=False, row_ratios=None, reflow=False):
+    """Write PNG, PDF, editable-text SVG and a UTF-8 caption. See auto_layout for reflow."""
     base=Path(base)
     caption = _caption(caption)
     if base.suffix.lower() in {".png",".pdf",".svg",".md"}:
         base=base.with_suffix("")
     with _separate(fig, caption) as separate:
-        return _write_figure(fig, base, separate, dpi, svg, layout, width_mm, min_pt, grow)
+        return _write_figure(fig, base, separate, dpi, svg, layout, width_mm, min_pt,
+                             grow, row_ratios, reflow)
 
 
-def _write_figure(fig, base, caption, dpi, svg, layout, width_mm, min_pt, grow):
+def _write_figure(fig, base, caption, dpi, svg, layout, width_mm, min_pt, grow, row_ratios, reflow):
     review = _review(fig, exporting=True)
     if layout == "auto":
-        report = _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow, strict=True)
+        report = _layout.arrange(fig, width_mm=width_mm, min_pt=min_pt, grow=grow,
+                                 strict=True, row_ratios=row_ratios, reflow=reflow)
         review = _review(fig, exporting=True)
     elif layout == "check":
-        if width_mm is not None or grow:
-            raise ValueError("Use automatic layout to change the requested dimensions.")
+        if width_mm is not None or grow or row_ratios is not None or reflow:
+            raise ValueError("Use automatic layout to reflow panels or change dimensions.")
         report = _layout._measure(fig, min_pt=min_pt)[0]
     else:
         raise ValueError("Choose layout='auto' or 'check'.")

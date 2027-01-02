@@ -1,6 +1,6 @@
 {
   "paired": {"task": "statistics", "title": "配对连线", "source": "templates/statistics_plots.py", "function": "paired", "inputs": "两份同 ID 的前后测映射", "guide": "references/statistics.md"},
-  "distribution": {"task": "statistics", "title": "两组分布", "source": "templates/statistics_plots.py", "function": "distribution", "inputs": "两个独立组的观测向量", "guide": "references/statistics.md"},
+  "distribution": {"task": "statistics", "title": "两组分布与箱线图", "source": "templates/statistics_plots.py", "function": "distribution", "inputs": "两个独立组的观测向量", "guide": "references/statistics.md"},
   "association": {"task": "statistics", "title": "相关与回归", "source": "templates/statistics_plots.py", "function": "association", "inputs": "按同一观测单位对齐的 x 和 y", "guide": "references/statistics.md"},
   "forest": {"task": "statistics", "title": "森林图与数值列", "source": "templates/statistics_plots.py", "function": "forest", "inputs": "标签、估计值、区间下限与上限", "guide": "references/statistics.md"},
   "trajectory": {"task": "psychology", "title": "纵向变化与人数", "source": "templates/statistics_plots.py", "function": "trajectory", "inputs": "访次及两组参与者 × 访次矩阵", "guide": "references/statistics.md"},
@@ -20,5 +20,6 @@
   "brain_maps": {"task": "imaging", "title": "连续脑表面", "source": "templates/brain_maps.py", "function": "plot_field", "inputs": "左侧 fsaverage5 顶点场，同一投影比较七种渐变", "guide": "references/neuro.md", "requires": ["nilearn", "nibabel", "scipy"]},
   "yeo": {"task": "imaging", "title": "Yeo 七网络表面", "source": "templates/yeo.py", "function": "plot_yeo", "inputs": "左侧 fsaverage5 原始七网络 .annot 文件", "guide": "references/neuro.md", "requires": ["nilearn", "nibabel", "scipy", "numba"], "argument": "--annot"},
   "study": {"task": "composite", "title": "四面板随访研究", "source": "templates/study.py", "function": "study_figure", "inputs": "两个独立组的变化分数与 Pz 波形，组内纵向配对", "guide": "references/composition.md"},
-  "mixed": {"task": "composite", "title": "八面板混合图", "source": "templates/mixed.py", "function": "plot_mixed", "inputs": "两组纵向变化与 Pz 波形，另含频带变化图", "guide": "references/composition.md"}
+  "mixed": {"task": "composite", "title": "八面板混合图", "source": "templates/mixed.py", "function": "plot_mixed", "inputs": "两组纵向变化与 Pz 波形，另含频带变化图", "guide": "references/composition.md"},
+  "asymmetric": {"task": "composite", "title": "三行八面板变列宽组图", "source": "templates/mixed.py", "function": "plot_asymmetric", "inputs": "两组纵向变化、Pz 波形及组间时频差值", "guide": "references/composition.md"}
 }

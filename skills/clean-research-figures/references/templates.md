@@ -7,6 +7,7 @@ python scripts/render_template.py
 python scripts/render_template.py study --info
 python scripts/render_template.py study --out output
 python scripts/render_template.py mixed --out output
+python scripts/render_template.py asymmetric --out output
 python templates/eeg_topomap.py --highlight Pz Fz Cz --out output/eeg
 python scripts/render_template.py yeo --annot lh.Yeo2011_7Networks_N1000.annot --out output
 ```

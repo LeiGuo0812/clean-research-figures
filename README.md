@@ -1,8 +1,8 @@
 # Clean Research Figures
 
-[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [下载安装包](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [自动排版](#按成稿宽度排版) · [22 个模板](docs/templates.md) · [高清图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
+[English](docs/README.en.md) · [快速上手](#在-codex-中使用) · [下载安装包](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [自动排版](#按成稿宽度排版) · [23 个模板](docs/templates.md) · [高清图册](docs/examples.md) · [绘图规则](skills/clean-research-figures/SKILL.md)
 
-用 Codex 或 Python 绘制统计、心理、脑电和神经影像论文图。安装包内含 **22 个可运行示例及预览**，按任务选用。保留项目配色、逐项读数和大写编号，图注单独保存。
+用 Codex 或 Python 绘制统计、心理、脑电和神经影像论文图。安装包内含 **23 个可运行示例及预览**，按任务选用。保留项目配色、逐项读数和大写编号，图注单独保存。
 
 <img src="docs/study_D.png" width="650" alt="模拟随访研究的四个面板，依次为随访曲线、个体变化分布、Pz 事件相关电位和组间差值森林图">
 
@@ -54,6 +54,10 @@ A 组为对照，B 组为干预。以第 0 周为个人基线，使用默认的 
 
 **子图之间靠留白、对齐和大写编号分隔。** 新图与拼版默认不画面板间横竖线或外框。保留坐标轴、误差线、阈值线、表头线和必要的图像拼接边界。[排版示例与间距建议](skills/clean-research-figures/references/composition.md#面板间留白) · [检查分隔线](skills/clean-research-figures/references/layout.md#面板分隔线复核)
 
+**个体分布**默认用原组色实填箱体，保留全部观测点和已有半小提琴。两侧都有元素时，[箱宽](skills/clean-research-figures/references/statistics.md#箱线图)最多取相邻组中心距的 9%。只有汇总量时保留原估计值和区间。
+
+**自定义组图**与内置模板遵循同一套规则，适用于 Python、R、MATLAB 和手工拼版。按[每行指定比例](skills/clean-research-figures/references/layout.md#分行设置宽度比例)分配实际绘图区，色条和文字单独留位。[三行八面板示例](skills/clean-research-figures/assets/asymmetric.png)使用 `row_ratios=((1, 1, 1, 1), (1, 1), (3, 1))`。可以换用其他行数和比例。指定比例无法满足时保留原布局并报告冲突。可参考[自定义三面板代码](examples/custom_layout.py)，上排分布图和森林图按 3∶2 排列，下排散点图通栏。
+
 ## 图内标注与图注
 
 | 保留在图内 | 写入独立图注 |
@@ -83,6 +87,7 @@ python examples/study.py
 python skills/clean-research-figures/scripts/render_template.py
 python skills/clean-research-figures/scripts/render_template.py mixed --info
 python skills/clean-research-figures/scripts/render_template.py mixed --out outputs
+python skills/clean-research-figures/scripts/render_template.py asymmetric --out outputs
 ```
 
 ## 按成稿宽度排版
@@ -93,11 +98,13 @@ python skills/clean-research-figures/scripts/render_template.py mixed --out outp
 python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 ```
 
-这里的 7 pt 是示例下限。`--grow` 允许增加高度，示例成图约高 258 mm，投稿前请核对版心高度。
+自动重排时，同列编号对齐，空间允许时让字母中心落在绘图区上沿。横纵净留白随成稿宽度调整，85、120、183 mm 分别预留约 1.06、1.39、2.12 mm。森林图按行名、估计值和区间的实际宽度留位，其余宽度用于绘制数据。详见[重排间距](skills/clean-research-figures/references/layout.md#重排间距)。
+
+这里的 7 pt 是示例下限。`--grow` 允许增加高度，示例成图约高 239 mm，投稿前请核对版心高度。
 
 - **先检查**　`cf.layout_report(fig, width_mm=85)` 估算等比缩放后的最小字号，按当前画布检查遮挡和越界。
+- **按需重排**　原尺寸下已通过检查的手工布局默认保持原位。要按当前宽度重新分配留白，调用 `cf.auto_layout(fig, reflow=True, grow=True)`。仅当允许增加高度时设 `grow=True`。
 - **再导出**　`cf.export` 默认在原画布内尝试避让。遇到无法解决的文字重叠或越界会在写文件前抛出 `cf.LayoutError`。文字与曲线、散点相交的提示需看图确认。
-
 - **成品检查**　安装可选的 `pymupdf>=1.24.3` 后，运行 `python skills/clean-research-figures/scripts/audit_output.py outputs/study_D.pdf`。查看页面尺寸、字体嵌入、文字碰撞、越界和 `panel-divider` 候选位置。`--min-pt` 只用于已指定的字号下限。仍需逐面板查看实际成图。
 
 自用和跨电脑迁移时保留同一版本的[完整技能目录](skills/clean-research-figures/)。[排版和成品核对说明](skills/clean-research-figures/references/layout.md)

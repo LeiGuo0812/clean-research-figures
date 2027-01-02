@@ -1,4 +1,4 @@
-# 22 个绘图模板 · Plot templates
+# 23 个绘图模板 · Plot templates
 
 [中文首页](../README.md) · [English](README.en.md) · [高清图册 / Full gallery](examples.md) · [输入与用法](../skills/clean-research-figures/references/templates.md)
 
@@ -18,7 +18,7 @@ Python 3.10+ · NumPy · Matplotlib. Additional packages are listed by template.
 | 预览 · Preview | 模板 · Template | 输入 · Inputs |
 |---|---|---|
 | <a href="../skills/clean-research-figures/assets/paired.png"><img src="../skills/clean-research-figures/assets/paired.png" width="290" alt="配对连线"></a> | **配对连线**<br>`paired` | 两份同 ID 的前后测映射<br>[`paired`](../skills/clean-research-figures/templates/statistics_plots.py) |
-| <a href="../skills/clean-research-figures/assets/distribution.png"><img src="../skills/clean-research-figures/assets/distribution.png" width="290" alt="两组分布"></a> | **两组分布**<br>`distribution` | 两个独立组的观测向量<br>[`distribution`](../skills/clean-research-figures/templates/statistics_plots.py) |
+| <a href="../skills/clean-research-figures/assets/distribution.png"><img src="../skills/clean-research-figures/assets/distribution.png" width="290" alt="两组分布与箱线图"></a> | **两组分布与箱线图**<br>`distribution` | 两个独立组的观测向量<br>[`distribution`](../skills/clean-research-figures/templates/statistics_plots.py) |
 | <a href="../skills/clean-research-figures/assets/association.png"><img src="../skills/clean-research-figures/assets/association.png" width="290" alt="相关与回归"></a> | **相关与回归**<br>`association` | 按同一观测单位对齐的 x 和 y<br>[`association`](../skills/clean-research-figures/templates/statistics_plots.py) |
 | <a href="../skills/clean-research-figures/assets/forest.png"><img src="../skills/clean-research-figures/assets/forest.png" width="290" alt="森林图与数值列"></a> | **森林图与数值列**<br>`forest` | 标签、估计值、区间下限与上限<br>[`forest`](../skills/clean-research-figures/templates/statistics_plots.py) |
 | <a href="../skills/clean-research-figures/assets/trajectory.png"><img src="../skills/clean-research-figures/assets/trajectory.png" width="290" alt="纵向变化与人数"></a> | **纵向变化与人数**<br>`trajectory` | 访次及两组参与者 × 访次矩阵<br>[`trajectory`](../skills/clean-research-figures/templates/statistics_plots.py) |
@@ -59,3 +59,4 @@ Python 3.10+ · NumPy · Matplotlib. Additional packages are listed by template.
 |---|---|---|
 | <a href="../skills/clean-research-figures/assets/study.png"><img src="../skills/clean-research-figures/assets/study.png" width="290" alt="四面板随访研究"></a> | **四面板随访研究**<br>`study` | 两个独立组的变化分数与 Pz 波形，组内纵向配对<br>[`study_figure`](../skills/clean-research-figures/templates/study.py) |
 | <a href="../skills/clean-research-figures/assets/mixed.png"><img src="../skills/clean-research-figures/assets/mixed.png" width="290" alt="八面板混合图"></a> | **八面板混合图**<br>`mixed` | 两组纵向变化与 Pz 波形，另含频带变化图<br>[`plot_mixed`](../skills/clean-research-figures/templates/mixed.py) |
+| <a href="../skills/clean-research-figures/assets/asymmetric.png"><img src="../skills/clean-research-figures/assets/asymmetric.png" width="290" alt="三行八面板变列宽组图"></a> | **三行八面板变列宽组图**<br>`asymmetric` | 两组纵向变化、Pz 波形及组间时频差值<br>[`plot_asymmetric`](../skills/clean-research-figures/templates/mixed.py) |

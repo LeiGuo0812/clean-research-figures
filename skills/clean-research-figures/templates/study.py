@@ -77,29 +77,33 @@ def follow_up(ax, changes, styles):
     ax.legend(loc="upper left", borderaxespad=.3)
 
 
-def distributions(ax, changes, styles):
-    rng = np.random.default_rng(77)
-    ax.axhline(0, color="#CAD0D7", lw=.6)
+def sample_boxes(ax, values, styles, *, density=False, seed=77):
+    """Keep the group order and every observation. Jitter only along the group axis."""
+    rng = np.random.default_rng(seed)
+    flanked = density and any(np.ptp(values[g]) > 0 for g in GROUPS)
     for i, group in enumerate(GROUPS):
-        s = styles[group]
-        y = changes[group][:, -1]
-        # Half violin with a Gaussian kernel and Silverman's normal reference rule.
-        h = 1.06 * y.std(ddof=1) * len(y) ** (-.2)
-        if not h > 0:
-            raise ValueError("A constant distribution needs a point display instead of a density.")
-        grid = np.linspace(y.min(), y.max(), 160)
-        density = np.exp(-.5 * ((grid[:, None] - y) / h) ** 2).mean(axis=1)
-        boundary = i - .07 - .30 * density / density.max()
-        ax.fill_betweenx(grid, boundary, i - .07, fc=s.color, alpha=.30, lw=0)
-        ax.plot(boundary, grid, color=s.edge, lw=.85)
-        ax.scatter(i + rng.uniform(.10, .36, len(y)), y, s=9, c=s.color,
-                   marker=s.marker, edgecolors=s.edge, linewidths=.25, alpha=.85)
-        mean, se = summarize(y)
-        ax.errorbar(i, mean, yerr=1.96 * se, fmt="o", ms=4, mfc="white",
-                    color="black", capsize=3, elinewidth=.95, mew=.85)
-    ax.set(xlim=(-.53, 1.53), ylim=(-10, 22), yticks=[-10, 0, 10, 20],
-           ylabel="Week 12 change (points)")
-    ax.set_xticks([0, 1], [f"{g}\n(n = {len(changes[g])})" for g in GROUPS])
+        s, y = styles[group], values[group]
+        if density and np.ptp(y) > 0:
+            h = 1.06 * y.std(ddof=1) * len(y) ** (-.2)
+            grid = np.linspace(y.min(), y.max(), 160)
+            mass = np.exp(-.5 * ((grid[:, None] - y) / h) ** 2).mean(axis=1)
+            boundary = i - .145 - .285 * mass / mass.max()
+            ax.fill_betweenx(grid, boundary, i - .145, fc=s.color, alpha=.30, lw=0)
+            ax.plot(boundary, grid, color=s.edge, lw=.85)
+        center, width, start = (i, .18, .18) if density else (i - .185, .265, .065)
+        ax.scatter(i + rng.uniform(start, .415 if density else .36, len(y)), y,
+                   s=9, c=s.color, marker=s.marker, edgecolors=s.edge,
+                   linewidths=.25, alpha=.85)
+        cf.distribution_box(ax, center, y, color=s.color, width=width,
+                            points_shown=True, flanked=flanked)
+    ax.set_xticks([0, 1], [f"{g}\n(n = {len(values[g])})" for g in GROUPS])
+    ax.set_xlim(-.53, 1.53)
+
+
+def distributions(ax, changes, styles):
+    ax.axhline(0, color="#CAD0D7", lw=.6)
+    sample_boxes(ax, {g: changes[g][:, -1] for g in GROUPS}, styles, density=True)
+    ax.set(ylim=(-10, 22), yticks=[-10, 0, 10, 20], ylabel="Week 12 change (points)")
 
 
 def potentials(ax, waves, styles):
@@ -136,31 +140,38 @@ def contrasts(ax, changes):
            xticks=[0, 3, 6, 9], ylim=(len(rows) - .5, -.5),
            xlabel="Intervention − control (points)")
     ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=7)
-    for x, label in [(-.10, "Week"), (1.40, "Estimate [95% CI]")]:
-        header = ax.text(x, 1.04, label, transform=ax.transAxes,
-                         fontsize=7.3, ha="center", va="bottom")
-        cf.mark_label(cf.key_label(header), "header")
-    for i, d, m in zip(rows, delta, margin):
-        ax.text(1.40, i, f"{d:.2f} [{d-m:.2f}, {d+m:.2f}]".replace("-", "−"),
-                transform=ax.get_yaxis_transform(), ha="center", va="center",
-                fontsize=7.4)
+    ax.tick_params(axis="y", length=0, pad=1.5)
+    values = [f"{d:.2f} [{d-m:.2f}, {d+m:.2f}]".replace("-", "−")
+              for d, m in zip(delta, margin)]
+    cf.forest_columns(ax, rows, "Week", [("Estimate [95% CI]", values)],
+                      right=.99, header_size=7.3, value_size=7.4)
 
 
 CAPTION = (
     f"Synthetic data from two independent groups of {N} participants each. "
     "(A) Mean within-person score change from baseline over 12 weeks. "
     "(B) Week 12 changes for individual participants, with Gaussian kernel "
-    "densities truncated at the observed range and open circles marking means. "
+    f"densities truncated at the observed range for nonconstant samples. {cf.BOX_CAPTION} "
     "(C) Mean week 12 stimulus-locked event-related potentials at Pz, "
     "positive upward, after subtracting each participant's mean in the 200 ms "
     "before onset. The shaded P3 window spans 300–500 ms. "
     "(D) At each follow-up, Δ is the mean change in the intervention group minus "
     "the mean change in the control group. For these independent groups, "
     "SE(Δ) = √(SE₁² + SE₂²), where SE₁ and SE₂ are the standard errors of the "
-    "respective group means. Bands and error bars show pointwise approximate "
+    "respective group means. Bands in A and C and error bars in D show pointwise approximate "
     "95% confidence intervals (estimate ± 1.96 SE)."
 )
+
+
+def validate_inputs(changes, waves):
+    """Validate the two aligned study matrices per group."""
+    for group in GROUPS:
+        scores, erp = changes[group], waves[group]
+        if (scores.ndim != 2 or scores.shape[0] < 2 or scores.shape[1] != len(WEEKS)
+                or erp.shape != (scores.shape[0], len(MS))):
+            raise ValueError("Align the subjects and the visit and time grids first.")
+        if not np.isfinite(scores).all() or not np.isfinite(erp).all():
+            raise ValueError("This template assumes complete observations.")
 
 
 def study_figure(changes, waves, palette=cf.PREFERRED_PALETTES[0]):
@@ -170,16 +181,11 @@ def study_figure(changes, waves, palette=cf.PREFERRED_PALETTES[0]):
     Verify WEEKS, MS, the P3 window and plot limits for your study. Supply your
     own caption to cf.export. Adapt contrasts for paired arms or modeled CIs.
     """
-    for group in GROUPS:
-        scores, erp = changes[group], waves[group]
-        if (scores.ndim != 2 or scores.shape[0] < 2 or scores.shape[1] != len(WEEKS)
-                or erp.shape != (scores.shape[0], len(MS))):
-            raise ValueError("Align the subjects and the visit and time grids first.")
-        if not np.isfinite(scores).all() or not np.isfinite(erp).all():
-            raise ValueError("This template assumes complete observations.")
+    validate_inputs(changes, waves)
     theme = cf.style(palette, neural_maps=True)
     styles = cf.group_styles(theme, GROUPS, reference="Control", focus="Intervention")
     fig = plt.figure(figsize=(183 / 25.4, 137 / 25.4))
+    fig._cleanfig_compact = True  # also fit the native size on the first auto layout
     for tag, x, y in [("A", .012, .99), ("B", .515, .99),
                       ("C", .012, .49), ("D", .515, .49)]:
         cf.panel(fig, tag, x, y)

@@ -1,6 +1,6 @@
 # 示例图册 · Gallery
 
-[中文首页](../README.md) · [22 个内置模板 / Installed templates](templates.md) · [English](README.en.md) · [Python 脚本 / Scripts](../examples/)
+[中文首页](../README.md) · [23 个内置模板 / Installed templates](templates.md) · [English](README.en.md) · [Python 脚本 / Scripts](../examples/)
 
 点击预览看原图。每幅图通过「独立图注」链接打开说明文件。统计观测和脑图数值为模拟数据，脑表面与分区来自公开模板和图谱。
 

@@ -75,6 +75,165 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             study.study_figure(changes, waves)
 
+    def test_panel_origins_and_half_height_numbering(self):
+        for build, width in [(lambda: study.study_figure(*study.simulate()), 120),
+                             (lambda: mixed.demo()[0], 120),
+                             (lambda: study.study_figure(*study.simulate()), 183)]:
+            fig = build()
+            with self.subTest(width=width, panels=len(fig.texts)):
+                report = cf.auto_layout(fig, width_mm=width, min_pt=7, grow=True)
+                self.assertTrue(report["ok"], report["issues"])
+                unit = fig.dpi/72
+                tags = [t.get_window_extent() for t in fig.texts]
+                for a, b in zip(tags[::2], tags[1::2]):
+                    self.assertAlmostEqual(a.x0, tags[0].x0)
+                    self.assertAlmostEqual(b.x0, tags[1].x0)
+                    self.assertAlmostEqual(a.y1, b.y1)
+                for tag, ax in zip(tags[:3], fig.axes[:3]):
+                    self.assertAlmostEqual((ax.bbox.y1-tag.y0)/tag.height, .5)
+                forest = fig.axes[3]
+                header = next(t for t in forest.texts if t.get_text() == "Week").get_window_extent()
+                self.assertGreater((header.x0-tags[3].x1)/unit, 3)
+                self.assertAlmostEqual(header.y0+header.y1, tags[3].y0+tags[3].y1)
+                edge = max(t.get_window_extent().x1 for t in forest.texts)
+                self.assertAlmostEqual((fig.bbox.x1-edge)/unit, 5, delta=.5)
+                self.assertGreater(forest.bbox.width/unit, 65)
+                again = cf.auto_layout(fig, width_mm=width, min_pt=7, grow=True)
+                self.assertEqual(again['actions'], [])
+                plt.close(fig)
+
+    def test_forest_data_and_readouts_use_available_width(self):
+        for ratio in (False, True):
+            fig = statistics_plots.forest(["Attention", "Memory", "Working memory"],
+                                          [1.15, 1.56, .86], [.98, 1.1, .67], [1.34, 1.8, 1.02],
+                                          xlabel="Ratio" if ratio else "Difference", ratio=ratio)
+            ax = fig.axes[0]
+            original = ax.get_xlim(), ax.get_xscale(), [t.get_text() for t in ax.texts]
+            tick_values = [t.get_text() for t in ax.get_xticklabels()]
+            for width in (None, 85, 180, 240):
+                with self.subTest(ratio=ratio, width=width):
+                    cf.auto_layout(fig, width_mm=width, grow=True)
+                    self.assertEqual((ax.get_xlim(), ax.get_xscale(), [t.get_text() for t in ax.texts]),
+                                     original)
+                    unit = fig.dpi/72
+                    self.assertEqual(tick_values, [t.get_text() for t in ax.get_xticklabels()])
+                    heights = {round(t.get_window_extent().y1, 2) for t in ax.get_xticklabels()}
+                    self.assertLessEqual(len(heights), 2 if width == 85 else 1)
+                    boxes = [t.get_window_extent() for t in ax.texts if t.get_ha() == 'center']
+                    self.assertEqual(len(boxes), 8)
+                    self.assertAlmostEqual((fig.bbox.x1-max(b.x1 for b in boxes))/unit, 5, delta=.5)
+                    self.assertAlmostEqual((min(b.x0 for b in boxes)-ax.bbox.x1)/unit, 6, delta=.5)
+                    split = sorted(boxes, key=lambda b: b.x0+b.x1)
+                    gap = min(b.x0 for b in split[4:])-max(b.x1 for b in split[:4])
+                    self.assertAlmostEqual(gap/unit, 6, delta=.5)
+            plt.close(fig)
+
+    def test_box_width_cap_is_relative_and_only_for_two_sides(self):
+        _, ax = plt.subplots()
+        for kwargs, expected in [({}, .20), (dict(width=.265, points_shown=True), .265),
+                                 (dict(flanked=True), .09),
+                                 (dict(flanked=True, group_step=.5), .045),
+                                 (dict(flanked=True, width=.06), .06)]:
+            box = cf.distribution_box(ax, 0, [1, 3, 6], color="blue", **kwargs)["boxes"][0]
+            self.assertAlmostEqual(np.ptp(box.get_path().vertices[:, 0]), expected)
+        for step in (0, -1, np.nan, np.inf):
+            with self.assertRaises(ValueError):
+                cf.distribution_box(ax, 0, [1, 2], color="blue", flanked=True, group_step=step)
+
+    def test_density_boxes_leave_space_on_both_sides_after_layout(self):
+        from matplotlib.collections import PathCollection, PolyCollection
+        for key, module, width, panel in [("distribution", statistics_plots, 85, 0),
+                                           ("mixed", mixed, 183, 1)]:
+            fig, _ = module.DEMOS[key]()
+            ratios = None
+            if key == "mixed":
+                cf.auto_layout(fig)
+                fig.set_figheight(190 / 25.4)
+                ratios = ((1, 1, 1, 1), (1, 1), (3, 1))
+            cf.auto_layout(fig, width_mm=width, row_ratios=ratios, min_pt=7, grow=True)
+            fig.canvas.draw()
+            ax = fig.axes[panel]
+            unit = fig.dpi / 72
+            clouds = [c for c in ax.collections if isinstance(c, PathCollection)]
+            densities = [c for c in ax.collections if isinstance(c, PolyCollection)]
+            self.assertEqual((len(ax.patches), len(clouds), len(densities)), (2, 2, 2))
+            for box, cloud, density in zip(ax.patches, clouds, densities):
+                self.assertAlmostEqual(np.ptp(box.get_path().vertices[:, 0]), .09)
+                bounds = box.get_window_extent()
+                edge = density.get_paths()[0].get_extents(density.get_transform()).x1
+                dots = cloud.get_offset_transform().transform(cloud.get_offsets())
+                radius = (np.sqrt(cloud.get_sizes()[0]) + cloud.get_linewidths()[0]) / 2
+                stroke = box.get_linewidth() * unit / 2
+                self.assertGreater(bounds.x0 - stroke, edge)
+                self.assertLess(bounds.x1 + stroke, dots[:, 0].min() - radius * unit)
+
+    def test_filled_boxes_show_quartiles_and_keep_all_points(self):
+        from matplotlib.collections import PathCollection
+        from matplotlib.colors import to_rgba
+        values = np.array([1, 2, 3, 4, 5, 6, 42])
+        fig = statistics_plots.distribution(values, [3, 3, 3])
+        ax = fig.axes[0]
+        boxes = ax.patches
+        points = [c for c in ax.collections if isinstance(c, PathCollection)]
+        self.assertEqual((len(boxes), len(points)), (2, 2))
+        for box, cloud, expected in zip(boxes, points, (values, [3, 3, 3])):
+            np.testing.assert_allclose(box.get_facecolor(), cloud.get_facecolors()[0])
+            np.testing.assert_allclose(cloud.get_offsets()[:, 1], expected)
+            ends = box.get_path().vertices[:, 1]
+            np.testing.assert_allclose([ends.min(), ends.max()], np.percentile(expected, [25, 75]))
+        _, ax = plt.subplots()
+        b = cf.distribution_box(ax, 0, values, color="#4575B4")
+        np.testing.assert_allclose(b["boxes"][0].get_facecolor(), to_rgba("#4575B4"))
+        np.testing.assert_allclose(b["medians"][0].get_ydata(), [4, 4])
+        self.assertEqual([w.get_ydata()[-1] for w in b["whiskers"]], [1, 6])
+        np.testing.assert_allclose(b["fliers"][0].get_ydata(), [42])
+        for bad in ([], [1, np.nan], [[2, 3]]):
+            with self.assertRaises(ValueError):
+                cf.distribution_box(ax, 0, bad, color="black")
+
+    def test_study_boxes_follow_group_color_not_scatter_opacity(self):
+        from matplotlib.collections import PathCollection
+        for palette in cf.PREFERRED_PALETTES:
+            fig = study.study_figure(*study.simulate(), palette)
+            ax = fig.axes[1]
+            clouds = [c for c in ax.collections if isinstance(c, PathCollection)]
+            self.assertEqual(len(ax.patches), 2)
+            for box, cloud in zip(ax.patches, clouds, strict=True):
+                np.testing.assert_allclose(box.get_facecolor()[:3], cloud.get_facecolors()[0, :3])
+                self.assertEqual(box.get_facecolor()[3], 1)
+                self.assertEqual(cloud.get_alpha(), .85)
+                self.assertEqual(len(cloud.get_offsets()), study.N)
+            self.assertEqual(len(ax.containers), 0)
+            self.assertTrue(fig.axes[3].containers)  # modeled intervals remain intact
+            plt.close(fig)
+
+    def test_asymmetric_letter_starts_and_widths(self):
+        fig, _ = mixed.asymmetric_demo()
+        tags = [t.get_window_extent() for t in fig.texts]
+        for i, j in ((0, 4), (0, 6), (2, 5), (3, 7)):
+            self.assertAlmostEqual(tags[i].x0, tags[j].x0)
+        main = [ax for ax in fig.axes if not hasattr(ax, "_colorbar")]
+        self.assertAlmostEqual(main[6].bbox.width / main[7].bbox.width, 3, places=4)
+        for tag in tags:
+            self.assertFalse(any(tag.overlaps(ax.bbox) for ax in fig.axes))
+
+    def test_reflow_keeps_forest_values_clear_of_intervals(self):
+        for width in (115, 120):
+            with self.subTest(width=width):
+                fig = study.study_figure(*study.simulate())
+                result = cf.auto_layout(fig, width_mm=width, min_pt=7, grow=True)
+                self.assertTrue(result['ok'], result['issues'])
+                self.assertEqual([t.get_text() for t in fig.texts], list("ABCD"))
+                self.assertEqual(len(fig.axes[2].get_legend().get_texts()), 2)
+                ax = fig.axes[3]
+                intervals = next(c.get_segments() for c in ax.collections if hasattr(c, 'get_segments'))
+                values = [t for t in ax.texts if t.get_transform() is ax.get_yaxis_transform()]
+                self.assertEqual(len(values), 6)
+                for seg, value in zip(intervals, values, strict=True):
+                    edge = ax.transData.transform(seg[-1])[0]
+                    self.assertGreater((value.get_window_extent().x0 - edge)*72/fig.dpi, 1)
+                plt.close(fig)
+
     def test_import_preserves_matplotlib_backend(self):
         code = ("import sys, matplotlib as mpl; mpl.use('svg'); paths = sys.path.copy(); "
                 "from templates import study, connectivity, continuous, mixed; "

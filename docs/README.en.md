@@ -1,6 +1,6 @@
 # Clean Research Figures
 
-[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Download the skill](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [Layout](#fit-a-figure-to-print-width) · [22 templates](templates.md) · [Full gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
+[中文](../README.md) · [Quick start](#use-the-skill-in-codex) · [Download the skill](https://github.com/LeiGuo0812/clean-research-figures/releases/latest) · [Layout](#fit-a-figure-to-print-width) · [23 templates](templates.md) · [Full gallery](examples.md) · [Skill instructions in Chinese](../skills/clean-research-figures/SKILL.md)
 
 Create multi-panel figures for statistics, EEG and neuroimaging with Codex or Python. Fit panels to print width, check type size and catch overlaps and clipping. Keep group colors and annotations intact and supply a separate caption.
 
@@ -44,17 +44,22 @@ Include an English caption and reproducible code.
 
 ## Built-in templates
 
-The installed skill includes [22 previews and runnable examples](templates.md). Pick a layout by the study design and check units, group assignments, denominators and intervals before adapting it. Keep the established mapping for existing figures. From the repository root, run
+The installed skill includes [23 previews and runnable examples](templates.md). Pick a layout by the study design and check units, group assignments, denominators and intervals before adapting it. Keep the established mapping for existing figures. From the repository root, run
 
 ```bash
 python skills/clean-research-figures/scripts/render_template.py
 python skills/clean-research-figures/scripts/render_template.py mixed --info
 python skills/clean-research-figures/scripts/render_template.py mixed --out outputs
+python skills/clean-research-figures/scripts/render_template.py asymmetric --out outputs
 ```
 
 From the installed skill directory, omit `skills/clean-research-figures/`. The catalog and `--info` use the Python standard library. The gallery identifies optional dependencies. To inspect the exported PDF, install `pymupdf>=1.24.3` and run `python skills/clean-research-figures/scripts/audit_output.py outputs/mixed.pdf` from the repository root. Inspect the status and actual rendering, including labels, embedded images and caption references. Use `--min-pt` only when a size floor is specified.
 
 Separate panels with whitespace, aligned edges and uppercase labels. Omit decorative rules and panel frames, including during page assembly. Retain axes, intervals, thresholds, table header rules and required image splice boundaries. Inspect any `panel-divider` flags in the [layout review](../skills/clean-research-figures/references/layout.md#面板分隔线复核) against the artwork before adjusting the source.
+
+Apply the same layout rules to custom figures, including R, MATLAB and manually assembled panels. In Python, use `cf.auto_layout(fig, reflow=True)` to repack an existing figure at its current width. Add `grow=True` if the canvas may grow taller. A valid hand-built layout stays in place by default.
+
+Distribution plots use solid group colors alongside all individual observations. Keep any existing half-violins. If only estimates and intervals are available, preserve those summaries. When marks flank both sides, the box spans at most 9% of the distance between group centres. The [eight-panel example](../skills/clean-research-figures/assets/asymmetric.png) uses `row_ratios=((1, 1, 1, 1), (1, 1), (3, 1))`. Choose the row lengths and ratios for your figure. Ratios refer to data axes after reserving space for text, side columns and color bars. If the requested plan cannot fit, the layout engine restores the original arrangement and reports the conflict. The [custom example](../examples/custom_layout.py) combines a distribution plot and a forest plot in a 3∶2 row above a full-width scatter plot.
 
 ## Labels and captions
 
@@ -83,7 +88,9 @@ Scaling the [183 mm figure](study_D.svg) to 85 mm would shrink its smallest text
 python examples/study.py --width-mm 85 --min-pt 7 --grow --out outputs/85mm
 ```
 
-The 7 pt minimum applies to this example. The `--grow` flag allows extra height. Check the available page height before submission, as this figure is about 258 mm tall.
+Reflow aligns panel letters by column and centres each letter on the top edge of its plot when clear. Horizontal and vertical gaps scale with print width, from 1.06 mm at 85 mm to 2.12 mm at 183 mm, bounded at 3–9 pt with a 5 pt outer margin. Forest plots measure the row labels and numerical columns and use the remaining width for the data axis.
+
+The 7 pt minimum applies to this example. The `--grow` flag allows extra height. Check the available page height before submission, as this figure is about 239 mm tall.
 
 - **Inspect** with `cf.layout_report(fig, width_mm=85)` to estimate the smallest text after scaling and check the current canvas for overlaps and clipping.
 - **Export** with `cf.export`. By default it tries to resolve collisions within the original canvas. Unresolved text overlaps or overflow raise `cf.LayoutError` before any files are written. Inspect warnings about text touching lines or points visually.

@@ -67,33 +67,29 @@ def paired(before, after, *, names=("Baseline", "Follow-up"), ylabel="Score (poi
 
 def distribution(reference, focus, *, names=("Control", "Intervention"),
                  ylabel="Score (points)", seed=41, ax=None):
-    """Independent vectors. Equal peak widths. Omit the density for constant samples."""
+    """Independent samples. Show each point, a box and a half-density when estimable."""
     groups = (_data(reference), _data(focus))
     styles = _roles(names)
     rng = np.random.default_rng(seed)
     ax = _axis(ax, margins=(.17, .20, .96, .95))
+    flanked = any(np.ptp(v) > 0 for v in groups)  # Keep widths uniform across groups.
     for j, (name, v) in enumerate(zip(names, groups)):
         s = styles[name]
         if np.ptp(v) > 0:
             h = 1.06 * v.std(ddof=1) * len(v) ** (-.2)
             y = np.linspace(v.min(), v.max(), 160)
             density = np.exp(-.5 * ((y[:, None] - v) / h) ** 2).mean(axis=1)
-            edge = j - .07 - .33 * density / density.max()
-            ax.fill_betweenx(y, edge, j - .07, color=s.color, alpha=.32, lw=0)
+            edge = j - .14 - .29 * density / density.max()
+            ax.fill_betweenx(y, edge, j - .14, color=s.color, alpha=.32, lw=0)
             ax.plot(edge, y, color=s.color, lw=1.1)
-        ax.scatter(j + rng.uniform(.10, .38, len(v)), v, marker=s.marker,
+        ax.scatter(j + rng.uniform(.15, .43, len(v)), v, marker=s.marker,
                    color=s.color, s=12, linewidths=.3, edgecolors="white")
-        _quartiles(ax, j, v)
+        cf.distribution_box(ax, j, v, color=s.color, width=.19,
+                            points_shown=True, flanked=flanked)
     ax.set_xticks([0, 1], [f"{name}\n(n = {len(v)})" for name, v in zip(names, groups)])
     ax.set(xlim=(-.50, 1.50), ylabel=ylabel)
     ax.margins(y=.07)
     return ax.figure
-
-
-def _quartiles(ax, x, v):
-    low, median, high = np.percentile(v, [25, 50, 75])
-    ax.plot([x, x], [low, high], color="black", lw=2.4)
-    ax.plot(x, median, "o", color="black", mfc="white", ms=4)
 
 
 def association(x, y, *, xlabel, ylabel, ax=None):
@@ -125,6 +121,7 @@ def forest(labels, estimate, low, high, *, xlabel, row_header="Outcome", interva
     if ratio and min(low.min(), estimate.min()) <= 0:
         raise ValueError("Ratio estimates and interval bounds must be positive.")
     theme = cf.style()
+    standalone = ax is None
     height = 1.14 + .34 * n
     ax = _axis(ax, (7.05, height), (.22, .45 / height, .67, 1 - .37 / height))
     if ratio:
@@ -145,16 +142,12 @@ def forest(labels, estimate, low, high, *, xlabel, row_header="Outcome", interva
     ax.set(ylim=(n - .45, -.55), xlabel=xlabel)
     ax.set_yticks(rows, labels)
     ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=10)
-    for x, title in [(0, row_header), (1.19, "Estimate"), (1.49, interval)]:
-        t = ax.annotate(title, (x, 1), xycoords="axes fraction", va="bottom",
-                        ha="right" if x == 0 else "center", textcoords="offset points",
-                        xytext=(-10 if x == 0 else 0, 6))
-        cf.mark_label(cf.key_label(t), "header")
-    for j, v, lo, hi in zip(rows, estimate, low, high):
-        for x, value in [(1.19, f"{v:.{decimals}f}"), (1.49, f"[{lo:.{decimals}f}, {hi:.{decimals}f}]")]:
-            ax.text(x, j, value.replace("-", "−"), transform=ax.get_yaxis_transform(),
-                    ha="center", va="center")
+    ax.tick_params(axis="y", length=0, pad=6)
+    values = [f"{v:.{decimals}f}".replace("-", "−") for v in estimate]
+    limits = [f"[{lo:.{decimals}f}, {hi:.{decimals}f}]".replace("-", "−")
+              for lo, hi in zip(low, high)]
+    cf.forest_columns(ax, rows, row_header, [("Estimate", values), (interval, limits)],
+                      right=.99 if standalone else None, fit_left=standalone)
     return ax.figure
 
 
@@ -229,7 +222,7 @@ def behavior(conditions, rt_ms, accuracy, *, seed=17):
         raise ValueError("Check matching shapes, RT > 0 and accuracy between 0 and 1.")
     k = len(conditions)
     styles = cf.group_styles(cf.style(n_groups=k), conditions, focus=[])
-    jitter = np.random.default_rng(seed).uniform(.09, .34, size=rt.shape)
+    jitter = np.random.default_rng(seed).uniform(.015, .33, size=rt.shape)
     fig, axes = plt.subplots(1, 2, figsize=(7.12, 2.94))
     fig.subplots_adjust(left=.10, right=.98, bottom=.16, top=.88, wspace=.35)
     for ax, letter, x, data, ylabel in zip(axes, "AB", (.013, .507), (rt, acc * 100),
@@ -237,9 +230,9 @@ def behavior(conditions, rt_ms, accuracy, *, seed=17):
         cf.panel(fig, letter, x, .98)
         for j, name in enumerate(conditions):
             s = styles[name]
-            ax.scatter(j + jitter[:, j] - .16, data[:, j], color=s.color, marker=s.marker,
+            ax.scatter(j + jitter[:, j], data[:, j], color=s.color, marker=s.marker,
                        s=13, edgecolors="white", linewidths=.35)
-            _quartiles(ax, j - .18, data[:, j])
+            cf.distribution_box(ax, j - .18, data[:, j], color=s.color, width=.23, points_shown=True)
         ax.set_xticks(range(k), conditions)
         ax.set(xlim=(-.5, k - .5), ylabel=ylabel)
         ax.margins(y=.07)
@@ -259,7 +252,7 @@ def _demo_distribution():
     rng = np.random.default_rng(202)
     fig = distribution(rng.normal(51, 6, 48), rng.normal(57, 8, 52))
     return fig, ("Simulated scores in two independent groups. Each dot represents one participant. "
-                 "Open circles and bars show medians and interquartile ranges. Gaussian kernel "
+                 f"{cf.BOX_CAPTION} Gaussian kernel "
                  "densities use bandwidth 1.06 SD × n^(−1/5), with equal peak width and tails "
                  "truncated to the observed range.")
 
@@ -309,7 +302,7 @@ def _demo_behavior():
     fig = behavior(["Congruent", "Neutral", "Incongruent"], rt, acc)
     return fig, ("Simulated summaries for 32 participants in each condition. Points show "
                  "(A) individual mean correct-trial reaction time and (B) accuracy across 80 trials "
-                 "per condition. Open circles and bars show medians and interquartile ranges.")
+                 f"per condition. {cf.BOX_CAPTION}")
 
 
 def _demo_interaction():

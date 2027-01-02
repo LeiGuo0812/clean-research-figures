@@ -190,4 +190,6 @@ G07 若按十分位分组，用同一参考总体的有限、未遮罩数值计�
 
 跨语言取色时，按[连续色阶来源](continuous.md#暗端与来源)导出实际使用的显示色表。N/G 连续脑图从 `cf.neuro_cmap` 导出 4096 个显示色位，原始分级用 `discrete=True`。SBP 沿用原生 256 色。显示色表无需额外提亮。
 
-沿用项目的 R、MATLAB、矢量编辑或脑图工具。以下默认样式仅用于新图中未指定的属性。R 用手动颜色、形状和线型映射，theme_classic 配合无框图例，用 plot.tag 或 patchwork 的 plot_annotation(tag_levels="A") 标大写字母，导出 cairo_pdf、svglite 和 ragg 位图。对 axis.text、axis.title、legend.title、legend.text 设纯黑、bold 和各自原字号的 1.1 倍。MATLAB 用固定 ColorOrder、手动标记、box off 和 tiledlayout，指定 XColor 与 YColor 为 [0 0 0]。按原值设置 FontWeight 和 FontSize，避免解释器自动倍率叠加。MATLAB 同时导出 SVG。两种环境都按字符使用 Arial 和微软雅黑，并单独写图注。组合图用 R 的 `plot.margin` 或 MATLAB 的 `TileSpacing`、`Padding` 分配空白，按[面板间留白](composition.md#面板间留白)检查最终图和拼版边界。
+沿用项目的 R、MATLAB、矢量编辑或脑图工具。自定义绘图同样按[实际观测与箱体两侧元素](statistics.md#箱线图)选择分布图和箱宽，按[成稿尺寸](layout.md#重排间距)量净距、编号与森林图侧栏。手工拼版时对齐可见边界。指定[逐行比例](layout.md#分行设置宽度比例)时，扣除各图外侧文字与色条再测主轴，导出后核对实际宽比。不要仅按子图文件或容器的总宽度验收。
+
+以下默认样式仅用于新图中未指定的属性。R 用手动颜色、形状和线型映射，theme_classic 配合无框图例，用 plot.tag 或 patchwork 的 plot_annotation(tag_levels="A") 标大写字母，导出 cairo_pdf、svglite 和 ragg 位图。对 axis.text、axis.title、legend.title、legend.text 设纯黑、bold 和各自原字号的 1.1 倍。MATLAB 用固定 ColorOrder、手动标记、box off 和 tiledlayout，指定 XColor 与 YColor 为 [0 0 0]。按原值设置 FontWeight 和 FontSize，避免解释器自动倍率叠加。MATLAB 同时导出 SVG。两种环境都按字符使用 Arial 和微软雅黑，并单独写图注。组合图用 R 的 `plot.margin` 或 MATLAB 的 `TileSpacing`、`Padding` 分配空白，按[面板间留白](composition.md#面板间留白)检查最终图和拼版边界。

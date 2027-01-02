@@ -42,6 +42,22 @@ def _fonts(page, cache):
     return list(fonts.values())
 
 
+def _ticked_edge(box, frames, strokes):
+    """A plot spine can sit directly above a letter in a staggered next row."""
+    vertical = box.height > box.width
+    def coords(b):
+        return (b.y0, b.x0, b.y1, b.x1) if vertical else tuple(b)
+    start, y, end, _ = coords(box)
+    if not any(abs(left-start) < .25 and abs(right-end) < .25
+               and min(abs(y-top), abs(y-bottom)) < .25
+               for left, top, right, bottom in map(coords, frames)):
+        return False
+    ticks = [x for x, top, x1, bottom in map(coords, strokes)
+             if start-.25 <= x <= end+.25 and x1-x < .1 and 1 <= bottom-top <= 8
+             and min(abs(y-top), abs(y-bottom)) < .25]
+    return len(ticks) >= 2 and max(ticks)-min(ticks) > .25*(end-start)
+
+
 def _dividers(page, blocks, fitz):
     """Find thin vector rules adjacent to standalone panel IDs. No OCR."""
     from cleanfig_panels import candidate, panel_labels
@@ -60,6 +76,7 @@ def _dividers(page, blocks, fitz):
         return
     # Single-segment paths avoid treating every edge of a plot or table
     # grid as a separate rule. Skip transparent paths and filled plots.
+    frames, strokes, possible = [], [], []
     for path in page.get_cdrawings():
         if len(path["items"]) != 1:
             continue
@@ -71,7 +88,14 @@ def _dividers(page, blocks, fitz):
         if not (stroke or fill):
             continue
         box = fitz.Rect(path["rect"]) * rotation
+        if fill and min(box.width, box.height) > 20:
+            frames.append(box)
+        if kind == "l" and max(box.width, box.height) <= 8:
+            strokes.append(box)
         if candidate(box, letters):
+            possible.append(box)
+    for box in possible:
+        if not _ticked_edge(box, frames, strokes):
             yield box
 
 
